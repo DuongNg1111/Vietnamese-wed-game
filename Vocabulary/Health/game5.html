@@ -1145,7 +1145,7 @@ body{
                 /
 
                 <span id="totalQuestions">
-                    20
+                    8
                 </span>
 
             </div>
@@ -1639,7 +1639,7 @@ const database = [
    GAME SETTINGS
 ========================================================== */
 
-const TOTAL_QUESTIONS = 20;
+const TOTAL_QUESTIONS = 8;
 
 
 /* ==========================================================
@@ -1699,10 +1699,8 @@ function shuffle(array){
 
 function createQuestions(){
 
-    const shuffled =
-        shuffle(database);
-
-    const result = [];
+    return shuffle(database)
+        .slice(0, TOTAL_QUESTIONS);
 
 
     /*

@@ -1145,7 +1145,7 @@ body {
         /
 
         <span id="totalQuestions">
-            20
+            8
         </span>
 
     </div>
@@ -1334,7 +1334,7 @@ body {
 
         <span id="finalScore">
 
-            0 / 20
+            0 / 8
 
         </span>
 
@@ -1370,17 +1370,23 @@ body {
    20 QUESTIONS
 ========================================================= */
 
+
+/* =========================================================
+   QUESTION DATABASE
+   8 QUESTIONS
+========================================================= */
+
 const database = [
 
     {
-        english:"It's sunny.",
+        english: "It's sunny.",
 
-        words:[
+        words: [
             "Trời",
             "nắng"
         ],
 
-        answer:[
+        answer: [
             "Trời",
             "nắng"
         ],
@@ -1389,16 +1395,15 @@ const database = [
             "“Trời nắng” means “It’s sunny.”"
     },
 
-
     {
-        english:"It's rainy.",
+        english: "It's rainy.",
 
-        words:[
+        words: [
             "Trời",
             "mưa"
         ],
 
-        answer:[
+        answer: [
             "Trời",
             "mưa"
         ],
@@ -1407,16 +1412,15 @@ const database = [
             "“Trời mưa” means “It’s rainy.”"
     },
 
-
     {
-        english:"It's windy.",
+        english: "It's windy.",
 
-        words:[
-            "Trời",
-            "gió"
+        words: [
+            "gió",
+            "Trời"
         ],
 
-        answer:[
+        answer: [
             "Trời",
             "gió"
         ],
@@ -1425,16 +1429,15 @@ const database = [
             "“Trời gió” means “It’s windy.”"
     },
 
-
     {
-        english:"It's cloudy.",
+        english: "It's cloudy.",
 
-        words:[
-            "Trời",
-            "nhiều mây"
+        words: [
+            "nhiều mây",
+            "Trời"
         ],
 
-        answer:[
+        answer: [
             "Trời",
             "nhiều mây"
         ],
@@ -1443,18 +1446,17 @@ const database = [
             "“Trời nhiều mây” means “It’s cloudy.”"
     },
 
-
     {
-        english:"It's sunny and hot.",
+        english: "It's hot and sunny.",
 
-        words:[
+        words: [
             "nóng",
-            "và",
             "nắng",
+            "và",
             "Trời"
         ],
 
-        answer:[
+        answer: [
             "Trời",
             "nắng",
             "và",
@@ -1465,62 +1467,38 @@ const database = [
             "“Trời nắng và nóng” means “It’s sunny and hot.”"
     },
 
-
     {
-        english:"It's rainy and windy.",
+        english: "It's cold and rainy.",
 
-        words:[
-            "mưa",
-            "Trời",
-            "gió",
-            "và"
-        ],
-
-        answer:[
-            "Trời",
+        words: [
+            "lạnh",
             "mưa",
             "và",
-            "gió"
+            "Trời"
         ],
 
-        explanation:
-            "“Trời mưa và gió” means “It’s rainy and windy.”"
-    },
-
-
-    {
-        english:"It's cloudy and cold.",
-
-        words:[
-            "lạnh",
+        answer: [
             "Trời",
-            "nhiều mây",
-            "và"
-        ],
-
-        answer:[
-            "Trời",
-            "nhiều mây",
+            "mưa",
             "và",
             "lạnh"
         ],
 
         explanation:
-            "“Trời nhiều mây và lạnh” means “It’s cloudy and cold.”"
+            "“Trời mưa và lạnh” means “It’s rainy and cold.”"
     },
 
-
     {
-        english:"It's warm and sunny.",
+        english: "It's warm and sunny.",
 
-        words:[
+        words: [
             "ấm",
             "nắng",
             "và",
             "Trời"
         ],
 
-        answer:[
+        answer: [
             "Trời",
             "ấm",
             "và",
@@ -1531,319 +1509,29 @@ const database = [
             "“Trời ấm và nắng” means “It’s warm and sunny.”"
     },
 
-
     {
-        english:"It's sunny, hot, and windy.",
+        english: "It's cool and windy.",
 
-        words:[
-            "gió",
-            "nắng",
-            "và",
-            "Trời",
-            "nóng"
-        ],
-
-        answer:[
-            "Trời",
-            "nắng",
-            "nóng",
-            "và",
-            "gió"
-        ],
-
-        explanation:
-            "“Trời nắng, nóng và gió” means “It’s sunny, hot, and windy.”"
-    },
-
-
-    {
-        english:"It's rainy, windy, and cool.",
-
-        words:[
+        words: [
             "mát",
             "gió",
-            "Trời",
-            "mưa",
-            "và"
+            "và",
+            "Trời"
         ],
 
-        answer:[
+        answer: [
             "Trời",
-            "mưa",
             "mát",
             "và",
             "gió"
         ],
 
         explanation:
-            "“Trời mưa, mát và gió” means “It’s rainy, windy, and cool.”"
-    },
-
-
-    {
-        english:"It's cloudy, cold, and windy.",
-
-        words:[
-            "lạnh",
-            "gió",
-            "và",
-            "Trời",
-            "nhiều mây"
-        ],
-
-        answer:[
-            "Trời",
-            "nhiều mây",
-            "lạnh",
-            "và",
-            "gió"
-        ],
-
-        explanation:
-            "“Trời nhiều mây, lạnh và gió” means “It’s cloudy, cold, and windy.”"
-    },
-
-
-    {
-        english:"It's sunny, warm, and cool.",
-
-        words:[
-            "ấm",
-            "mát",
-            "Trời",
-            "và",
-            "nắng"
-        ],
-
-        answer:[
-            "Trời",
-            "nắng",
-            "ấm",
-            "và",
-            "mát"
-        ],
-
-        explanation:
-            "“Trời nắng, ấm và mát” means “It’s sunny, warm, and cool.”"
-    },
-
-
-    {
-        english:"It's sunny, hot, windy, and rainy.",
-
-        words:[
-            "mưa",
-            "nóng",
-            "và",
-            "gió",
-            "Trời",
-            "nắng"
-        ],
-
-        answer:[
-            "Trời",
-            "nắng",
-            "nóng",
-            "gió",
-            "và",
-            "mưa"
-        ],
-
-        explanation:
-            "“Trời nắng, nóng, gió và mưa” means “It’s sunny, hot, windy, and rainy.”"
-    },
-
-
-    {
-        english:"It's cloudy, cold, rainy, and windy.",
-
-        words:[
-            "gió",
-            "mưa",
-            "lạnh",
-            "Trời",
-            "và",
-            "nhiều mây"
-        ],
-
-        answer:[
-            "Trời",
-            "nhiều mây",
-            "lạnh",
-            "mưa",
-            "và",
-            "gió"
-        ],
-
-        explanation:
-            "“Trời nhiều mây, lạnh, mưa và gió” means “It’s cloudy, cold, rainy, and windy.”"
-    },
-
-
-    {
-        english:"It's sunny, warm, windy, and cool.",
-
-        words:[
-            "gió",
-            "ấm",
-            "Trời",
-            "mát",
-            "và",
-            "nắng"
-        ],
-
-        answer:[
-            "Trời",
-            "nắng",
-            "ấm",
-            "mát",
-            "và",
-            "gió"
-        ],
-
-        explanation:
-            "“Trời nắng, ấm, mát và gió” means “It’s sunny, warm, windy, and cool.”"
-    },
-
-
-    {
-        english:"It's rainy, cool, cloudy, and cold.",
-
-        words:[
-            "mát",
-            "lạnh",
-            "và",
-            "Trời",
-            "mưa",
-            "nhiều mây"
-        ],
-
-        answer:[
-            "Trời",
-            "mưa",
-            "mát",
-            "nhiều mây",
-            "và",
-            "lạnh"
-        ],
-
-        explanation:
-            "“Trời mưa, mát, nhiều mây và lạnh” means “It’s rainy, cool, cloudy, and cold.”"
-    },
-
-
-    {
-        english:"It's sunny, hot, windy, rainy, and cloudy.",
-
-        words:[
-            "mưa",
-            "nắng",
-            "và",
-            "nhiều mây",
-            "Trời",
-            "gió",
-            "nóng"
-        ],
-
-        answer:[
-            "Trời",
-            "nắng",
-            "nóng",
-            "gió",
-            "mưa",
-            "và",
-            "nhiều mây"
-        ],
-
-        explanation:
-            "“Trời nắng, nóng, gió, mưa và nhiều mây” means “It’s sunny, hot, windy, rainy, and cloudy.”"
-    },
-
-
-    {
-        english:"It's rainy, cold, cloudy, windy, and cool.",
-
-        words:[
-            "mát",
-            "gió",
-            "lạnh",
-            "Trời",
-            "mưa",
-            "và",
-            "nhiều mây"
-        ],
-
-        answer:[
-            "Trời",
-            "mưa",
-            "lạnh",
-            "nhiều mây",
-            "gió",
-            "và",
-            "mát"
-        ],
-
-        explanation:
-            "“Trời mưa, lạnh, nhiều mây, gió và mát” means “It’s rainy, cold, cloudy, windy, and cool.”"
-    },
-
-
-    {
-        english:"It's sunny, warm, windy, cloudy, and cool.",
-
-        words:[
-            "mát",
-            "gió",
-            "nắng",
-            "Trời",
-            "ấm",
-            "và",
-            "nhiều mây"
-        ],
-
-        answer:[
-            "Trời",
-            "nắng",
-            "ấm",
-            "gió",
-            "nhiều mây",
-            "và",
-            "mát"
-        ],
-
-        explanation:
-            "“Trời nắng, ấm, gió, nhiều mây và mát” means “It’s sunny, warm, windy, cloudy, and cool.”"
-    },
-
-
-    {
-        english:"It's hot, sunny, rainy, cool, and windy.",
-
-        words:[
-            "mưa",
-            "gió",
-            "nóng",
-            "Trời",
-            "mát",
-            "và",
-            "nắng"
-        ],
-
-        answer:[
-            "Trời",
-            "nóng",
-            "nắng",
-            "mưa",
-            "mát",
-            "và",
-            "gió"
-        ],
-
-        explanation:
-            "“Trời nóng, nắng, mưa, mát và gió” means “It’s hot, sunny, rainy, cool, and windy.”"
+            "“Trời mát và gió” means “It’s cool and windy.”"
     }
 
 ];
+
 
 
 /* =========================================================

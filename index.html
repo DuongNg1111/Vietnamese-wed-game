@@ -1,73 +1,27 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
-<meta
-    name="description"
-    content="Practice survival Vietnamese through simple vocabulary games, quick lessons, useful phrases, and interactive activities."
->
-
-<meta
-    name="keywords"
-    content="learn Vietnamese, Vietnamese games, survival Vietnamese, Vietnamese vocabulary, Vietnamese phrases"
->
-
-<meta
-    name="author"
-    content="Duong"
->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Practice survival Vietnamese through simple vocabulary games, quick lessons, useful phrases, and interactive activities.">
+<meta name="keywords" content="learn Vietnamese, Vietnamese games, survival Vietnamese, Vietnamese vocabulary, Vietnamese phrases">
+<meta name="author" content="Duong">
 
 <title>Survival Vietnamese with Duong</title>
 
 <!-- =====================================================
      GOOGLE FONTS
 ====================================================== -->
-
-<link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
->
-
-<link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
->
-
-<link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-    crossorigin
->
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- =====================================================
      SUPABASE
 ====================================================== -->
-
-<script
-    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-></script>
-
-<script
-    src="BACKEND/supabase.js"
-></script>
-
-<script 
-    src="BACKEND/analytics.js"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="BACKEND/supabase.js"></script>
+<script src="BACKEND/analytics.js"></script>
 
 <style>
 
@@ -76,3030 +30,1308 @@
 ====================================================== */
 
 :root {
-
     --paper: #f5f9fd;
-
     --white: #ffffff;
 
     --ink: #143a6b;
-
     --ink-soft: #66809d;
 
-    --blue: #2f6fed;
-
+    --blue: #3A6EA5;
     --blue-dark: #1e4fc7;
 
     --line: #d9e6f2;
 
-
-    /* Navigation */
-
-    --nav-about: #f200a5;
-
-    --nav-vocabulary: #df2424;
-
-    --nav-phrasesandsentences: #17c907;
-
-    --nav-dictionary: #0060d6;
-
-    --nav-support: black;
-
+    /* Navigation – Soft Professional Palette */
+    --nav-about: #f96582;               /* soft rose */
+    --nav-vocabulary: #D88C6A;          /* soft coral */
+    --nav-phrasesandsentences: #8BB36A; /* soft olive green */
+    --nav-dictionary: #C89B3C;          /* soft gold */
+    --nav-listening-test: #3A6EA5;      /* academic blue */
+    --nav-support: #6A6A6A;             /* soft grey */
 }
 
 /* =====================================================
    RESET
 ====================================================== */
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-
     margin: 0;
-
     min-height: 100vh;
-
-    font-family:
-        Calibri,
-        'Segoe UI',
-        Tahoma,
-        Geneva,
-        Verdana,
-        sans-serif;
-
+    font-family: Calibri, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--ink);
-
-    background:
-        #eeeeed;
-
+    background: var(--paper);
 }
-
 
 /* =====================================================
    BODY BACKGROUND IMAGE
 ====================================================== */
 
 body::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
-    background-image:
-        url('banner.jpg');
-
-    background-size:
-        cover;
-
-    background-position:
-        center;
-
-    filter:
-        brightness(1.08)
-        saturate(0.92);
-
-    opacity:
-        0.4;
-
-    transform:
-        scale(1.03);
-
-    z-index:
-        -1;
-
+    background-image: url('banner.jpg');
+    background-size: cover;
+    background-position: center 35%;
+    filter: brightness(1) saturate(1.15) contrast(1.05);
+    opacity: 0.55;
+    transform: scale(1.03);
+    z-index: -1;
 }
-
 
 /* =====================================================
    HEADER
 ====================================================== */
 
 header {
-
     position: relative;
-
     width: 100%;
-
     min-height: 350px;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
-
     text-align: center;
-
     padding: 70px 20px 60px;
-
-
-    background-image: url("header.jpg");
-
-    box-shadow:
-        0 8px 30px
-        rgba(20, 58, 107, 0.12);
-
+    box-shadow: 0 8px 30px rgba(20, 58, 107, 0.12);
 }
-
 
 header::before {
-
     content: "";
-
     position: absolute;
-
     inset: 0;
-
-    background:
-        linear-gradient(
-            135deg,
-            #dcecff 0%,
-            #eaf6ff 48%,
-            #fff5d8 100%
-        );
-
+    background: linear-gradient(
+        180deg,
+        rgba(245, 249, 253, 0.55) 0%,
+        rgba(245, 249, 253, 0.72) 60%,
+        var(--paper) 100%
+    );
     z-index: 0;
-
 }
-
-
-header::after {
-
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(245, 249, 253, 0.34),
-            rgba(245, 249, 253, 0.68)
-        );
-
-    z-index: 1;
-
-}
-
-
-/* =====================================================
-   HEADER TEXT
-====================================================== */
 
 header h1 {
-
     position: relative;
-
     z-index: 2;
-
     margin: 0;
-
-    font-family:
-        'Kalam',
-        cursive;
-
-    font-size:
-        clamp(
-            3.375rem,
-            6vw,
-            5.375rem
-        );
-
+    font-family: 'Kalam', cursive;
+    font-size: clamp(3.375rem, 6vw, 5.375rem);
     line-height: 1;
-
     font-weight: 700;
-
     letter-spacing: 2px;
-
     color: var(--ink);
-
-    text-shadow:
-        0 2px 0
-        rgba(255, 255, 255, 0.9);
-
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
 }
-
 
 header p {
-
     position: relative;
-
     z-index: 2;
-
-    margin:
-        18px auto 0;
-
-    max-width:
-        650px;
-
-    font-size:
-        1.455rem;
-
-    line-height:
-        1.55;
-
-    font-weight:
-        500;
-
-    color:
-        #55718e;
-
+    margin: 18px auto 0;
+    max-width: 650px;
+    font-size: 1.455rem;
+    line-height: 1.55;
+    font-weight: 500;
+    color: #55718e;
 }
-
 
 .header-line {
-
     position: relative;
-
     z-index: 2;
-
-    width:
-        70px;
-
-    height:
-        5px;
-
-    margin-top:
-        22px;
-
-    border-radius:
-        999px;
-
-    background:
-        var(--blue);
-
+    width: 70px;
+    height: 5px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: var(--blue);
 }
-
-
-/* =====================================================
-   HEADER DIVIDER
-====================================================== */
 
 .header-divider {
-
-    width:
-        100%;
-
-    height:
-        7px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #2f6fed,
-            #17b6d0,
-            #ffc93c,
-            #2f6fed
-        );
-
+    width: 100%;
+    height: 1px;
+    background: var(--line);
 }
-
 
 /* =====================================================
    MAIN CONTAINER
 ====================================================== */
 
 .container {
-
-    width:
-        min(1400px, 94%);
-
-    margin:
-        0 auto;
-
-    padding:
-        38px 0 65px;
-
+    width: min(1400px, 94%);
+    margin: 0 auto;
+    padding: 38px 0 65px;
 }
-
 
 /* =====================================================
    MAIN NAVIGATION
 ====================================================== */
 
 .main-navigation {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    flex-wrap:
-        wrap;
-
-    margin:
-        0 auto 42px;
-
-    text-align:
-        center;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    width: fit-content;
+    margin: 0 auto 42px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 24px rgba(20, 58, 107, 0.08);
+    text-align: center;
 }
-
-
-/* =====================================================
-   NAV LINK
-====================================================== */
 
 .main-nav-link {
-
-    position:
-        relative;
-
-    display:
-        inline-flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    padding:
-        4px 16px;
-
-    border:
-        0;
-
-    background:
-        transparent;
-
-    color:
-        var(--ink-soft);
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.18rem;
-
-    font-weight:
-        800;
-
-    letter-spacing:
-        0.01em;
-
-    text-decoration:
-        none;
-
-    cursor:
-        pointer;
-
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease,
-        text-shadow 0.2s ease;
-
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
 }
 
-
-/* =====================================================
-   NAV ACTIVE INDICATOR
-====================================================== */
-
-.main-nav-link::after {
-
-    content:
-        "";
-
-    position:
-        absolute;
-
-    left:
-        16px;
-
-    right:
-        16px;
-
-    bottom:
-        -6px;
-
-    height:
-        3px;
-
-    border-radius:
-        999px;
-
-    background:
-        currentColor;
-
-    transform:
-        scaleX(0);
-
-    transform-origin:
-        center;
-
-    opacity:
-        0;
-
-    transition:
-        transform 0.22s ease,
-        opacity 0.22s ease;
-
+.main-nav-link.active {
+    background: var(--blue);
+    color: #ffffff !important;
 }
 
+.main-nav-link:hover:not(.active) { background: var(--paper); }
 
-.main-nav-link.active::after {
+/* Per-item colors */
 
-    transform:
-        scaleX(1);
+.main-nav-link.nav-about { color: var(--nav-about); }
+.main-nav-link.nav-about:hover:not(.active) { color: #c90089; background: #fdf0f6; }
+.main-nav-link.active.nav-about { background: var(--nav-about); }
 
-    opacity:
-        1;
+.main-nav-link.nav-vocabulary { color: var(--nav-vocabulary); }
+.main-nav-link.nav-vocabulary:hover:not(.active) { color: #b5581d; background: #fdf1ea; }
+.main-nav-link.active.nav-vocabulary { background: var(--nav-vocabulary); }
 
-}
+.main-nav-link.nav-phrasesandsentences { color: var(--nav-phrasesandsentences); }
+.main-nav-link.nav-phrasesandsentences:hover:not(.active) { color: #5c8a2f; background: #f0f6e9; }
+.main-nav-link.active.nav-phrasesandsentences { background: var(--nav-phrasesandsentences); }
 
+.main-nav-link.nav-dictionary { color: var(--nav-dictionary); }
+.main-nav-link.nav-dictionary:hover:not(.active) { color: #a67e2c; background: #faf3e3; }
+.main-nav-link.active.nav-dictionary { background: var(--nav-dictionary); }
 
-.main-nav-link:hover {
+.main-nav-link.nav-listening-test { color: var(--nav-listening-test); }
+.main-nav-link.nav-listening-test:hover:not(.active) { color: #143a6b; background: #eaf1fa; }
+.main-nav-link.active.nav-listening-test { background: var(--nav-listening-test); }
 
-    transform:
-        translateY(-1px);
-
-}
-
-
-.main-nav-link:hover::after {
-
-    transform:
-        scaleX(0.65);
-
-    opacity:
-        0.35;
-
-}
-
-
-.main-nav-link.active:hover::after {
-
-    transform:
-        scaleX(1);
-
-    opacity:
-        1;
-
-}
-
-
-/* =====================================================
-   ABOUT COLOR
-====================================================== */
-
-.main-nav-link.nav-about {
-
-    color:
-        var(--nav-about);
-
-}
-
-
-.main-nav-link.nav-about:hover {
-
-    color:
-        #c90089;
-
-}
-
-
-.main-nav-link.active.nav-about {
-
-    color:
-        #c90089;
-
-    text-shadow:
-        0 1px 8px
-        rgba(242, 0, 165, 0.15);
-
-}
-
-
-/* =====================================================
-   VOCABULARY COLOR
-====================================================== */
-
-.main-nav-link.nav-vocabulary {
-
-    color:
-        var(--nav-vocabulary);
-
-}
-
-
-.main-nav-link.nav-vocabulary:hover {
-
-    color:
-        #b51d1d;
-
-}
-
-
-.main-nav-link.active.nav-vocabulary {
-
-    color:
-        #b51d1d;
-
-    text-shadow:
-        0 1px 8px
-        rgba(223, 36, 36, 0.15);
-
-}
-
-
-/* =====================================================
-   PHRASES & SENTENCES COLOR
-====================================================== */
-
-.main-nav-link.nav-phrasesandsentences {
-
-    color:
-        var(--nav-phrasesandsentences);
-
-}
-
-
-.main-nav-link.nav-phrasesandsentences:hover {
-
-    color:
-        #0fa306;
-
-}
-
-
-.main-nav-link.active.nav-phrasesandsentences {
-
-    color:
-        #0fa306;
-
-    text-shadow:
-        0 1px 8px
-        rgba(23, 201, 7, 0.15);
-
-}
-
-
-/* =====================================================
-   DICTIONARY COLOR
-====================================================== */
-
-.main-nav-link.nav-dictionary {
-
-    color:
-        var(--nav-dictionary);
-
-}
-
-
-.main-nav-link.nav-dictionary:hover {
-
-    color:
-        #004fae;
-
-}
-
-
-.main-nav-link.active.nav-dictionary {
-
-    color:
-        #004fae;
-
-    text-shadow:
-        0 1px 8px
-        rgba(0, 96, 214, 0.15);
-
-}
-
-
-/* =====================================================
-   SUPPORT COLOR
-====================================================== */
+/* Support: quieter utility color, separated by a divider */
 
 .main-nav-link.nav-support {
-
-    color:
-        var(--nav-support);
-
+    color: var(--nav-support);
+    margin-left: 6px;
+    padding-left: 22px;
+    border-left: 1px solid var(--line);
+    border-radius: 0 999px 999px 0;
 }
 
+.main-nav-link.nav-support:hover:not(.active) { color: #333333; background: #f0f0f0; }
+.main-nav-link.active.nav-support { background: var(--nav-support); }
 
-.main-nav-link.nav-support:hover {
-
-    color:
-        #333333;
-
-}
-
-
-.main-nav-link.active.nav-support {
-
-    color:
-        #333333;
-
-    text-shadow:
-        0 1px 8px
-        rgba(0, 0, 0, 0.10);
-
-}
-
-
-/* =====================================================
-   NAV SEPARATOR
-====================================================== */
-
-.nav-separator {
-
-    color:
-        #b5c3d0;
-
-    font-size:
-        1.25rem;
-
-    font-weight:
-        400;
-
-    user-select:
-        none;
-
-}
-
+.nav-separator { display: none; }
 
 /* =====================================================
    ABOUT PAGE
 ====================================================== */
 
-#about-page {
-
-    display:
-        block;
-
-}
-
+#about-page { display: block; }
 
 .about-card {
-
-    width:
-        min(1100px, 94%);
-
-    margin:
-        0 auto;
-
-    padding:
-        42px 55px;
-
-    background:
-        rgba(255, 255, 255, 0.96);
-
-    border:
-        1.5px solid
-        var(--line);
-
-    border-radius:
-        26px;
-
-    box-shadow:
-        0 18px 50px
-        rgba(20, 58, 107, 0.10);
-
-    text-align:
-        left;
-
+    width: min(1100px, 94%);
+    margin: 0 auto;
+    padding: 42px 55px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid var(--line);
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgba(20, 58, 107, 0.10);
+    text-align: left;
 }
-
-
-/* =====================================================
-   ABOUT EYEBROW
-====================================================== */
 
 .about-eyebrow {
-
-    margin:
-        0 0 10px;
-
-    color:
-        var(--nav-about);
-
-    font-size:
-        1.155rem;
-
-    font-weight:
-        800;
-
-    letter-spacing:
-        0.08em;
-
-    text-transform:
-        uppercase;
-
+    margin: 0 0 10px;
+    color: var(--nav-about);
+    font-size: 1.155rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
-
 
 .about-card h2 {
-
-    margin:
-        0 0 22px;
-
-    color:
-        var(--ink);
-
-    font-size:
-        2.375rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.25;
-
+    margin: 0 0 22px;
+    color: var(--ink);
+    font-size: 2.375rem;
+    font-weight: 800;
+    line-height: 1.25;
 }
-
 
 .about-card > p {
-
-    margin:
-        0 0 15px;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.295rem;
-
-    line-height:
-        1.7;
-
+    margin: 0 0 15px;
+    color: var(--ink-soft);
+    font-size: 1.295rem;
+    line-height: 1.7;
 }
 
+.about-card p strong { color: var(--ink); }
 
-.about-card p strong {
-
-    color:
-        var(--ink);
-
-}
-
-
-/* =====================================================
-   PREPLY
-====================================================== */
+/* PREPLY LINK */
 
 .preply-link {
-
-    display:
-        inline-flex;
-
-    margin-top:
-        4px;
-
-    color:
-        var(--nav-about);
-
-    font-size:
-        1.255rem;
-
-    font-weight:
-        800;
-
-    text-decoration:
-        none;
-
+    display: inline-flex;
+    margin-top: 4px;
+    color: var(--nav-about);
+    font-size: 1.255rem;
+    font-weight: 800;
+    text-decoration: none;
 }
 
+.preply-link:hover { color: #f96582; text-decoration: underline; }
 
-.preply-link:hover {
-
-    color:
-        #963d6e;
-
-    text-decoration:
-        underline;
-
-}
-
-
-/* =====================================================
-   ABOUT FEATURES
-====================================================== */
+/* ABOUT FEATURES */
 
 .intro-features {
-
-    width:
-        100%;
-
-    margin:
-        30px 0;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap:
-        18px;
-
+    width: 100%;
+    margin: 30px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
 }
-
 
 .intro-feature {
-
-    --accent:
-        #2f6fed;
-
-    --background:
-        #edf5ff;
-
-    --border:
-        #c9def8;
-
-    position:
-        relative;
-
-    padding:
-        24px 22px;
-
-    border:
-        1px solid
-        var(--border);
-
-    border-radius:
-        18px;
-
-    background:
-        var(--background);
-
-    text-align:
-        left;
-
-    overflow:
-        hidden;
-
+    --accent: #3A6EA5;
+    --background: #edf5ff;
+    --border: #c9def8;
+    position: relative;
+    padding: 24px 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    text-align: left;
+    overflow: hidden;
 }
-
 
 .intro-feature::before {
-
-    content:
-        "";
-
-    position:
-        absolute;
-
-    top:
-        0;
-
-    left:
-        0;
-
-    width:
-        100%;
-
-    height:
-        4px;
-
-    background:
-        var(--accent);
-
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
 }
 
-
-.feature-games {
-
-    --accent:
-        #2f6fed;
-
-    --background:
-        #edf5ff;
-
-    --border:
-        #c9def8;
-
-}
-
-
-.feature-practice {
-
-    --accent:
-        #0d9dbd;
-
-    --background:
-        #e6f8fb;
-
-    --border:
-        #bee8f0;
-
-}
-
-
-.feature-beginner {
-
-    --accent:
-        #1f9d6b;
-
-    --background:
-        #e9f8f0;
-
-    --border:
-        #c3ecda;
-
-}
-
-
-/* =====================================================
-   FEATURE ICON
-====================================================== */
+.feature-games { --accent: #2f6fed; --background: #edf5ff; --border: #c9def8; }
+.feature-practice { --accent: #0d9dbd; --background: #e6f8fb; --border: #bee8f0; }
+.feature-beginner { --accent: #1f9d6b; --background: #e9f8f0; --border: #c3ecda; }
 
 .intro-feature-icon {
-
-    width:
-        46px;
-
-    height:
-        46px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    margin-bottom:
-        14px;
-
-    border:
-        1px solid
-        var(--border);
-
-    border-radius:
-        13px;
-
-    background:
-        rgba(255, 255, 255, 0.75);
-
-    font-size:
-        1.775rem;
-
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 1.775rem;
 }
-
 
 .intro-feature h3 {
-
-    margin:
-        0 0 7px;
-
-    color:
-        var(--ink);
-
-    font-size:
-        1.375rem;
-
-    font-weight:
-        800;
-
+    margin: 0 0 7px;
+    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 800;
 }
-
 
 .intro-feature p {
-
-    margin:
-        0;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.175rem;
-
-    line-height:
-        1.5;
-
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1.175rem;
+    line-height: 1.5;
 }
-
-
-/* =====================================================
-   ABOUT DIVIDER
-====================================================== */
 
 .intro-divider {
-
-    width:
-        100%;
-
-    height:
-        1px;
-
-    margin:
-        28px 0;
-
-    background:
-        var(--line);
-
+    width: 100%;
+    height: 1px;
+    margin: 28px 0;
+    background: var(--line);
 }
-
-
-/* =====================================================
-   ABOUT BOTTOM
-====================================================== */
 
 .intro-bottom {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
-    gap:
-        25px;
-
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
-
 
 .intro-bottom-text {
-
-    margin:
-        0 !important;
-
-    max-width:
-        650px;
-
+    margin: 0 !important;
+    max-width: 650px;
 }
-
 
 .start-btn {
-
-    flex-shrink:
-        0;
-
-    display:
-        inline-flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    padding:
-        12px 22px;
-
-    border:
-        0;
-
-    border-radius:
-        999px;
-
-    background:
-        var(--blue);
-
-    color:
-        white !important;
-
-    text-decoration:
-        none;
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.225rem;
-
-    font-weight:
-        800;
-
-    cursor:
-        pointer;
-
-    box-shadow:
-        inset 0 -3px 0
-        rgba(0, 0, 0, 0.14),
-        0 5px 12px
-        rgba(47, 111, 237, 0.20);
-
-    transition:
-        0.2s ease;
-
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--blue);
+    color: white !important;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 1.225rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14), 0 5px 12px rgba(47, 111, 237, 0.20);
+    transition: 0.2s ease;
 }
 
-
-.start-btn:hover {
-
-    background:
-        var(--blue-dark);
-
-    transform:
-        translateY(-2px);
-
-}
-
+.start-btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
 
 /* =====================================================
    CONTENT PAGE
 ====================================================== */
 
-#content-page {
+#content-page { display: none; }
 
-    display:
-        none;
-
-}
-
-
-/* =====================================================
-   PAGE INTRO
-====================================================== */
-
-.page-intro {
-
-    text-align:
-        center;
-
-    margin-bottom:
-        30px;
-
-}
-
+.page-intro { text-align: center; margin-bottom: 30px; }
 
 .section-title {
-
-    margin:
-        0;
-
-    font-size:
-        2.375rem;
-
-    font-weight:
-        800;
-
-    color:
-        var(--ink);
-
+    margin: 0;
+    font-size: 2.375rem;
+    font-weight: 800;
+    color: var(--ink);
 }
-
 
 .section-subtitle {
-
-    margin:
-        9px auto 0;
-
-    max-width:
-        700px;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.315rem;
-
-    line-height:
-        1.55;
-
+    margin: 9px auto 0;
+    max-width: 700px;
+    color: var(--ink-soft);
+    font-size: 1.315rem;
+    line-height: 1.55;
 }
-
 
 .section-title::after {
-
-    content:
-        "";
-
-    display:
-        block;
-
-    width:
-        60px;
-
-    height:
-        4px;
-
-    margin:
-        11px auto 0;
-
-    border-radius:
-        999px;
-
-    background:
-        var(--blue);
-
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 11px auto 0;
+    border-radius: 999px;
+    background: var(--blue);
 }
 
-
-/* =====================================================
-   CONTENT TYPE TABS
-====================================================== */
+/* CONTENT TABS */
 
 .content-tabs {
-
-    display:
-        flex;
-
-    justify-content:
-        center;
-
-    align-items:
-        center;
-
-    flex-wrap:
-        wrap;
-
-    gap:
-        9px;
-
-    margin:
-        0 auto 38px;
-
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 auto 38px;
 }
-
 
 .content-tab {
-
-    padding:
-        10px 20px;
-
-    border:
-        1px solid
-        var(--line);
-
-    border-radius:
-        999px;
-
-    background:
-        rgba(255, 255, 255, 0.9);
-
-    color:
-        var(--ink-soft);
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.13rem;
-
-    font-weight:
-        800;
-
-    cursor:
-        pointer;
-
-    box-shadow:
-        0 4px 12px
-        rgba(20, 58, 107, 0.055);
-
-    transition:
-        0.2s ease;
-
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 1.13rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(20, 58, 107, 0.055);
+    transition: 0.2s ease;
 }
 
-
-.content-tab:hover {
-
-    transform:
-        translateY(-2px);
-
-    border-color:
-        var(--blue);
-
-    color:
-        var(--blue);
-
-}
-
+.content-tab:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--blue); }
 
 .content-tab.active {
-
-    background:
-        var(--blue);
-
-    border-color:
-        var(--blue);
-
-    color:
-        white;
-
-    box-shadow:
-        0 6px 15px
-        rgba(47, 111, 237, 0.22);
-
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    box-shadow: 0 6px 15px rgba(47, 111, 237, 0.22);
 }
 
-
-/* =====================================================
-   CONTENT STATS
-====================================================== */
+/* CONTENT STATS */
 
 .content-stats {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(180px, 240px)
-        );
-
-    justify-content:
-        center;
-
-    gap:
-        14px;
-
-    margin-bottom:
-        42px;
-
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 240px));
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 42px;
 }
-
 
 .stat-card {
-
-    padding:
-        17px 20px;
-
-    border:
-        1px solid
-        var(--line);
-
-    border-radius:
-        16px;
-
-    background:
-        rgba(255, 255, 255, 0.82);
-
-    text-align:
-        center;
-
-    box-shadow:
-        0 6px 18px
-        rgba(20, 58, 107, 0.055);
-
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.82);
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(20, 58, 107, 0.055);
 }
-
 
 .stat-number {
-
-    display:
-        block;
-
-    color:
-        var(--blue);
-
-    font-size:
-        1.825rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.2;
-
+    display: block;
+    color: var(--blue);
+    font-size: 1.825rem;
+    font-weight: 800;
+    line-height: 1.2;
 }
-
 
 .stat-label {
-
-    display:
-        block;
-
-    margin-top:
-        4px;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.125rem;
-
-    font-weight:
-        700;
-
+    display: block;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    font-weight: 700;
 }
 
-
 /* =====================================================
-   CATEGORY GRID
+   CATEGORY GRID + CARD
 ====================================================== */
 
 .category-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(
-                270px,
-                1fr
-            )
-        );
-
-    gap:
-        20px;
-
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
 }
-
-
-/* =====================================================
-   CATEGORY CARD
-====================================================== */
 
 .category-card {
-
-    --accent:
-        #2f6fed;
-
-    --background:
-        #edf5ff;
-
-    --border:
-        #c9def8;
-
-    position:
-        relative;
-
-    min-height:
-        225px;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    padding:
-        25px;
-
-    overflow:
-        hidden;
-
-    border:
-        1px solid
-        var(--border);
-
-    border-radius:
-        20px;
-
-    background:
-        var(--background);
-
-    text-decoration:
-        none;
-
-    box-shadow:
-        0 7px 20px
-        rgba(20, 58, 107, 0.065);
-
-    transition:
-        transform 0.22s ease,
-        box-shadow 0.22s ease,
-        border-color 0.22s ease;
-
+    --accent: #3A6EA5;
+    --background: #edf5ff;
+    --border: #c9def8;
+    position: relative;
+    min-height: 225px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--background);
+    text-decoration: none;
+    box-shadow: 0 7px 20px rgba(20, 58, 107, 0.065);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
-
 
 .category-card::before {
-
-    content:
-        "";
-
-    position:
-        absolute;
-
-    top:
-        0;
-
-    left:
-        0;
-
-    width:
-        100%;
-
-    height:
-        5px;
-
-    background:
-        var(--accent);
-
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--accent);
 }
-
 
 .category-card:hover {
-
-    transform:
-        translateY(-7px)
-        scale(1.015);
-
-    border-color:
-        var(--accent);
-
-    box-shadow:
-        0 18px 34px
-        rgba(20, 58, 107, 0.15);
-
+    transform: translateY(-7px) scale(1.015);
+    border-color: var(--accent);
+    box-shadow: 0 18px 34px rgba(20, 58, 107, 0.15);
 }
 
-
-.category-card:hover
-.category-icon {
-
-    transform:
-        rotate(-5deg)
-        scale(1.08);
-
-    background:
-        white;
-
-    border-color:
-        var(--accent);
-
+.category-card:hover .category-icon {
+    transform: rotate(-5deg) scale(1.08);
+    background: white;
+    border-color: var(--accent);
 }
 
-
-.category-card:hover
-.category-arrow {
-
-    transform:
-        translateX(4px);
-
-}
-
+.category-card:hover .category-arrow { transform: translateX(4px); }
 
 .category-icon,
 .category-arrow {
-
-    transition:
-        transform 0.22s ease,
-        background 0.22s ease,
-        border-color 0.22s ease;
-
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
 }
 
-
-/* =====================================================
-   CATEGORY COLORS
-====================================================== */
-
-.category-activities {
-
-    --accent:
-        #D25F52;
-
-    --background:
-        #fdeeeb;
-
-    --border:
-        #f0cec6;
-
-}
-
-
-.category-clothes {
-
-    --accent:
-        #CC8B4F;
-
-    --background:
-        #fbf1e6;
-
-    --border:
-        #ecdab6;
-
-}
-
-
-.category-food {
-
-    --accent:
-        #B8A24A;
-
-    --background:
-        #f9f6e6;
-
-    --border:
-        #e8dfb2;
-
-}
-
-
-.category-numbers {
-
-    --accent:
-        #7CAE4F;
-
-    --background:
-        #f0f7e8;
-
-    --border:
-        #d5e6b8;
-
-}
-
-
-.category-places-transport {
-
-    --accent:
-        #4FAE68;
-
-    --background:
-        #eaf6ee;
-
-    --border:
-        #c1e0cc;
-
-}
-
-
-.category-sentences {
-
-    --accent:
-        #111111;
-
-    --background:
-        #f5f5f5;
-
-    --border:
-        #d0d0d0;
-
-}
-
-
-.category-describe {
-
-    --accent:
-        #4593AE;
-
-    --background:
-        #e9f3f7;
-
-    --border:
-        #bcdae5;
-
-}
-
-
-.category-pronouns {
-
-    --accent:
-        #4F73C4;
-
-    --background:
-        #eaf0fa;
-
-    --border:
-        #c3d4ef;
-
-}
-
-
-.category-colors {
-
-    --accent:
-        #6F5FB8;
-
-    --background:
-        #efedf9;
-
-    --border:
-        #d0c9ec;
-
-}
-
-
-.category-health {
-
-    --accent:
-        #9C5FB8;
-
-    --background:
-        #f6eef9;
-
-    --border:
-        #dfc9ec;
-
-}
-
-
-.category-useful-phrases {
-
-    --accent:
-        #B85088;
-
-    --background:
-        #f9eaf1;
-
-    --border:
-        #ecc4dc;
-
-}
-
-
-/* =====================================================
-   CATEGORY ICON
-====================================================== */
+/* CATEGORY COLORS */
+
+.category-activities { --accent: #D25F52; --background: #fdeeeb; --border: #f0cec6; }
+.category-clothes { --accent: #CC8B4F; --background: #fbf1e6; --border: #ecdab6; }
+.category-food { --accent: #B8A24A; --background: #f9f6e6; --border: #e8dfb2; }
+.category-numbers { --accent: #7CAE4F; --background: #f0f7e8; --border: #d5e6b8; }
+.category-places-transport { --accent: #4FAE68; --background: #eaf6ee; --border: #c1e0cc; }
+.category-sentences { --accent: #111111; --background: #f5f5f5; --border: #d0d0d0; }
+.category-describe { --accent: #4593AE; --background: #e9f3f7; --border: #bcdae5; }
+.category-pronouns { --accent: #4F73C4; --background: #eaf0fa; --border: #c3d4ef; }
+.category-colors { --accent: #6F5FB8; --background: #efedf9; --border: #d0c9ec; }
+.category-health { --accent: #9C5FB8; --background: #f6eef9; --border: #dfc9ec; }
+.category-useful-phrases { --accent: #B85088; --background: #f9eaf1; --border: #ecc4dc; }
 
 .category-icon {
-
-    width:
-        52px;
-
-    height:
-        52px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    margin-bottom:
-        17px;
-
-    border:
-        1px solid
-        var(--border);
-
-    border-radius:
-        15px;
-
-    background:
-        rgba(255, 255, 255, 0.72);
-
-    font-size:
-        2.025rem;
-
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 2.025rem;
 }
-
-
-/* =====================================================
-   CATEGORY TYPE
-====================================================== */
 
 .category-type {
-
-    display:
-        inline-flex;
-
-    align-items:
-        center;
-
-    width:
-        fit-content;
-
-    margin-bottom:
-        8px;
-
-    padding:
-        4px 9px;
-
-    border-radius:
-        999px;
-
-    background:
-        rgba(255, 255, 255, 0.72);
-
-    color:
-        var(--accent);
-
-    font-size:
-        1.025rem;
-
-    font-weight:
-        800;
-
-    letter-spacing:
-        0.04em;
-
-    text-transform:
-        uppercase;
-
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-bottom: 8px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--accent);
+    font-size: 1.025rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
-
-
-/* =====================================================
-   CATEGORY TEXT
-====================================================== */
 
 .category-title {
-
-    margin:
-        0 0 7px;
-
-    color:
-        var(--ink);
-
-    font-size:
-        1.625rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.3;
-
+    margin: 0 0 7px;
+    color: var(--ink);
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.3;
 }
-
 
 .category-subtitle {
-
-    margin:
-        0;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.215rem;
-
-    line-height:
-        1.5;
-
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1.215rem;
+    line-height: 1.5;
 }
-
-
-/* =====================================================
-   CATEGORY FOOTER
-====================================================== */
 
 .category-footer {
-
-    margin-top:
-        auto;
-
-    padding-top:
-        18px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
+    margin-top: auto;
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-
 
 .category-count {
-
-    color:
-        var(--accent);
-
-    font-size:
-        1.125rem;
-
-    font-weight:
-        800;
-
+    color: var(--accent);
+    font-size: 1.125rem;
+    font-weight: 800;
 }
-
 
 .category-arrow {
-
-    display:
-        inline-flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    width:
-        32px;
-
-    height:
-        32px;
-
-    border-radius:
-        50%;
-
-    background:
-        var(--accent);
-
-    color:
-        white;
-
-    font-size:
-        1.275rem;
-
-    font-weight:
-        800;
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 1.275rem;
+    font-weight: 800;
 }
-
 
 /* =====================================================
    DICTIONARY PAGE
 ====================================================== */
 
-#dictionary-page {
+#dictionary-page { display: none; }
 
-    display:
-        none;
-
-}
-
-
-/* =====================================================
-   DICTIONARY INTRO
-====================================================== */
-
-.dictionary-intro {
-
-    text-align:
-        center;
-
-    margin-bottom:
-        30px;
-
-}
-
+.dictionary-intro { text-align: center; margin-bottom: 30px; }
 
 .dictionary-title {
-
-    margin:
-        0;
-
-    font-size:
-        2.375rem;
-
-    font-weight:
-        800;
-
-    color:
-        var(--ink);
-
+    margin: 0;
+    font-size: 2.375rem;
+    font-weight: 800;
+    color: var(--ink);
 }
-
 
 .dictionary-subtitle {
-
-    margin:
-        9px auto 0;
-
-    max-width:
-        700px;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.315rem;
-
-    line-height:
-        1.55;
-
+    margin: 9px auto 0;
+    max-width: 700px;
+    color: var(--ink-soft);
+    font-size: 1.315rem;
+    line-height: 1.55;
 }
-
 
 .dictionary-title::after {
-
-    content:
-        "";
-
-    display:
-        block;
-
-    width:
-        60px;
-
-    height:
-        4px;
-
-    margin:
-        11px auto 0;
-
-    border-radius:
-        999px;
-
-    background:
-        var(--nav-dictionary);
-
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 11px auto 0;
+    border-radius: 999px;
+    background: var(--blue);
 }
 
-
-/* =====================================================
-   DICTIONARY SEARCH
-====================================================== */
-
-.dictionary-search-wrapper {
-
-    width:
-        min(850px, 100%);
-
-    margin:
-        0 auto 35px;
-
-}
-
+.dictionary-search-wrapper { width: min(850px, 100%); margin: 0 auto 35px; }
 
 .dictionary-search-box {
-
-    position:
-        relative;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    width:
-        100%;
-
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
 }
-
 
 .dictionary-search-icon {
-
-    position:
-        absolute;
-
-    left:
-        18px;
-
-    top:
-        50%;
-
-    transform:
-        translateY(-50%);
-
-    font-size:
-        1.35rem;
-
-    pointer-events:
-        none;
-
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.35rem;
+    pointer-events: none;
 }
-
 
 #dictionary-search {
-
-    width:
-        100%;
-
-    padding:
-        15px 20px 15px 52px;
-
-    border:
-        1.5px solid
-        #d0d0d0;
-
-    border-radius:
-        16px;
-
-    outline:
-        none;
-
-    background:
-        rgba(255, 255, 255, 0.95);
-
-    color:
-        var(--ink);
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.2rem;
-
-    box-shadow:
-        0 7px 20px
-        rgba(20, 58, 107, 0.055);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-
+    width: 100%;
+    padding: 15px 20px 15px 52px;
+    border: 1.5px solid #d0d0d0;
+    border-radius: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.2rem;
+    box-shadow: 0 7px 20px rgba(20, 58, 107, 0.055);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-
-#dictionary-search::placeholder {
-
-    color:
-        #9a9a9a;
-
-}
-
+#dictionary-search::placeholder { color: #9a9a9a; }
 
 #dictionary-search:focus {
-
-    border-color:
-        var(--nav-dictionary);
-
-    box-shadow:
-        0 0 0 4px
-        rgba(0, 0, 0, 0.08);
-
+    border-color: var(--nav-dictionary);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
 }
-
-
-/* =====================================================
-   DICTIONARY RESULTS INFO
-====================================================== */
 
 .dictionary-results-info {
-
-    width:
-        min(1000px, 100%);
-
-    margin:
-        0 auto 16px;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.05rem;
-
-    font-weight:
-        700;
-
+    width: min(1000px, 100%);
+    margin: 0 auto 16px;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    font-weight: 700;
 }
-
-
-/* =====================================================
-   DICTIONARY RESULTS
-====================================================== */
 
 .dictionary-results {
-
-    width:
-        min(1000px, 100%);
-
-    margin:
-        0 auto;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(0, 1fr)
-        );
-
-    gap:
-        14px;
-
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
 }
-
-
-/* =====================================================
-   DICTIONARY WORD CARD
-====================================================== */
 
 .dictionary-word-card {
-
-    position:
-        relative;
-
-    display:
-        block;
-
-    padding:
-        20px 22px 18px 25px;
-
-    border:
-        1px solid
-        #d0d0d0;
-
-    border-radius:
-        17px;
-
-    background:
-        rgba(255, 255, 255, 0.95);
-
-    text-decoration:
-        none;
-
-    box-shadow:
-        0 6px 18px
-        rgba(20, 58, 107, 0.05);
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        border-color 0.2s ease;
-
+    position: relative;
+    display: block;
+    padding: 18px 24px 17px 25px;
+    border: 1px solid #d0d0d0;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 18px rgba(20, 58, 107, 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
-
 
 .dictionary-word-card::before {
-
-    content:
-        "";
-
-    position:
-        absolute;
-
-    top:
-        0;
-
-    left:
-        0;
-
-    width:
-        4px;
-
-    height:
-        100%;
-
-    border-radius:
-        17px 0 0 17px;
-
-    background:
-        var(--nav-dictionary);
-
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 17px 0 0 17px;
+    background: var(--nav-dictionary);
 }
-
 
 .dictionary-word-card:hover {
-
-    transform:
-        translateY(-3px);
-
-    border-color:
-        var(--nav-dictionary);
-
-    box-shadow:
-        0 12px 25px
-        rgba(20, 58, 107, 0.10);
-
+    border-color: var(--nav-dictionary);
+    box-shadow: 0 12px 25px rgba(20, 58, 107, 0.10);
 }
-/* =====================================================
-   DICTIONARY AUDIO BUTTON
-====================================================== */
+
+/* Headword line: word + audio, then phonetics and word class */
+
+.dictionary-word-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+.dictionary-word-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+}
 
 .dictionary-word-audio {
-
-    position:
-        absolute;
-
-    top:
-        16px;
-
-    right:
-        16px;
-
-    width:
-        38px;
-
-    height:
-        38px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    border:
-        1px solid
-        #d0d0d0;
-
-    border-radius:
-        50%;
-
-    background:
-        #f5f5f5;
-
-    color:
-        var(--nav-dictionary);
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.15rem;
-
-    cursor:
-        pointer;
-
-    transition:
-        transform 0.18s ease,
-        background 0.18s ease,
-        border-color 0.18s ease,
-        box-shadow 0.18s ease;
-
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #d0d0d0;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: var(--nav-dictionary);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-
 
 .dictionary-word-audio:hover {
-
-    transform:
-        scale(1.08);
-
-    background:
-        #ffffff;
-
-    border-color:
-        var(--nav-dictionary);
-
-    box-shadow:
-        0 5px 12px
-        rgba(0, 0, 0, 0.10);
-
+    transform: scale(1.08);
+    background: #ffffff;
+    border-color: var(--nav-dictionary);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
 }
 
-
-.dictionary-word-audio:active {
-
-    transform:
-        scale(0.94);
-
-}
-
+.dictionary-word-audio:active { transform: scale(0.94); }
 
 .dictionary-word-audio.playing {
-
-    background:
-        var(--nav-dictionary);
-
-    border-color:
-        var(--nav-dictionary);
-
-    color:
-        white;
-
+    background: var(--nav-dictionary);
+    border-color: var(--nav-dictionary);
+    color: white;
 }
-
-
-/* Prevent the audio button from looking like
-   part of the clickable dictionary card */
-
-.dictionary-word-card {
-
-    padding-right:
-        72px;
-
-}
-
-
-/* =====================================================
-   DICTIONARY WORD
-====================================================== */
 
 .dictionary-word-vietnamese {
-
-    margin:
-        0 0 4px;
-
-    color:
-        var(--ink);
-
-    font-size:
-        1.45rem;
-
-    font-weight:
-        800;
-
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.45rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
 }
-
-
-.dictionary-word-english {
-
-    margin:
-        0;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.08rem;
-
-    line-height:
-        1.45;
-
-}
-
 
 .dictionary-word-phonetic {
-
-    margin:
-        7px 0 0;
-
-    color:
-        rgb(0, 116, 217);
-
-    font-size:
-        0.98rem;
-
-    font-style:
-        italic;
-
+    margin: 0;
+    color: rgb(0, 116, 217);
+    font-size: 0.98rem;
+    font-style: italic;
 }
 
+.dictionary-word-class {
+    margin: 0;
+    color: #555555;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
 
-/* =====================================================
-   DICTIONARY TOPIC
-====================================================== */
+.dictionary-word-english {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 1.08rem;
+    line-height: 1.45;
+}
 
 .dictionary-word-topic {
-
-    margin:
-        7px 0 0;
-
-    color:
-        #555555;
-
-    font-size:
-        0.92rem;
-
-    font-weight:
-        700;
-
+    margin: 7px 0 0;
+    color: #555555;
+    font-size: 0.92rem;
+    font-weight: 700;
 }
-
-
-/* =====================================================
-   DICTIONARY EMPTY
-====================================================== */
 
 .dictionary-empty {
-
-    grid-column:
-        1 / -1;
-
-    padding:
-        45px 25px;
-
-    border:
-        1px solid
-        var(--line);
-
-    border-radius:
-        18px;
-
-    background:
-        rgba(255, 255, 255, 0.8);
-
-    color:
-        var(--ink-soft);
-
-    text-align:
-        center;
-
+    grid-column: 1 / -1;
+    padding: 45px 25px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ink-soft);
+    text-align: center;
 }
 
+.dictionary-empty-icon { display: block; margin-bottom: 10px; font-size: 2.375rem; }
+.dictionary-empty strong { display: block; margin-bottom: 5px; color: var(--ink); }
 
-.dictionary-empty-icon {
+/* =====================================================
+   LISTENING TEST PAGE
+====================================================== */
 
-    display:
-        block;
+#listening-test-page { display: none; }
 
-    margin-bottom:
-        10px;
+.listening-test-intro { text-align: center; margin-bottom: 30px; }
 
-    font-size:
-        2.375rem;
-
+.listening-test-title {
+    margin: 0;
+    font-size: 2.375rem;
+    font-weight: 800;
+    color: var(--ink);
 }
 
-
-.dictionary-empty strong {
-
-    display:
-        block;
-
-    margin-bottom:
-        5px;
-
-    color:
-        var(--ink);
-
+.listening-test-subtitle {
+    margin: 9px auto 0;
+    max-width: 780px;
+    color: var(--ink-soft);
+    font-size: 1.315rem;
+    line-height: 1.65;
 }
 
+.listening-test-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 11px auto 0;
+    border-radius: 999px;
+    background: var(--nav-listening-test);
+}
+
+.listening-test-description {
+    width: min(900px, 100%);
+    margin: 0 auto 34px;
+    padding: 28px 32px;
+    border: 1px solid #d5dfeb;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 24px rgba(20, 58, 107, 0.055);
+}
+
+.listening-test-description p {
+    margin: 0 0 15px;
+    color: var(--ink-soft);
+    font-size: 1.13rem;
+    line-height: 1.65;
+}
+
+.listening-test-description p:last-child { margin-bottom: 0; }
+.listening-test-description strong { color: var(--ink); }
+
+.listening-test-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 auto 38px;
+}
+
+.listening-test-filter {
+    min-width: 125px;
+    padding: 10px 20px;
+    border: 1px solid #d5dfeb;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(20, 58, 107, 0.055);
+    transition: 0.2s ease;
+}
+
+.listening-test-filter:hover {
+    transform: translateY(-2px);
+    border-color: var(--nav-listening-test);
+    color: var(--nav-listening-test);
+}
+
+.listening-test-filter.active {
+    background: var(--nav-listening-test);
+    border-color: var(--nav-listening-test);
+    color: white;
+    box-shadow: 0 6px 15px rgba(20, 58, 107, 0.18);
+}
+
+.listening-test-list {
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.listening-test-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    aspect-ratio: 1 / 1;
+    padding: 27px 28px;
+    border: 1px solid #d5dfeb;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    box-shadow: 0 7px 20px rgba(20, 58, 107, 0.055);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.listening-test-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    border-radius: 20px 20px 0 0;
+    background: var(--nav-listening-test);
+}
+
+.listening-test-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--nav-listening-test);
+    box-shadow: 0 14px 30px rgba(20, 58, 107, 0.11);
+}
+
+.listening-test-start {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #3A6EA5;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.listening-test-start:hover { background: #143a6b; transform: translateY(-1px); }
+
+/* LISTENING TEST - COMING SOON */
+
+.listening-test-card.coming-soon {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.listening-test-card.coming-soon:hover {
+    transform: none;
+    border-color: #d5dfeb;
+    box-shadow: 0 7px 20px rgba(20, 58, 107, 0.055);
+}
+
+.listening-test-start.disabled {
+    background: #9aa9b8;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+.listening-test-card-content { min-width: 0; width: 100%; flex: 1; }
+
+.listening-test-number {
+    margin: 0 0 6px;
+    color: var(--nav-listening-test);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.listening-test-card-title {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.listening-test-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    color: #607890;
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.listening-test-card-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.listening-test-empty {
+    padding: 45px 25px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.listening-test-empty strong { display: block; margin-bottom: 5px; color: var(--ink); }
+
+@media (max-width: 700px) {
+    .listening-test-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .listening-test-card { padding: 22px 20px; }
+    .listening-test-card-title { font-size: 1.3rem; }
+    .listening-test-card-description { font-size: 0.98rem; }
+    .listening-test-card-footer { align-items: flex-start; flex-direction: column; }
+    .listening-test-meta { white-space: normal; }
+    .listening-test-start { width: 100%; min-width: 0; }
+}
+
+@media (max-width: 430px) {
+    .listening-test-list { grid-template-columns: 1fr; }
+    .listening-test-card { aspect-ratio: auto; min-height: 300px; }
+}
 
 /* =====================================================
    SUPPORT PAGE
 ====================================================== */
 
-#support-page {
+#support-page { display: none; }
 
-    display:
-        none;
-
-}
-
-
-.support-intro {
-
-    text-align:
-        center;
-
-    margin-bottom:
-        30px;
-
-}
-
+.support-intro { text-align: center; margin-bottom: 30px; }
 
 .support-title {
-
-    margin:
-        0;
-
-    font-size:
-        2.375rem;
-
-    font-weight:
-        800;
-
-    color:
-        var(--ink);
-
+    margin: 0;
+    font-size: 2.375rem;
+    font-weight: 800;
+    color: var(--ink);
 }
-
 
 .support-subtitle {
-
-    margin:
-        9px auto 0;
-
-    max-width:
-        700px;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.315rem;
-
-    line-height:
-        1.55;
-
+    margin: 9px auto 0;
+    max-width: 700px;
+    color: var(--ink-soft);
+    font-size: 1.315rem;
+    line-height: 1.55;
 }
-
 
 .support-title::after {
-
-    content:
-        "";
-
-    display:
-        block;
-
-    width:
-        60px;
-
-    height:
-        4px;
-
-    margin:
-        11px auto 0;
-
-    border-radius:
-        999px;
-
-    background:
-        var(--nav-support);
-
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 11px auto 0;
+    border-radius: 999px;
+    background: var(--nav-support);
 }
-
 
 .support-card {
-
-    width:
-        min(850px, 94%);
-
-    margin:
-        0 auto;
-
-    padding:
-        38px 42px;
-
-    background:
-        rgba(255, 255, 255, 0.96);
-
-    border:
-        1.5px solid
-        #d8d8d8;
-
-    border-radius:
-        24px;
-
-    box-shadow:
-        0 18px 50px
-        rgba(0, 0, 0, 0.08);
-
+    width: min(850px, 94%);
+    margin: 0 auto;
+    padding: 38px 42px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid #d8d8d8;
+    border-radius: 24px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
 }
 
-
-.support-field {
-
-    margin-bottom:
-        20px;
-
-}
-
+.support-field { margin-bottom: 20px; }
 
 .support-field label {
-
-    display:
-        block;
-
-    margin-bottom:
-        8px;
-
-    color:
-        var(--ink);
-
-    font-size:
-        1.08rem;
-
-    font-weight:
-        800;
-
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 800;
 }
-
 
 .support-field input,
 .support-field select,
 .support-field textarea {
-
-    width:
-        100%;
-
-    border:
-        1.5px solid
-        #d0d0d0;
-
-    border-radius:
-        14px;
-
-    background:
-        #ffffff;
-
-    color:
-        var(--ink);
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.08rem;
-
-    outline:
-        none;
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-
+    width: 100%;
+    border: 1.5px solid #d0d0d0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.08rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 
 .support-field input,
-.support-field select {
+.support-field select { padding: 13px 15px; }
 
-    padding:
-        13px 15px;
-
-}
-
-
-.support-field textarea {
-
-    min-height:
-        150px;
-
-    resize:
-        vertical;
-
-    padding:
-        14px 15px;
-
-}
-
+.support-field textarea { min-height: 150px; resize: vertical; padding: 14px 15px; }
 
 .support-field input:focus,
 .support-field select:focus,
 .support-field textarea:focus {
-
-    border-color:
-        var(--nav-support);
-
-    box-shadow:
-        0 0 0 4px
-        rgba(0, 0, 0, 0.07);
-
+    border-color: var(--nav-support);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.07);
 }
-
 
 .support-submit {
-
-    width:
-        100%;
-
-    padding:
-        13px 20px;
-
-    border:
-        0;
-
-    border-radius:
-        999px;
-
-    background:
-        #333333;
-
-    color:
-        #ffffff;
-
-    font-family:
-        inherit;
-
-    font-size:
-        1.12rem;
-
-    font-weight:
-        800;
-
-    cursor:
-        pointer;
-
-    box-shadow:
-        inset 0 -3px 0
-        rgba(0, 0, 0, 0.18);
-
-    transition:
-        0.2s ease;
-
+    width: 100%;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #333333;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.12rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+    transition: 0.2s ease;
 }
 
-
-.support-submit:hover {
-
-    background:
-        #111111;
-
-    transform:
-        translateY(-2px);
-
-}
-
-
-.support-submit:disabled {
-
-    opacity:
-        0.6;
-
-    cursor:
-        not-allowed;
-
-    transform:
-        none;
-
-}
-
+.support-submit:hover { background: #111111; transform: translateY(-2px); }
+.support-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 .support-message {
-
-    display:
-        none;
-
-    margin-top:
-        18px;
-
-    padding:
-        13px 15px;
-
-    border-radius:
-        12px;
-
-    text-align:
-        center;
-
-    font-size:
-        1rem;
-
-    font-weight:
-        700;
-
+    display: none;
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
 }
 
-
-.support-message.success {
-
-    display:
-        block;
-
-    background:
-        #eaf8ef;
-
-    border:
-        1px solid
-        #bfe5ca;
-
-    color:
-        #18733a;
-
-}
-
-
-.support-message.error {
-
-    display:
-        block;
-
-    background:
-        #fff0f3;
-
-    border:
-        1px solid
-        #efc4cd;
-
-    color:
-        #a52d46;
-
-}
-
+.support-message.success { display: block; background: #eaf8ef; border: 1px solid #bfe5ca; color: #18733a; }
+.support-message.error { display: block; background: #fff0f3; border: 1px solid #efc4cd; color: #a52d46; }
 
 /* =====================================================
-   LOADING
+   LOADING / EMPTY / ERROR
 ====================================================== */
 
 .loading {
-
-    grid-column:
-        1 / -1;
-
-    padding:
-        50px;
-
-    text-align:
-        center;
-
-    color:
-        var(--ink-soft);
-
-    font-size:
-        1.15rem;
-
+    grid-column: 1 / -1;
+    padding: 50px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 1.15rem;
 }
-
-
-/* =====================================================
-   EMPTY STATE
-====================================================== */
 
 .empty-state {
-
-    grid-column:
-        1 / -1;
-
-    padding:
-        45px 25px;
-
-    border:
-        1px solid
-        var(--line);
-
-    border-radius:
-        18px;
-
-    background:
-        rgba(255, 255, 255, 0.8);
-
-    color:
-        var(--ink-soft);
-
-    text-align:
-        center;
-
+    grid-column: 1 / -1;
+    padding: 45px 25px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ink-soft);
+    text-align: center;
 }
 
-
-.empty-state-icon {
-
-    display:
-        block;
-
-    margin-bottom:
-        10px;
-
-    font-size:
-        2.375rem;
-
-}
-
-
-.empty-state strong {
-
-    display:
-        block;
-
-    margin-bottom:
-        5px;
-
-    color:
-        var(--ink);
-
-}
-
-
-/* =====================================================
-   ERROR
-====================================================== */
+.empty-state-icon { display: block; margin-bottom: 10px; font-size: 2.375rem; }
+.empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); }
 
 .error-message {
-
-    grid-column:
-        1 / -1;
-
-    padding:
-        25px;
-
-    background:
-        #fff3f1;
-
-    border:
-        1px solid
-        #edcec8;
-
-    border-radius:
-        16px;
-
-    color:
-        #9a3324;
-
-    text-align:
-        center;
-
+    grid-column: 1 / -1;
+    padding: 25px;
+    background: #fff3f1;
+    border: 1px solid #edcec8;
+    border-radius: 16px;
+    color: #9a3324;
+    text-align: center;
 }
 
-
-/* =====================================================
-   HIDDEN
-====================================================== */
-
-.hidden {
-
-    display:
-        none !important;
-
-}
-
+.hidden { display: none !important; }
 
 /* =====================================================
    FOOTER
 ====================================================== */
 
 footer {
-
-    padding:
-        15px 20px 38px;
-
-    color:
-        #7c93aa;
-
-    font-size:
-        1.175rem;
-
-    text-align:
-        center;
-
+    padding: 15px 20px 38px;
+    color: #7c93aa;
+    font-size: 1.175rem;
+    text-align: center;
 }
-
 
 .footer-line {
-
-    width:
-        min(1400px, 94%);
-
-    height:
-        1px;
-
-    margin:
-        0 auto 20px;
-
-    background:
-        #d8e5f0;
-
+    width: min(1400px, 94%);
+    height: 1px;
+    margin: 0 auto 20px;
+    background: #d8e5f0;
 }
 
+/* =====================================================
+   FLOATING PREPLY DISCOUNT BADGE
+   Only exists in the lobby (this page). Game pages
+   (category.html, etc.) do not contain it.
+====================================================== */
+
+.preply-float {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.preply-float-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px 11px 14px;
+    border-radius: 999px;
+    background: var(--nav-about);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15), 0 8px 20px rgba(252, 73, 109, 0.822);
+    animation: preplyPulse 2.4s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+
+.preply-float-link:hover { transform: translateY(-3px); animation-play-state: paused; }
+
+.preply-float-icon { font-size: 1.4rem; line-height: 1; }
+
+.preply-float-text small {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.preply-float-close {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@keyframes preplyPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preply-float-link { animation: none; }
+}
 
 /* =====================================================
    MOBILE
@@ -3107,308 +1339,70 @@ footer {
 
 @media (max-width: 700px) {
 
-    header {
+    header { min-height: 285px; padding: 60px 18px 50px; }
+    header h1 { font-size: 3.125rem; }
+    header p { font-size: 1.355rem; }
 
-        min-height:
-            285px;
-
-        padding:
-            60px 18px 50px;
-
-    }
-
-
-    header h1 {
-
-        font-size:
-            3.125rem;
-
-    }
-
-
-    header p {
-
-        font-size:
-            1.355rem;
-
-    }
-
-
-    .container {
-
-        width:
-            94%;
-
-        padding:
-            28px 0 50px;
-
-    }
-
+    .container { width: 94%; padding: 28px 0 50px; }
 
     /* NAV */
-
-    .main-navigation {
-
-        margin-bottom:
-            32px;
-
-    }
-
-
-    .main-nav-link {
-
-        padding:
-            4px 9px;
-
-        font-size:
-            1.06rem;
-
-    }
-
-
-    .main-nav-link::after {
-
-        left:
-            9px;
-
-        right:
-            9px;
-
-    }
-
-
-    .nav-separator {
-
-        font-size:
-            1.1rem;
-
-    }
-
+    .main-navigation { margin-bottom: 32px; padding: 6px; }
+    .main-nav-link { padding: 8px 14px; font-size: 1rem; }
+    .main-nav-link.nav-support { margin-left: 2px; padding-left: 16px; }
 
     /* ABOUT */
-
-    .about-card {
-
-        width:
-            100%;
-
-        padding:
-            30px 22px;
-
-        border-radius:
-            20px;
-
-    }
-
-
-    .about-card h2 {
-
-        font-size:
-            2.025rem;
-
-    }
-
-
-    .about-card > p {
-
-        font-size:
-            1.255rem;
-
-    }
-
-
-    .intro-features {
-
-        grid-template-columns:
-            1fr;
-
-        gap:
-            14px;
-
-    }
-
-
-    .intro-bottom {
-
-        flex-direction:
-            column;
-
-        align-items:
-            flex-start;
-
-    }
-
-
-    .start-btn {
-
-        width:
-            100%;
-
-        text-align:
-            center;
-
-    }
-
+    .about-card { width: 100%; padding: 30px 22px; border-radius: 20px; }
+    .about-card h2 { font-size: 2.025rem; }
+    .about-card > p { font-size: 1.255rem; }
+    .intro-features { grid-template-columns: 1fr; gap: 14px; }
+    .intro-bottom { flex-direction: column; align-items: flex-start; }
+    .start-btn { width: 100%; text-align: center; }
 
     /* CONTENT */
-
     .section-title,
     .dictionary-title,
-    .support-title {
-
-        font-size:
-            2.025rem;
-
-    }
-
+    .listening-test-title,
+    .support-title { font-size: 2.025rem; }
 
     .section-subtitle,
     .dictionary-subtitle,
-    .support-subtitle {
+    .listening-test-subtitle,
+    .support-subtitle { font-size: 1.235rem; }
 
-        font-size:
-            1.235rem;
-
-    }
-
-
-    .content-tabs {
-
-        gap:
-            7px;
-
-        margin-bottom:
-            28px;
-
-    }
-
-
-    .content-tab {
-
-        padding:
-            9px 14px;
-
-        font-size:
-            1.05rem;
-
-    }
-
-
-    .content-stats {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
-        gap:
-            10px;
-
-    }
-
-
-    .stat-card {
-
-        padding:
-            14px 10px;
-
-    }
-
-
-    .stat-number {
-
-        font-size:
-            1.625rem;
-
-    }
-
-
-    .category-grid {
-
-        grid-template-columns:
-            1fr;
-
-        gap:
-            14px;
-
-    }
-
-
-    .category-card {
-
-        min-height:
-            200px;
-
-        padding:
-            21px;
-
-        border-radius:
-            17px;
-
-    }
-
+    .content-tabs { gap: 7px; margin-bottom: 28px; }
+    .content-tab { padding: 9px 14px; font-size: 1.05rem; }
+    .content-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 14px 10px; }
+    .stat-number { font-size: 1.625rem; }
+    .category-grid { grid-template-columns: 1fr; gap: 14px; }
+    .category-card { min-height: 200px; padding: 21px; border-radius: 17px; }
 
     /* DICTIONARY */
+    .dictionary-search-wrapper { margin-bottom: 28px; }
+    #dictionary-search { font-size: 1.08rem; padding: 14px 15px 14px 48px; }
+    .dictionary-results { grid-template-columns: 1fr; gap: 12px; }
+    .dictionary-results-info { font-size: 1rem; }
+    .dictionary-word-card { padding: 16px 18px 15px 22px; }
 
-    .dictionary-search-wrapper {
-
-        margin-bottom:
-            28px;
-
-    }
-
-
-    #dictionary-search {
-
-        font-size:
-            1.08rem;
-
-        padding:
-            14px 15px 14px 48px;
-
-    }
-
-
-    .dictionary-results {
-
-        grid-template-columns:
-            1fr;
-
-        gap:
-            12px;
-
-    }
-
-
-    .dictionary-results-info {
-
-        font-size:
-            1rem;
-
-    }
-
-
-    .dictionary-word-card {
-
-        padding:
-            18px 19px 17px 22px;
-
-    }
-
+    /* LISTENING TEST */
+    .listening-test-description { padding: 23px 20px; border-radius: 18px; }
+    .listening-test-description p { font-size: 1.05rem; }
+    .listening-test-filters { gap: 7px; margin-bottom: 28px; }
+    .listening-test-filter { min-width: auto; padding: 9px 14px; font-size: 1.02rem; }
+    .listening-test-card { align-items: stretch; flex-direction: column; gap: 20px; padding: 23px 20px 21px 23px; border-radius: 18px; }
+    .listening-test-card::before { border-radius: 18px 0 0 18px; }
+    .listening-test-card-title { font-size: 1.4rem; }
+    .listening-test-card-description { font-size: 1.04rem; }
+    .listening-test-card-footer { width: 100%; justify-content: space-between; gap: 12px; }
+    .listening-test-meta { font-size: 0.9rem; }
+    .listening-test-start { min-width: 115px; padding: 10px 15px; font-size: 0.92rem; }
 
     /* SUPPORT */
+    .support-card { width: 100%; padding: 28px 20px; border-radius: 20px; }
 
-    .support-card {
-
-        width:
-            100%;
-
-        padding:
-            28px 20px;
-
-        border-radius:
-            20px;
-
-    }
-
+    /* FLOATING PREPLY BADGE */
+    .preply-float { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .preply-float-link { padding: 9px 14px 9px 11px; font-size: 0.95rem; }
 }
 
 </style>
@@ -3423,10 +1417,7 @@ footer {
 
 <header>
 
-    <h1>
-        Survival Vietnamese
-    </h1>
-
+    <h1>Survival Vietnamese</h1>
 
     <p>
         Learn Vietnamese.
@@ -3434,145 +1425,73 @@ footer {
         Survive real life.
     </p>
 
-
-    <div
-        class="header-line"
-        aria-hidden="true"
-    ></div>
+    <div class="header-line" aria-hidden="true"></div>
 
 </header>
 
-<div
-    class="header-divider"
-    aria-hidden="true"
-></div>
+<div class="header-divider" aria-hidden="true"></div>
 
 <!-- =====================================================
      MAIN
 ====================================================== -->
 
-<main
-    class="container"
->
+<main class="container">
 
+<!-- MAIN NAVIGATION -->
 
-<!-- =================================================
-     MAIN NAVIGATION
-================================================== -->
+<nav class="main-navigation" aria-label="Main navigation">
 
-<nav
-    class="main-navigation"
-    aria-label="Main navigation"
->
+    <button type="button" class="main-nav-link nav-about active" data-page="about">About</button>
 
+    <span class="nav-separator" aria-hidden="true">|</span>
 
-    <button
-        type="button"
-        class="main-nav-link nav-about active"
-        data-page="about"
-    >
-        About
-    </button>
+    <button type="button" class="main-nav-link nav-vocabulary" data-page="vocabulary">Vocabulary</button>
 
+    <span class="nav-separator" aria-hidden="true">|</span>
 
-    <span
-        class="nav-separator"
-        aria-hidden="true"
-    >
-        |
-    </span>
+    <button type="button" class="main-nav-link nav-phrasesandsentences" data-page="phrases">Phrases &amp; Sentences</button>
 
+    <span class="nav-separator" aria-hidden="true">|</span>
 
-    <button
-        type="button"
-        class="main-nav-link nav-vocabulary"
-        data-page="vocabulary"
-    >
-        Vocabulary
-    </button>
+    <button type="button" class="main-nav-link nav-dictionary" data-page="dictionary">Dictionary</button>
 
+    <span class="nav-separator" aria-hidden="true">|</span>
 
-    <span
-        class="nav-separator"
-        aria-hidden="true"
-    >
-        |
-    </span>
+    <button type="button" class="main-nav-link nav-listening-test" data-page="listening-test">Listening Test</button>
 
+    <span class="nav-separator" aria-hidden="true">|</span>
 
-    <button
-        type="button"
-        class="main-nav-link nav-phrasesandsentences"
-        data-page="phrases"
-    >
-        Phrases &amp; Sentences
-    </button>
-
-
-    <span
-        class="nav-separator"
-        aria-hidden="true"
-    >
-        |
-    </span>
-
-
-    <button
-        type="button"
-        class="main-nav-link nav-dictionary"
-        data-page="dictionary"
-    >
-        Dictionary
-    </button>
-
-
-    <span
-        class="nav-separator"
-        aria-hidden="true"
-    >
-        |
-    </span>
-
-
-    <button
-        type="button"
-        class="main-nav-link nav-support"
-        data-page="support"
-    >
-        Support
-    </button>
-
+    <button type="button" class="main-nav-link nav-support" data-page="support">Support</button>
 
 </nav>
-
 
 <!-- =================================================
      ABOUT PAGE
 ================================================== -->
 
-<section
-    id="about-page"
-    aria-label="About Survival Vietnamese"
->
+<section id="about-page" aria-label="About Survival Vietnamese">
 
 <div class="about-card">
 
-    <p class="about-eyebrow">
-        About this website
-    </p>
+    <p class="about-eyebrow">About this website</p>
 
-    <h2>
-        A free and simple way to practice Vietnamese
-    </h2>
+    <h2>A free and simple way to practice Vietnamese</h2>
 
     <p>
-        Hello! I’m Duong, a native Vietnamese speaker from Ho Chi Minh City.
+        Hello! I’m Duong, a native Vietnamese speaker from Ho Chi Minh City
+        and
+        <a
+            href="https://preply.in/DUONG6EN32308690102?ts=17876464"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="preply-link"
+        >a personal tutor on Preply</a>.
     </p>
 
     <p>
         I created Survival Vietnamese as a free resource using
         <strong>Southern Vietnamese</strong> for beginners (A0-A1)
-        who want to practice speaking Vietnamese for everyday communication.
+        who want to practice Vietnamese for everyday communication.
     </p>
 
     <p>
@@ -3580,94 +1499,43 @@ footer {
         then practice what you learn through short interactive games.
     </p>
 
-
     <p>
-        <strong>
-            Learn a little. Practice often. Remember more.
-        </strong>
+        <strong>Learn a little. Practice often. Remember more.</strong>
     </p>
 
-    <a
-        href="https://preply.in/DUONG6EN32308690102?ts=17876464"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="preply-link"
-    >
-        Vietnamese lessons with me on Preply →
-    </a>
-
+    <p>
+        🎁
+        <a
+            href="https://preply.com/en/?pref=MjUwMzI4MTc=&id=1795185142.680209&ep=w1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="preply-link"
+        >Get 30% off your first trial lesson on Preply →</a>
+    </p>
 
     <div class="intro-features">
 
-
         <div class="intro-feature feature-games">
-
-            <div
-                class="intro-feature-icon"
-                aria-hidden="true"
-            >
-                🎮
-            </div>
-
-            <h3>
-                Interactive Games
-            </h3>
-
-            <p>
-                Practice what you learn through
-                quick and simple games.
-            </p>
-
+            <div class="intro-feature-icon" aria-hidden="true">🎮</div>
+            <h3>Interactive Games</h3>
+            <p>Practice what you learn through quick and simple games.</p>
         </div>
-
 
         <div class="intro-feature feature-practice">
-
-            <div
-                class="intro-feature-icon"
-                aria-hidden="true"
-            >
-                📚
-            </div>
-
-            <h3>
-                Practical Vietnamese
-            </h3>
-
-            <p>
-                Learn useful words, phrases,
-                and everyday sentences.
-            </p>
-
+            <div class="intro-feature-icon" aria-hidden="true">📚</div>
+            <h3>Practical Vietnamese</h3>
+            <p>Learn useful words, phrases, and everyday sentences.</p>
         </div>
-
 
         <div class="intro-feature feature-beginner">
-
-            <div
-                class="intro-feature-icon"
-                aria-hidden="true"
-            >
-                🌱
-            </div>
-
-            <h3>
-                Beginner Friendly
-            </h3>
-
-            <p>
-                Start from the basics and build
-                your Vietnamese step by step.
-            </p>
-
+            <div class="intro-feature-icon" aria-hidden="true">🌱</div>
+            <h3>Beginner Friendly</h3>
+            <p>Start from the basics and build your Vietnamese step by step.</p>
         </div>
-
 
     </div>
 
-
     <div class="intro-divider"></div>
-
 
     <div class="intro-bottom">
 
@@ -3676,11 +1544,7 @@ footer {
             Vietnamese one word at a time.
         </p>
 
-        <button
-            type="button"
-            class="start-btn"
-            data-page="vocabulary"
-        >
+        <button type="button" class="start-btn" data-page="vocabulary">
             Start Learning →
         </button>
 
@@ -3690,152 +1554,59 @@ footer {
 
 </section>
 
-
 <!-- =================================================
      CONTENT PAGE
 ================================================== -->
 
-<section
-    id="content-page"
-    aria-label="Vietnamese learning content"
->
-
+<section id="content-page" aria-label="Vietnamese learning content">
 
     <div class="page-intro">
 
+        <h2 id="content-title" class="section-title">Vocabulary</h2>
 
-        <h2
-            id="content-title"
-            class="section-title"
-        >
-            Vocabulary
-        </h2>
-
-
-        <p
-            id="content-subtitle"
-            class="section-subtitle"
-        >
+        <p id="content-subtitle" class="section-subtitle">
             Choose a category and practice Vietnamese
             through interactive games and activities.
         </p>
 
-
     </div>
 
-
     <!--
-    <div
-        class="content-tabs"
-        role="tablist"
-        aria-label="Content type"
-    >
-
-        <button
-            type="button"
-            class="content-tab active"
-            data-content-type="vocabulary"
-            role="tab"
-            aria-selected="true"
-        >
-            Vocabulary
-        </button>
-
-
-        <button
-            type="button"
-            class="content-tab"
-            data-content-type="phrases"
-            role="tab"
-            aria-selected="false"
-        >
-            Phrases &amp; Sentences
-        </button>
-
+    <div class="content-tabs" role="tablist" aria-label="Content type">
+        <button type="button" class="content-tab active" data-content-type="vocabulary" role="tab" aria-selected="true">Vocabulary</button>
+        <button type="button" class="content-tab" data-content-type="phrases" role="tab" aria-selected="false">Phrases &amp; Sentences</button>
     </div>
     -->
 
-
-    <div
-        id="content-stats"
-        class="content-stats"
-        aria-label="Content statistics"
-    >
-
+    <div id="content-stats" class="content-stats" aria-label="Content statistics">
 
         <div class="stat-card">
-
-            <span
-                id="total-items"
-                class="stat-number"
-            >
-                —
-            </span>
-
-
-            <span
-                id="total-items-label"
-                class="stat-label"
-            >
-                Games
-            </span>
-
+            <span id="total-items" class="stat-number">—</span>
+            <span id="total-items-label" class="stat-label">Games</span>
         </div>
-
 
         <div class="stat-card">
-
-            <span
-                id="total-categories"
-                class="stat-number"
-            >
-                —
-            </span>
-
-
-            <span
-                id="total-categories-label"
-                class="stat-label"
-            >
-                Topics
-            </span>
-
-        </div>
-
-
-    </div>
-
-
-    <div
-        id="category-container"
-        class="category-grid"
-    >
-
-        <div class="loading">
-            Loading topics...
+            <span id="total-categories" class="stat-number">—</span>
+            <span id="total-categories-label" class="stat-label">Topics</span>
         </div>
 
     </div>
 
+    <div id="category-container" class="category-grid">
+        <div class="loading">Loading topics...</div>
+    </div>
 
 </section>
-
 
 <!-- =================================================
      DICTIONARY PAGE
 ================================================== -->
 
-<section
-    id="dictionary-page"
-    aria-label="Vietnamese dictionary"
->
-
+<section id="dictionary-page" aria-label="Vietnamese dictionary">
 
     <div class="dictionary-intro">
 
-        <h2 class="dictionary-title">
-            Dictionary
-        </h2>
+        <h2 class="dictionary-title">Dictionary</h2>
 
         <p class="dictionary-subtitle">
             Search Vietnamese words, meanings, and
@@ -3844,20 +1615,11 @@ footer {
 
     </div>
 
-
-    <!-- SEARCH -->
-
     <div class="dictionary-search-wrapper">
 
         <div class="dictionary-search-box">
 
-            <span
-                class="dictionary-search-icon"
-                aria-hidden="true"
-            >
-                🔎
-            </span>
-
+            <span class="dictionary-search-icon" aria-hidden="true">🔎</span>
 
             <input
                 type="search"
@@ -3872,49 +1634,87 @@ footer {
 
     </div>
 
-
-    <!-- RESULTS INFO -->
-
-    <div
-        id="dictionary-results-info"
-        class="dictionary-results-info"
-    >
+    <div id="dictionary-results-info" class="dictionary-results-info">
         Loading dictionary...
     </div>
 
-
-    <!-- RESULTS -->
-
-    <div
-        id="dictionary-results"
-        class="dictionary-results"
-    >
-
-        <div class="loading">
-            Loading words...
-        </div>
-
+    <div id="dictionary-results" class="dictionary-results">
+        <div class="loading">Loading words...</div>
     </div>
-
 
 </section>
 
+<!-- =================================================
+     LISTENING TEST PAGE
+================================================== -->
+
+<section id="listening-test-page" aria-label="Vietnamese Listening Test">
+
+    <div class="listening-test-intro">
+
+        <h2 class="listening-test-title">Listening Test</h2>
+
+        <p class="listening-test-subtitle">
+            This test assesses your Vietnamese listening skills
+            through a variety of everyday situations.
+        </p>
+
+    </div>
+
+    <div class="listening-test-description">
+
+        <p>
+            The test takes approximately
+            <strong>25 minutes</strong>
+            and consists of two parts:
+        </p>
+
+        <p>
+            <strong>Part 1: Short Conversations — 10 minutes</strong>
+            <br>
+            Listen to 4 short conversations and answer
+            <strong>14 questions</strong>.
+        </p>
+
+        <p>
+            <strong>Part 2: Long Listening — 15 minutes</strong>
+            <br>
+            Listen to 2 longer paragraphs and answer
+            <strong>16 questions</strong>.
+        </p>
+
+        <p>
+            <em>
+                You may complete the full test (30 questions)
+                or choose either part separately.
+            </em>
+        </p>
+
+    </div>
+
+    <div class="listening-test-filters" role="tablist" aria-label="Listening test sections">
+
+        <button type="button" class="listening-test-filter active" data-listening-part="full" role="tab" aria-selected="true">FULL TEST</button>
+
+        <button type="button" class="listening-test-filter" data-listening-part="part1" role="tab" aria-selected="false">PART 1</button>
+
+        <button type="button" class="listening-test-filter" data-listening-part="part2" role="tab" aria-selected="false">PART 2</button>
+
+    </div>
+
+    <div id="listening-test-list" class="listening-test-list"></div>
+
+</section>
 
 <!-- =================================================
      SUPPORT PAGE
 ================================================== -->
 
-<section
-    id="support-page"
-    aria-label="Support and feedback"
->
-
+<section id="support-page" aria-label="Support and feedback">
 
     <div class="support-intro">
 
-        <h2 class="support-title">
-            Support
-        </h2>
+        <h2 class="support-title">Support</h2>
 
         <p class="support-subtitle">
             Found a mistake, have a suggestion, or want to
@@ -3923,71 +1723,27 @@ footer {
 
     </div>
 
-
     <div class="support-card">
 
-
-        <form
-            id="feedback-form"
-        >
-
+        <form id="feedback-form">
 
             <div class="support-field">
 
-                <label
-                    for="feedback-type"
-                >
-                    Feedback type
-                </label>
+                <label for="feedback-type">Feedback type</label>
 
-
-                <select
-                    id="feedback-type"
-                    name="feedback_type"
-                    required
-                >
-
-                    <option
-                        value=""
-                        disabled
-                        selected
-                    >
-                        Choose one...
-                    </option>
-
-
-                    <option value="Suggestion">
-                        Suggestion
-                    </option>
-
-
-                    <option value="Bug">
-                        Report a bug
-                    </option>
-
-
-                    <option value="Content">
-                        Content correction
-                    </option>
-
-
-                    <option value="Other">
-                        Other
-                    </option>
-
+                <select id="feedback-type" name="feedback_type" required>
+                    <option value="" disabled selected>Choose one...</option>
+                    <option value="Suggestion">Suggestion</option>
+                    <option value="Bug">Report a bug</option>
+                    <option value="Content">Content correction</option>
+                    <option value="Other">Other</option>
                 </select>
 
             </div>
 
-
             <div class="support-field">
 
-                <label
-                    for="feedback-message"
-                >
-                    Your feedback
-                </label>
-
+                <label for="feedback-message">Your feedback</label>
 
                 <textarea
                     id="feedback-message"
@@ -3998,15 +1754,9 @@ footer {
 
             </div>
 
-
-            <button
-                type="submit"
-                id="feedback-submit"
-                class="support-submit"
-            >
+            <button type="submit" id="feedback-submit" class="support-submit">
                 Send Feedback
             </button>
-
 
             <div
                 id="feedback-message-status"
@@ -4015,18 +1765,13 @@ footer {
                 aria-live="polite"
             ></div>
 
-
         </form>
-
 
     </div>
 
-
 </section>
 
-
 </main>
-
 
 <!-- =====================================================
      FOOTER
@@ -4040,6 +1785,27 @@ footer {
 
 </footer>
 
+<!-- =====================================================
+     FLOATING PREPLY BADGE (LOBBY ONLY)
+====================================================== -->
+
+<div class="preply-float" id="preply-float">
+
+    <a
+        href="https://preply.com/en/?pref=MjUwMzI4MTc=&id=1795185142.680209&ep=w1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="preply-float-link"
+        id="preply-float-link"
+    >
+        <span class="preply-float-icon" aria-hidden="true">🎁</span>
+        <span class="preply-float-text">
+            30% OFF
+            <small>Preply trial lesson</small>
+        </span>
+    </a>
+
+</div>
 
 <!-- =====================================================
      APPLICATION SCRIPT
@@ -4051,238 +1817,198 @@ footer {
    CONFIGURATION
 ====================================================== */
 
-const CATEGORY_FILE =
-    "categories.json";
-
+const CATEGORY_FILE = "categories.json";
 
 /* =====================================================
    STATE
 ====================================================== */
 
 let allCategories = {};
-
-let currentPage =
-    "about";
-
-let currentContentType =
-    "vocabulary";
-
+let currentPage = "about";
+let currentContentType = "vocabulary";
 let dictionaryWords = [];
+let currentListeningPart = "full";
 
+/*
+ * Add new test numbers here when new tests are created.
+ * Example: const LISTENING_TESTS = [1, 2, 3, 4, 5];
+ */
+const LISTENING_TESTS = [1, 2, 3];
 
 /* =====================================================
    ELEMENTS
 ====================================================== */
 
-const aboutPage =
-    document.getElementById(
-        "about-page"
+const aboutPage = document.getElementById("about-page");
+const contentPage = document.getElementById("content-page");
+const dictionaryPage = document.getElementById("dictionary-page");
+const listeningTestPage = document.getElementById("listening-test-page");
+const supportPage = document.getElementById("support-page");
+
+const contentTitle = document.getElementById("content-title");
+const contentSubtitle = document.getElementById("content-subtitle");
+const categoryContainer = document.getElementById("category-container");
+
+const totalItemsElement = document.getElementById("total-items");
+const totalItemsLabel = document.getElementById("total-items-label");
+const totalCategoriesElement = document.getElementById("total-categories");
+const totalCategoriesLabel = document.getElementById("total-categories-label");
+
+const dictionarySearch = document.getElementById("dictionary-search");
+const dictionaryResults = document.getElementById("dictionary-results");
+const dictionaryResultsInfo = document.getElementById("dictionary-results-info");
+
+const listeningTestList = document.getElementById("listening-test-list");
+const listeningTestFilters = document.querySelectorAll(".listening-test-filter");
+
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackType = document.getElementById("feedback-type");
+const feedbackMessage = document.getElementById("feedback-message");
+const feedbackSubmit = document.getElementById("feedback-submit");
+const feedbackStatus = document.getElementById("feedback-message-status");
+
+const mainNavLinks = document.querySelectorAll(".main-nav-link[data-page]");
+const contentTabs = document.querySelectorAll(".content-tab");
+const startButtons = document.querySelectorAll(".start-btn[data-page]");
+
+const preplyFloat = document.getElementById("preply-float");
+const preplyFloatClose = document.getElementById("preply-float-close");
+
+/* =====================================================
+   FLOATING PREPLY BADGE — LOBBY ONLY
+
+   The badge lives only in this lobby page. It is visible
+   on every lobby tab (About, Vocabulary, Phrases,
+   Dictionary, Listening Test, Support).
+
+   When the player opens a game (category.html,
+   phrases-and-sentences.html, listening test, ...) the
+   browser leaves this page, so the badge is gone there.
+   We also hide it instantly on click for a clean
+   transition, and re-show it when the lobby is restored
+   via the Back button (bfcache).
+====================================================== */
+
+let preplyBadgeDismissed = false;
+
+try {
+    preplyBadgeDismissed =
+        sessionStorage.getItem("hidePreplyBadge") === "1";
+} catch (e) {}
+
+
+function updatePreplyBadge(show = true) {
+
+    if (!preplyFloat) {
+        return;
+    }
+
+    preplyFloat.classList.toggle(
+        "hidden",
+        !show || preplyBadgeDismissed
     );
 
+}
 
-const contentPage =
-    document.getElementById(
-        "content-page"
+
+if (preplyFloatClose) {
+
+    preplyFloatClose.addEventListener(
+        "click",
+        () => {
+
+            preplyBadgeDismissed = true;
+
+            updatePreplyBadge(false);
+
+            try {
+                sessionStorage.setItem("hidePreplyBadge", "1");
+            } catch (e) {}
+
+        }
     );
 
-
-const dictionaryPage =
-    document.getElementById(
-        "dictionary-page"
-    );
+}
 
 
-const supportPage =
-    document.getElementById(
-        "support-page"
-    );
+/* Hide immediately when the player enters any game /
+   lesson / test link from the lobby. */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const gameLink =
+            event.target.closest(
+                ".category-card, .listening-test-start"
+            );
+
+        if (
+            gameLink &&
+            !event.target.closest(".dictionary-word-audio")
+        ) {
+
+            updatePreplyBadge(false);
+
+        }
+
+    }
+);
 
 
-const contentTitle =
-    document.getElementById(
-        "content-title"
-    );
+/* Back button / bfcache: the lobby is shown again. */
 
+window.addEventListener(
+    "pageshow",
+    event => {
 
-const contentSubtitle =
-    document.getElementById(
-        "content-subtitle"
-    );
+        if (event.persisted) {
 
+            updatePreplyBadge(true);
 
-const categoryContainer =
-    document.getElementById(
-        "category-container"
-    );
+        }
 
-
-const totalItemsElement =
-    document.getElementById(
-        "total-items"
-    );
-
-
-const totalItemsLabel =
-    document.getElementById(
-        "total-items-label"
-    );
-
-
-const totalCategoriesElement =
-    document.getElementById(
-        "total-categories"
-    );
-
-
-const totalCategoriesLabel =
-    document.getElementById(
-        "total-categories-label"
-    );
-
-
-const dictionarySearch =
-    document.getElementById(
-        "dictionary-search"
-    );
-
-
-const dictionaryResults =
-    document.getElementById(
-        "dictionary-results"
-    );
-
-
-const dictionaryResultsInfo =
-    document.getElementById(
-        "dictionary-results-info"
-    );
-
-
-const feedbackForm =
-    document.getElementById(
-        "feedback-form"
-    );
-
-
-const feedbackType =
-    document.getElementById(
-        "feedback-type"
-    );
-
-
-const feedbackMessage =
-    document.getElementById(
-        "feedback-message"
-    );
-
-
-const feedbackSubmit =
-    document.getElementById(
-        "feedback-submit"
-    );
-
-
-const feedbackStatus =
-    document.getElementById(
-        "feedback-message-status"
-    );
-
-
-const mainNavLinks =
-    document.querySelectorAll(
-        ".main-nav-link[data-page]"
-    );
-
-
-const contentTabs =
-    document.querySelectorAll(
-        ".content-tab"
-    );
-
-
-const startButtons =
-    document.querySelectorAll(
-        ".start-btn[data-page]"
-    );
-
+    }
+);
 
 /* =====================================================
    CATEGORY STYLE MAP
 ====================================================== */
 
 const categoryClasses = {
-
-    "Activities":
-        "category-activities",
-
-    "Clothes":
-        "category-clothes",
-
-    "Colors":
-        "category-colors",
-
-    "Describe Things":
-        "category-describe",
-
-    "Food and Drinks":
-        "category-food",
-
-    "Health":
-        "category-health",
-
-    "Numbers":
-        "category-numbers",
-
-    "People & Pronouns":
-        "category-pronouns",
-
-    "Places, Directions & Transportation":
-        "category-places-transport",
-
-    "Sentences":
-        "category-sentences",
-
-    "Useful Phrases":
-        "category-useful-phrases"
-
+    "Activities": "category-activities",
+    "Clothes": "category-clothes",
+    "Colors": "category-colors",
+    "Describe Things": "category-describe",
+    "Food and Drinks": "category-food",
+    "Health": "category-health",
+    "Numbers": "category-numbers",
+    "People & Pronouns": "category-pronouns",
+    "Places, Directions & Transportation": "category-places-transport",
+    "Sentences": "category-sentences",
+    "Useful Phrases": "category-useful-phrases"
 };
-
 
 /* =====================================================
    CATEGORY GROUPS
 ====================================================== */
 
 const vocabularyCategories = [
-
     "Activities",
-
     "Clothes",
-
     "Colors",
-
     "Describe Things",
-
     "Food and Drinks",
-
     "Health",
-
     "Numbers",
-
     "People & Pronouns",
-
     "Places, Directions & Transportation"
-
 ];
-
 
 const phraseCategories = [
-
     "Sentences",
-
     "Useful Phrases"
-
 ];
-
 
 /* =====================================================
    LOAD CATEGORIES.JSON
@@ -4290,521 +2016,262 @@ const phraseCategories = [
 
 async function loadCategories() {
 
-    const response =
-        await fetch(
-            CATEGORY_FILE,
-            {
-                cache:
-                    "no-store"
-            }
-        );
-
+    const response = await fetch(
+        CATEGORY_FILE,
+        { cache: "no-store" }
+    );
 
     if (!response.ok) {
-
         throw new Error(
             `Could not load categories.json (${response.status})`
         );
-
     }
 
-
-    const categories =
-        await response.json();
-
+    const categories = await response.json();
 
     if (
         !categories ||
         typeof categories !== "object" ||
         Array.isArray(categories)
     ) {
-
         throw new Error(
             "categories.json must contain a category object."
         );
-
     }
-
 
     return categories;
 
 }
 
-
 /* =====================================================
-   GET CATEGORY
+   CATEGORY HELPERS
 ====================================================== */
 
-function getCategory(
-    categoryName
-) {
+function getCategory(categoryName) {
 
-    const category =
-        allCategories[
-            categoryName
-        ];
-
+    const category = allCategories[categoryName];
 
     if (
         category &&
         typeof category === "object" &&
         !Array.isArray(category)
     ) {
-
         return category;
-
     }
-
 
     return null;
 
 }
 
 
-/* =====================================================
-   GET GAME COUNT
-====================================================== */
-
-function getGameCount(
-    category
-) {
+function getGameCount(category) {
 
     if (
-        !category ||
-        typeof category !== "object"
+        category &&
+        typeof category === "object" &&
+        Array.isArray(category.games)
     ) {
-
-        return 0;
-
-    }
-
-
-    if (
-        Array.isArray(
-            category.games
-        )
-    ) {
-
         return category.games.length;
-
     }
-
 
     return 0;
 
 }
 
 
-/* =====================================================
-   GET LESSON COUNT
-====================================================== */
-
-function getLessonCount(
-    category
-) {
+function getLessonCount(category) {
 
     if (
-        !category ||
-        typeof category !== "object"
+        category &&
+        typeof category === "object" &&
+        Array.isArray(category.lessons)
     ) {
-
-        return 0;
-
-    }
-
-
-    if (
-        Array.isArray(
-            category.lessons
-        )
-    ) {
-
         return category.lessons.length;
-
     }
-
 
     return 0;
 
 }
 
 
-/* =====================================================
-   GET PHRASE COUNT
-====================================================== */
-
-function getPhraseCount(
-    category
-) {
+function getPhraseCount(category) {
 
     if (
         category &&
         typeof category.phraseCount === "number"
     ) {
-
         return category.phraseCount;
-
     }
-
 
     return 0;
 
 }
 
 
-/* =====================================================
-   GET CATEGORY ITEM COUNT
-====================================================== */
+function getCategoryItemCount(categoryName, category) {
 
-function getCategoryItemCount(
-    categoryName,
-    category
-) {
-
-    if (
-        categoryName ===
-        "Sentences"
-    ) {
-
-        return getLessonCount(
-            category
-        );
-
+    if (categoryName === "Sentences") {
+        return getLessonCount(category);
     }
 
-
-    if (
-        categoryName ===
-        "Useful Phrases"
-    ) {
-
-        return getPhraseCount(
-            category
-        );
-
+    if (categoryName === "Useful Phrases") {
+        return getPhraseCount(category);
     }
 
-
-    return getGameCount(
-        category
-    );
+    return getGameCount(category);
 
 }
 
 
-/* =====================================================
-   GET DISPLAY COUNT
-====================================================== */
+function getDisplayCount(categoryName, category) {
 
-function getDisplayCount(
-    categoryName,
-    category
-) {
+    if (categoryName === "Sentences") {
 
-    if (
-        categoryName ===
-        "Sentences"
-    ) {
-
-        const lessons =
-            getLessonCount(
-                category
-            );
-
+        const lessons = getLessonCount(category);
 
         return {
-
-            number:
-                lessons,
-
-            label:
-                lessons === 1
-                    ? "lesson"
-                    : "lessons"
-
+            number: lessons,
+            label: lessons === 1 ? "lesson" : "lessons"
         };
 
     }
 
+    if (categoryName === "Useful Phrases") {
 
-    if (
-        categoryName ===
-        "Useful Phrases"
-    ) {
-
-        const phrases =
-            getPhraseCount(
-                category
-            );
-
+        const phrases = getPhraseCount(category);
 
         return {
-
-            number:
-                phrases,
-
-            label:
-                phrases === 1
-                    ? "phrase"
-                    : "phrases"
-
+            number: phrases,
+            label: phrases === 1 ? "phrase" : "phrases"
         };
 
     }
 
-
-    const games =
-        getGameCount(
-            category
-        );
-
+    const games = getGameCount(category);
 
     return {
-
-        number:
-            games,
-
-        label:
-            games === 1
-                ? "game"
-                : "games"
-
+        number: games,
+        label: games === 1 ? "game" : "games"
     };
 
 }
 
 
-/* =====================================================
-   GET CURRENT CATEGORY NAMES
-====================================================== */
-
 function getCurrentCategoryNames() {
 
-    if (
-        currentContentType ===
-        "vocabulary"
-    ) {
-
+    if (currentContentType === "vocabulary") {
         return vocabularyCategories.filter(
-            categoryName =>
-                getCategory(
-                    categoryName
-                )
+            name => getCategory(name)
         );
-
     }
 
-
-    if (
-        currentContentType ===
-        "phrases"
-    ) {
-
+    if (currentContentType === "phrases") {
         return phraseCategories.filter(
-            categoryName =>
-                getCategory(
-                    categoryName
-                )
+            name => getCategory(name)
         );
-
     }
-
 
     return [];
 
 }
 
-
-/* =====================================================
-   CREATE CATEGORY CARD
-====================================================== */
-
-function createCategoryCard(
-    categoryName,
-    category
-) {
-
-    const card =
-        document.createElement(
-            "a"
-        );
-
-
-    card.className =
-        "category-card";
-
-
-    const categoryClass =
-        categoryClasses[
-            categoryName
-        ];
-
-
-    if (categoryClass) {
-
-        card.classList.add(
-            categoryClass
-        );
-
-    }
-
-
-    if (
-        categoryName ===
-            "Sentences" ||
-
-        categoryName ===
-            "Useful Phrases"
-    ) {
-
-        card.href =
-            `phrases-and-sentences.html?category=${encodeURIComponent(
-                categoryName
-            )}`;
-
-    }
-
-    else {
-
-        card.href =
-            `category.html?category=${encodeURIComponent(
-                categoryName
-            )}`;
-
-    }
-
-
-    const displayCount =
-        getDisplayCount(
-            categoryName,
-            category
-        );
-
-
-    const icon =
-        category.icon ||
-        "📚";
-
-
-    const subtitle =
-        category.subtitle ||
-        "Practice Vietnamese with this topic.";
-
-
-    let typeLabel =
-        "";
-
-
-    if (
-        vocabularyCategories.includes(
-            categoryName
-        )
-    ) {
-
-        typeLabel =
-            "Vocabulary";
-
-    }
-
-    else if (
-        phraseCategories.includes(
-            categoryName
-        )
-    ) {
-
-        typeLabel =
-            "Phrases & Sentences";
-
-    }
-
-
-    card.innerHTML = `
-
-        <div
-            class="category-icon"
-            aria-hidden="true"
-        >
-            ${escapeHtml(icon)}
-        </div>
-
-
-        ${
-            typeLabel
-                ?
-                `
-                    <span class="category-type">
-                        ${escapeHtml(typeLabel)}
-                    </span>
-                `
-                :
-                ""
-        }
-
-
-        <h2 class="category-title">
-            ${escapeHtml(categoryName)}
-        </h2>
-
-
-        <p class="category-subtitle">
-            ${escapeHtml(subtitle)}
-        </p>
-
-
-        <div class="category-footer">
-
-            <span class="category-count">
-
-                ${displayCount.number}
-
-                ${escapeHtml(
-                    displayCount.label
-                )}
-
-            </span>
-
-
-            <span
-                class="category-arrow"
-                aria-hidden="true"
-            >
-                →
-            </span>
-
-        </div>
-
-    `;
-
-
-    return card;
-
-}
-
-
 /* =====================================================
    ESCAPE HTML
 ====================================================== */
 
-function escapeHtml(
-    value
-) {
+function escapeHtml(value) {
 
-    const div =
-        document.createElement(
-            "div"
-        );
+    const div = document.createElement("div");
 
-
-    div.textContent =
-        String(
-            value ?? ""
-        );
-
+    div.textContent = String(value ?? "");
 
     return div.innerHTML;
 
 }
 
+/* =====================================================
+   CREATE CATEGORY CARD
+====================================================== */
+
+function createCategoryCard(categoryName, category) {
+
+    const card = document.createElement("a");
+
+    card.className = "category-card";
+
+    const categoryClass = categoryClasses[categoryName];
+
+    if (categoryClass) {
+        card.classList.add(categoryClass);
+    }
+
+    if (
+        categoryName === "Sentences" ||
+        categoryName === "Useful Phrases"
+    ) {
+        card.href =
+            `phrases-and-sentences.html?category=${encodeURIComponent(categoryName)}`;
+    }
+
+    else {
+        card.href =
+            `category.html?category=${encodeURIComponent(categoryName)}`;
+    }
+
+    const displayCount = getDisplayCount(categoryName, category);
+
+    const icon = category.icon || "📚";
+
+    const subtitle =
+        category.subtitle ||
+        "Practice Vietnamese with this topic.";
+
+    let typeLabel = "";
+
+    if (vocabularyCategories.includes(categoryName)) {
+        typeLabel = "Vocabulary";
+    }
+
+    else if (phraseCategories.includes(categoryName)) {
+        typeLabel = "Phrases & Sentences";
+    }
+
+    card.innerHTML = `
+
+        <div class="category-icon" aria-hidden="true">
+            ${escapeHtml(icon)}
+        </div>
+
+        ${
+            typeLabel
+                ? `<span class="category-type">${escapeHtml(typeLabel)}</span>`
+                : ""
+        }
+
+        <h2 class="category-title">
+            ${escapeHtml(categoryName)}
+        </h2>
+
+        <p class="category-subtitle">
+            ${escapeHtml(subtitle)}
+        </p>
+
+        <div class="category-footer">
+
+            <span class="category-count">
+                ${displayCount.number}
+                ${escapeHtml(displayCount.label)}
+            </span>
+
+            <span class="category-arrow" aria-hidden="true">→</span>
+
+        </div>
+
+    `;
+
+    return card;
+
+}
 
 /* =====================================================
    UPDATE CONTENT HEADER
@@ -4812,32 +2279,20 @@ function escapeHtml(
 
 function updateContentHeader() {
 
-    if (
-        currentContentType ===
-        "vocabulary"
-    ) {
+    if (currentContentType === "vocabulary") {
 
-        contentTitle.textContent =
-            "Vocabulary";
-
+        contentTitle.textContent = "Vocabulary";
 
         contentSubtitle.textContent =
             "Choose a category and practice Vietnamese through interactive games and activities.";
-
 
         return;
 
     }
 
+    if (currentContentType === "phrases") {
 
-    if (
-        currentContentType ===
-        "phrases"
-    ) {
-
-        contentTitle.textContent =
-            "Phrases & Sentences";
-
+        contentTitle.textContent = "Phrases & Sentences";
 
         contentSubtitle.textContent =
             "Learn practical Vietnamese phrases and sentence patterns for everyday situations.";
@@ -4846,82 +2301,49 @@ function updateContentHeader() {
 
 }
 
-
 /* =====================================================
    UPDATE STATS
 ====================================================== */
 
-function updateStats(
-    categoryNames
-) {
+function updateStats(categoryNames) {
 
-    let totalItems =
-        0;
-
+    let totalItems = 0;
 
     categoryNames.forEach(
         categoryName => {
 
-            const category =
-                getCategory(
-                    categoryName
-                );
-
+            const category = getCategory(categoryName);
 
             if (!category) {
                 return;
             }
 
-
-            totalItems +=
-                getCategoryItemCount(
-                    categoryName,
-                    category
-                );
+            totalItems += getCategoryItemCount(categoryName, category);
 
         }
     );
 
+    totalItemsElement.textContent = totalItems;
 
-    totalItemsElement.textContent =
-        totalItems;
+    totalCategoriesElement.textContent = categoryNames.length;
 
+    if (currentContentType === "vocabulary") {
 
-    totalCategoriesElement.textContent =
-        categoryNames.length;
-
-
-    if (
-        currentContentType ===
-        "vocabulary"
-    ) {
-
-        totalItemsLabel.textContent =
-            "Games";
-
-        totalCategoriesLabel.textContent =
-            "Topics";
+        totalItemsLabel.textContent = "Games";
+        totalCategoriesLabel.textContent = "Topics";
 
         return;
 
     }
 
+    if (currentContentType === "phrases") {
 
-    if (
-        currentContentType ===
-        "phrases"
-    ) {
-
-        totalItemsLabel.textContent =
-            "Lessons / Phrases";
-
-        totalCategoriesLabel.textContent =
-            "Topics";
+        totalItemsLabel.textContent = "Lessons / Phrases";
+        totalCategoriesLabel.textContent = "Topics";
 
     }
 
 }
-
 
 /* =====================================================
    RENDER CATEGORIES
@@ -4929,92 +2351,54 @@ function updateStats(
 
 function renderCategories() {
 
-    const categoryNames =
-        getCurrentCategoryNames();
+    const categoryNames = getCurrentCategoryNames();
 
-
-    categoryContainer.innerHTML =
-        "";
-
+    categoryContainer.innerHTML = "";
 
     updateContentHeader();
 
+    updateStats(categoryNames);
 
-    updateStats(
-        categoryNames
-    );
-
-
-    if (
-        categoryNames.length === 0
-    ) {
+    if (categoryNames.length === 0) {
 
         const emptyText =
-            currentContentType ===
-            "phrases"
-                ?
-                "phrases and sentences"
-                :
-                "vocabulary";
-
+            currentContentType === "phrases"
+                ? "phrases and sentences"
+                : "vocabulary";
 
         categoryContainer.innerHTML = `
 
             <div class="empty-state">
 
-                <span
-                    class="empty-state-icon"
-                    aria-hidden="true"
-                >
-                    📚
-                </span>
-
+                <span class="empty-state-icon" aria-hidden="true">📚</span>
 
                 <strong>
-                    No ${escapeHtml(
-                        emptyText
-                    )} topics yet.
+                    No ${escapeHtml(emptyText)} topics yet.
                 </strong>
 
-
                 <span>
-                    Check back later for more
-                    Vietnamese practice.
+                    Check back later for more Vietnamese practice.
                 </span>
 
             </div>
 
         `;
 
-
         return;
 
     }
 
-
     categoryNames.forEach(
         categoryName => {
 
-            const category =
-                getCategory(
-                    categoryName
-                );
-
+            const category = getCategory(categoryName);
 
             if (!category) {
                 return;
             }
 
-
-            const card =
-                createCategoryCard(
-                    categoryName,
-                    category
-                );
-
-
             categoryContainer.appendChild(
-                card
+                createCategoryCard(categoryName, category)
             );
 
         }
@@ -5022,131 +2406,270 @@ function renderCategories() {
 
 }
 
-
 /* =====================================================
    DICTIONARY
-   READ ACTUAL JSON STRUCTURE
+   categories.json → category → vocab[] → topic →
+   vocabulary[] → word
 
-   categories.json
-        ↓
-   category
-        ↓
-   vocab[]
-        ↓
-   topic
-        ↓
-   vocabulary[]
-        ↓
-   word
-
-   IMPORTANT:
-   ALL vocabulary entries are kept.
-   DUPLICATES ARE NOT REMOVED.
+   Entries that share the same Vietnamese word are MERGED
+   into ONE dictionary entry:
+     • every different English meaning (no repeats)
+     • every different word class     (no repeats)
+     • every different phonetic       (no repeats)
+   Nothing is invented: all data comes from categories.json.
 ====================================================== */
+
+/*
+ * Possible field names for the word class inside a vocabulary
+ * entry of categories.json. The first one that has a value is
+ * used. Add the real field name here if yours is different.
+ */
+const WORD_CLASS_KEYS = [
+    "wordClass",
+    "wordClasses",
+    "word_class",
+    "partOfSpeech",
+    "part_of_speech",
+    "pos",
+    "wordType",
+    "word_type",
+    "class",
+    "grammar",
+    "type"
+];
+
+
+function normalizeDictionaryKey(value) {
+
+    return String(value ?? "")
+        .normalize("NFC")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
+}
+
+
+/* Add a value to a list only if it is not there yet
+   (case-insensitive). */
+
+function pushUnique(list, value) {
+
+    const text = String(value ?? "").trim();
+
+    if (!text) {
+        return;
+    }
+
+    const key = normalizeDictionaryKey(text);
+
+    if (!list.some(entry => normalizeDictionaryKey(entry) === key)) {
+        list.push(text);
+    }
+
+}
+
+
+/* "to kick / ice / stone" or "to kick; ice" → separate meanings.
+   A slash without spaces (he/she) is NOT split. */
+
+function splitMeanings(text) {
+
+    return String(text ?? "")
+        .split(/\s*;\s*|\s+\/\s+/)
+        .map(part => part.trim())
+        .filter(Boolean);
+
+}
+
+
+function getWordClasses(item) {
+
+    for (const key of WORD_CLASS_KEYS) {
+
+        const raw = item?.[key];
+
+        if (raw === undefined || raw === null) {
+            continue;
+        }
+
+        const values = (Array.isArray(raw) ? raw : [raw])
+            .flatMap(value => String(value ?? "").split(/[,;|\/]+/))
+            .map(value => value.trim())
+            .filter(Boolean)
+            .filter(
+                value =>
+                    !(
+                        key === "type" &&
+                        /^(vocabulary|word|phrase|sentence)$/i.test(value)
+                    )
+            );
+
+        if (values.length > 0) {
+            return values;
+        }
+
+    }
+
+    return [];
+
+}
+
+
+/* Phonetic correction: a Vietnamese syllable that starts with "d"
+   is pronounced like "y" in this website's phonetic system, so a
+   phonetic syllable that starts with "z" is shown with "y" instead.
+   "đ" is NOT affected. Syllables are matched one by one; if the
+   number of syllables differs, the phonetic is left unchanged. */
+
+function correctDPhonetic(vietnamese, phonetic) {
+
+    const text = String(phonetic ?? "").trim();
+
+    if (!text) {
+        return text;
+    }
+
+    const vietSyllables = String(vietnamese ?? "")
+        .trim()
+        .split(/[\s-]+/)
+        .filter(Boolean);
+
+    /* Odd positions hold the separators (spaces / hyphens). */
+
+    const parts = text.split(/([\s-]+)/);
+
+    const syllableCount = parts.filter(
+        (part, index) => index % 2 === 0 && part
+    ).length;
+
+    if (syllableCount !== vietSyllables.length) {
+        return text;
+    }
+
+    let position = 0;
+
+    return parts.map(
+        (part, index) => {
+
+            if (index % 2 === 1 || !part) {
+                return part;
+            }
+
+            const vietSyllable = vietSyllables[position++];
+
+            if (/^d/i.test(vietSyllable) && /^z/i.test(part)) {
+                return (part[0] === "Z" ? "Y" : "y") + part.slice(1);
+            }
+
+            return part;
+
+        }
+    ).join("");
+
+}
+
+
+function formatPhonetic(value) {
+
+    const text = String(value ?? "")
+        .trim()
+        .replace(/^\/+|\/+$/g, "")
+        .trim();
+
+    return text ? `/${text}/` : "";
+
+}
+
 
 function loadDictionaryWords() {
 
-    const words = [];
-
+    const merged = new Map();
+    let rawEntryCount = 0;
+    let sampleItem = null;
 
     vocabularyCategories.forEach(
         categoryName => {
 
-            const category =
-                getCategory(
-                    categoryName
-                );
-
+            const category = getCategory(categoryName);
 
             if (!category) {
                 return;
             }
 
-
-            if (
-                category.type !==
-                "vocabulary"
-            ) {
-
+            if (category.type !== "vocabulary") {
                 return;
-
             }
 
-
-            if (
-                !Array.isArray(
-                    category.vocab
-                )
-            ) {
-
+            if (!Array.isArray(category.vocab)) {
                 return;
-
             }
-
 
             category.vocab.forEach(
                 topic => {
 
-                    if (
-                        !topic ||
-                        typeof topic !== "object"
-                    ) {
-
+                    if (!topic || typeof topic !== "object") {
                         return;
-
                     }
 
-
-                    if (
-                        !Array.isArray(
-                            topic.vocabulary
-                        )
-                    ) {
-
+                    if (!Array.isArray(topic.vocabulary)) {
                         return;
-
                     }
-
 
                     topic.vocabulary.forEach(
                         item => {
 
-                            if (
-                                !item ||
-                                typeof item !== "object"
-                            ) {
-
+                            if (!item || typeof item !== "object") {
                                 return;
-
                             }
 
-
-                            const vietnamese =
-                                String(
-                                    item.vietnamese ??
-                                    ""
-                                ).trim();
-
+                            const vietnamese = getVietnameseWord(item);
 
                             if (!vietnamese) {
                                 return;
                             }
 
+                            rawEntryCount++;
 
-                            words.push({
+                            if (!sampleItem) {
+                                sampleItem = item;
+                            }
 
-                                ...item,
+                            const key = normalizeDictionaryKey(vietnamese);
 
-                                category:
-                                    categoryName,
+                            let entry = merged.get(key);
 
-                                topic:
-                                    String(
-                                        topic.topic ??
-                                        ""
-                                    ).trim()
+                            if (!entry) {
 
-                            });
+                                entry = {
+                                    vietnamese: vietnamese,
+                                    english: "",
+                                    phonetics: "",
+                                    meanings: [],
+                                    phoneticList: [],
+                                    wordClasses: []
+                                };
+
+                                merged.set(key, entry);
+
+                            }
+
+                            splitMeanings(getEnglishMeaning(item)).forEach(
+                                meaning => pushUnique(entry.meanings, meaning)
+                            );
+
+                            pushUnique(
+                                entry.phoneticList,
+                                correctDPhonetic(
+                                    vietnamese,
+                                    getPhonetic(item)
+                                        .replace(/^\/+|\/+$/g, "")
+                                )
+                            );
+
+                            getWordClasses(item).forEach(
+                                wordClass => pushUnique(entry.wordClasses, wordClass)
+                            );
 
                         }
                     );
@@ -5157,107 +2680,75 @@ function loadDictionaryWords() {
         }
     );
 
+    const entries = [...merged.values()];
 
-    dictionaryWords =
-        [...words];
+    /* Keep getEnglishMeaning() / getPhonetic() working
+       on merged entries too. */
 
+    entries.forEach(
+        entry => {
 
-    dictionaryWords.sort(
-        (a, b) => {
+            entry.english = entry.meanings.join(" / ");
 
-            const wordA =
-                getVietnameseWord(a)
-                    .toLowerCase();
-
-
-            const wordB =
-                getVietnameseWord(b)
-                    .toLowerCase();
-
-
-            return wordA.localeCompare(
-                wordB,
-                "vi"
-            );
+            entry.phonetics = entry.phoneticList
+                .map(formatPhonetic)
+                .filter(Boolean)
+                .join(", ");
 
         }
     );
 
+    dictionaryWords = entries;
 
-    console.log(
-        `Dictionary loaded: ${dictionaryWords.length} vocabulary entries`
+    dictionaryWords.sort(
+        (a, b) =>
+            getVietnameseWord(a)
+                .toLowerCase()
+                .localeCompare(
+                    getVietnameseWord(b).toLowerCase(),
+                    "vi"
+                )
     );
 
-}
+    console.log(
+        `Dictionary loaded: ${dictionaryWords.length} unique words ` +
+        `(from ${rawEntryCount} vocabulary entries)`
+    );
 
-
-/* =====================================================
-   GET VIETNAMESE WORD
-====================================================== */
-
-function getVietnameseWord(
-    item
-) {
-
-    return String(
-        item?.vietnamese ??
-        ""
-    ).trim();
-
-}
-
-
-/* =====================================================
-   GET ENGLISH MEANING
-====================================================== */
-
-function getEnglishMeaning(
-    item
-) {
-
-    return String(
-        item?.english ??
-        ""
-    ).trim();
-
-}
-
-
-/* =====================================================
-   GET PHONETICS
-====================================================== */
-
-function getPhonetic(
-    item
-) {
-
-    return String(
-        item?.phonetics ??
-        ""
-    ).trim();
-
-}
-
-
-/* =====================================================
-   GET DICTIONARY WORD URL
-====================================================== */
-
-function getDictionaryWordUrl(
-    item
-) {
-
-    const word =
-        getVietnameseWord(
-            item
+    if (
+        dictionaryWords.length > 0 &&
+        !dictionaryWords.some(entry => entry.wordClasses.length > 0)
+    ) {
+        console.warn(
+            "Dictionary: no word class found. Fields in an entry:",
+            sampleItem ? Object.keys(sampleItem) : [],
+            "— add the right field name to WORD_CLASS_KEYS."
         );
+    }
 
+}
+
+
+function getVietnameseWord(item) {
+    return String(item?.vietnamese ?? "").trim();
+}
+
+
+function getEnglishMeaning(item) {
+    return String(item?.english ?? "").trim();
+}
+
+
+function getPhonetic(item) {
+    return String(item?.phonetics ?? "").trim();
+}
+
+
+function getDictionaryWordUrl(item) {
 
     return (
         "Dictionary/word.html?word=" +
-        encodeURIComponent(
-            word
-        )
+        encodeURIComponent(getVietnameseWord(item))
     );
 
 }
@@ -5268,7 +2759,7 @@ function getDictionaryWordUrl(
 
 function getAudioFilename(text) {
 
-    let result = text
+    const result = text
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/đ/g, "d")
@@ -5277,256 +2768,127 @@ function getAudioFilename(text) {
         .trim()
         .replace(/\s+/g, "-");
 
-    /* =====================================================
-       SPECIAL CASES — DUPLICATE FILENAMES
-    ====================================================== */
+    /* SPECIAL CASES — DUPLICATE FILENAMES */
 
-    if (text === "bò") {
-        return "bo";
-    }
+    const specialCases = {
+        "bò": "bo",
+        "bơ": "bo-2",
+        "ba": "ba",
+        "bà": "ba-2",
+        "con": "con-word",
+        "dép": "dep",
+        "đẹp": "dep-2",
+        "mười": "muoi",
+        "mươi": "muoi-2",
+        "cảm": "cam",
+        "cam": "cam-2",
+        "đau": "dau",
+        "đầu": "dau-2",
+        "vớ": "vo",
+        "vợ": "vo-2",
+        "dơ": "do",
+        "đỏ": "do-2",
+        "nặng": "nang",
+        "nắng": "nang-2"
+    };
 
-    if (text === "bơ") {
-        return "bo-2";
-    }
-
-    if (text === "ba") {
-        return "ba";
-    }
-
-    if (text === "bà") {
-        return "ba-2";
-    }
-
-    if (text === "con") {
-        return "con-word";
-    }
-
-    if (text === "dép") {
-        return "dep";
-    }
-
-    if (text === "đẹp") {
-        return "dep-2";
-    }
-
-    if (text === "mười") {
-        return "muoi";
-    }
-
-    if (text === "mươi") {
-        return "muoi-2";
-    }
-
-    if (text === "cảm") {
-        return "cam";
-    }
-
-    if (text === "cam") {
-        return "cam-2";
-    }
-
-    if (text === "đau") {
-        return "dau";
-    }
-
-    if (text === "đầu") {
-        return "dau-2";
-    }
-
-    if (text === "vớ") {
-        return "vo";
-    }
-
-    if (text === "vợ") {
-        return "vo-2";
-    }
-
-    if (text === "dơ") {
-        return "do";
-    }
-
-    if (text === "đỏ") {
-        return "do-2";
-    }
-
-    if (text === "nặng") {
-        return "nang";
-    }
-
-    if (text === "nắng") {
-        return "nang-2";
+    if (Object.prototype.hasOwnProperty.call(specialCases, text)) {
+        return specialCases[text];
     }
 
     return result;
+
 }
 
-/* =====================================================
-   GET AUDIO URL
-====================================================== */
 
 function getAudioUrl(item) {
 
-    const word =
-        getVietnameseWord(item);
-
-    const filename =
-        getAudioFilename(word);
+    const filename = getAudioFilename(getVietnameseWord(item));
 
     return `audio/vocabulary/${filename}.mp3`;
 
 }
 
-
 /* =====================================================
    CREATE DICTIONARY CARD
+   (one merged dictionary entry — not a link)
 ====================================================== */
 
-function createDictionaryCard(
-    item
-) {
+function createDictionaryCard(item) {
 
-    const word =
-        getVietnameseWord(
-            item
-        );
+    const word = getVietnameseWord(item);
+    const meanings = Array.isArray(item.meanings) ? item.meanings : [];
+    const phoneticList = Array.isArray(item.phoneticList) ? item.phoneticList : [];
+    const wordClasses = Array.isArray(item.wordClasses) ? item.wordClasses : [];
+    const audioUrl = getAudioUrl(item);
 
+    const phonetic = phoneticList
+        .map(formatPhonetic)
+        .filter(Boolean)
+        .join(", ");
 
-    const english =
-        getEnglishMeaning(
-            item
-        );
+    const english = meanings.join(" / ");
 
+    const card = document.createElement("article");
 
-    const phonetic =
-        getPhonetic(
-            item
-        );
-
-
-    const topic =
-        String(
-            item.topic ??
-            ""
-        ).trim();
-
-
-    const audioUrl =
-        getAudioUrl(
-            item
-        );
-
-
-    const card =
-        document.createElement(
-            "a"
-        );
-
-
-    card.className =
-        "dictionary-word-card";
-
-
-    card.href =
-        getDictionaryWordUrl(
-            item
-        );
-
+    card.className = "dictionary-word-card";
 
     card.innerHTML = `
 
-        <button
-            type="button"
-            class="dictionary-word-audio"
-            aria-label="Play pronunciation of ${escapeHtml(word)}"
-            title="Play pronunciation"
-        >
-            🔊
-        </button>
+        <div class="dictionary-word-head">
 
+            <span class="dictionary-word-main">
 
-        <p
-            class="dictionary-word-vietnamese"
-        >
-            ${escapeHtml(word)}
-        </p>
+                <h3 class="dictionary-word-vietnamese">
+                    ${escapeHtml(word)}
+                </h3>
 
+                <button
+                    type="button"
+                    class="dictionary-word-audio"
+                    aria-label="Play pronunciation of ${escapeHtml(word)}"
+                    title="Play pronunciation"
+                >
+                    🔊
+                </button>
+
+            </span>
+
+            ${
+                phonetic
+                    ? `<span class="dictionary-word-phonetic">${escapeHtml(phonetic)}</span>`
+                    : ""
+            }
+
+            ${
+                wordClasses.length > 0
+                    ? `<span class="dictionary-word-class">[${escapeHtml(wordClasses.join(", "))}]</span>`
+                    : ""
+            }
+
+        </div>
 
         ${
             english
-                ?
-                `
-                    <p
-                        class="dictionary-word-english"
-                    >
-                        ${escapeHtml(
-                            english
-                        )}
-                    </p>
-                `
-                :
-                ""
-        }
-
-
-        ${
-            phonetic
-                ?
-                `
-                    <p
-                        class="dictionary-word-phonetic"
-                    >
-                        ${escapeHtml(
-                            phonetic
-                        )}
-                    </p>
-                `
-                :
-                ""
-        }
-
-
-        ${
-            topic
-                ?
-                `
-                    <p
-                        class="dictionary-word-topic"
-                    >
-                        ${escapeHtml(
-                            topic
-                        )}
-                    </p>
-                `
-                :
-                ""
+                ? `<p class="dictionary-word-english">${escapeHtml(english)}</p>`
+                : ""
         }
 
     `;
 
-
-    const audioButton =
-        card.querySelector(
-            ".dictionary-word-audio"
-        );
-
+    const audioButton = card.querySelector(".dictionary-word-audio");
 
     audioButton.addEventListener(
         "click",
         event => {
 
             event.preventDefault();
-
             event.stopPropagation();
 
-
-            playDictionaryAudio(
-                audioUrl,
-                audioButton
-            );
+            playDictionaryAudio(audioUrl, audioButton);
 
         }
     );
-
 
     return card;
 
@@ -5536,134 +2898,68 @@ function createDictionaryCard(
    PLAY DICTIONARY AUDIO
 ====================================================== */
 
-let currentDictionaryAudio =
-    null;
+let currentDictionaryAudio = null;
+let currentAudioButton = null;
 
-let currentAudioButton =
-    null;
+function playDictionaryAudio(audioUrl, button) {
 
+    /* Stop any audio that is currently playing. */
 
-function playDictionaryAudio(
-    audioUrl,
-    button
-) {
-
-    /*
-     * If another audio is currently playing,
-     * stop it first.
-     */
-
-    if (
-        currentDictionaryAudio
-    ) {
-
+    if (currentDictionaryAudio) {
         currentDictionaryAudio.pause();
-
-        currentDictionaryAudio.currentTime =
-            0;
-
+        currentDictionaryAudio.currentTime = 0;
     }
 
-
-    if (
-        currentAudioButton
-    ) {
-
-        currentAudioButton.classList.remove(
-            "playing"
-        );
-
+    if (currentAudioButton) {
+        currentAudioButton.classList.remove("playing");
     }
 
+    const audio = new Audio(audioUrl);
 
-    const audio =
-        new Audio(
-            audioUrl
-        );
+    currentDictionaryAudio = audio;
+    currentAudioButton = button;
 
+    button.classList.add("playing");
 
-    currentDictionaryAudio =
-        audio;
+    audio.play().catch(
+        error => {
 
-    currentAudioButton =
-        button;
+            console.warn(
+                "Could not play dictionary audio:",
+                audioUrl,
+                error
+            );
 
+            button.classList.remove("playing");
 
-    button.classList.add(
-        "playing"
+        }
     );
-
-
-    audio.play()
-        .catch(
-            error => {
-
-                console.warn(
-                    "Could not play dictionary audio:",
-                    audioUrl,
-                    error
-                );
-
-                button.classList.remove(
-                    "playing"
-                );
-
-            }
-        );
-
 
     audio.addEventListener(
         "ended",
         () => {
 
-            button.classList.remove(
-                "playing"
-            );
+            button.classList.remove("playing");
 
-
-            if (
-                currentDictionaryAudio ===
-                audio
-            ) {
-
-                currentDictionaryAudio =
-                    null;
-
-                currentAudioButton =
-                    null;
-
+            if (currentDictionaryAudio === audio) {
+                currentDictionaryAudio = null;
+                currentAudioButton = null;
             }
 
         }
     );
 
-
     audio.addEventListener(
         "error",
         () => {
 
-            console.warn(
-                "Audio file not found:",
-                audioUrl
-            );
+            console.warn("Audio file not found:", audioUrl);
 
+            button.classList.remove("playing");
 
-            button.classList.remove(
-                "playing"
-            );
-
-
-            if (
-                currentDictionaryAudio ===
-                audio
-            ) {
-
-                currentDictionaryAudio =
-                    null;
-
-                currentAudioButton =
-                    null;
-
+            if (currentDictionaryAudio === audio) {
+                currentDictionaryAudio = null;
+                currentAudioButton = null;
             }
 
         }
@@ -5675,211 +2971,271 @@ function playDictionaryAudio(
    RENDER DICTIONARY
 ====================================================== */
 
-function renderDictionary(
-    searchTerm = ""
-) {
+function renderDictionary(searchTerm = "") {
 
-    dictionaryResults.innerHTML =
-        "";
+    dictionaryResults.innerHTML = "";
 
-
-    const query =
-        String(
-            searchTerm ?? ""
-        )
-        .trim()
-        .toLowerCase();
-
+    const query = String(searchTerm ?? "").trim().toLowerCase();
 
     if (!query) {
 
         dictionaryResultsInfo.textContent =
             `Showing all ${dictionaryWords.length} words.`;
 
-
-        if (
-            dictionaryWords.length === 0
-        ) {
+        if (dictionaryWords.length === 0) {
 
             dictionaryResults.innerHTML = `
 
                 <div class="dictionary-empty">
 
-                    <span
-                        class="dictionary-empty-icon"
-                        aria-hidden="true"
-                    >
-                        📚
-                    </span>
+                    <span class="dictionary-empty-icon" aria-hidden="true">📚</span>
 
-
-                    <strong>
-                        No words available.
-                    </strong>
-
+                    <strong>No words available.</strong>
 
                     <span>
-                        No vocabulary words were found
-                        in categories.json.
+                        No vocabulary words were found in categories.json.
                     </span>
 
                 </div>
 
             `;
 
-
             return;
 
         }
 
-
         dictionaryWords.forEach(
-            item => {
-
-                const card =
-                    createDictionaryCard(
-                        item
-                    );
-
-
-                dictionaryResults.appendChild(
-                    card
-                );
-
-            }
+            item => dictionaryResults.appendChild(
+                createDictionaryCard(item)
+            )
         );
-
 
         return;
 
     }
 
+    const normalizedQuery = query.normalize("NFC");
 
-    const results =
-        dictionaryWords.filter(
-            item => {
+    /* Search runs on the MERGED entries:
+       Vietnamese word, English meanings, phonetics, word classes. */
 
-                const vietnamese =
-                    getVietnameseWord(
-                        item
-                    )
-                    .toLowerCase();
+    const results = dictionaryWords.filter(
+        item => {
 
+            const fields = [
+                getVietnameseWord(item),
+                ...(Array.isArray(item.meanings) ? item.meanings : []),
+                getEnglishMeaning(item),
+                ...(Array.isArray(item.phoneticList) ? item.phoneticList : []),
+                getPhonetic(item),
+                ...(Array.isArray(item.wordClasses) ? item.wordClasses : [])
+            ];
 
-                const english =
-                    getEnglishMeaning(
-                        item
-                    )
-                    .toLowerCase();
+            return fields.some(
+                field =>
+                    String(field ?? "")
+                        .normalize("NFC")
+                        .toLowerCase()
+                        .includes(normalizedQuery)
+            );
 
-
-                const phonetics =
-                    getPhonetic(
-                        item
-                    )
-                    .toLowerCase();
-
-
-                const category =
-                    String(
-                        item.category ??
-                        ""
-                    )
-                    .toLowerCase();
-
-
-                const topic =
-                    String(
-                        item.topic ??
-                        ""
-                    )
-                    .toLowerCase();
-
-
-                return (
-
-                    vietnamese.includes(
-                        query
-                    ) ||
-
-                    english.includes(
-                        query
-                    ) ||
-
-                    phonetics.includes(
-                        query
-                    ) ||
-
-                    category.includes(
-                        query
-                    ) ||
-
-                    topic.includes(
-                        query
-                    )
-
-                );
-
-            }
-        );
-
+        }
+    );
 
     dictionaryResultsInfo.textContent =
         results.length === 1
-            ?
-            "1 word found."
-            :
-            `${results.length} words found.`;
+            ? "1 word found."
+            : `${results.length} words found.`;
 
-
-    if (
-        results.length === 0
-    ) {
+    if (results.length === 0) {
 
         dictionaryResults.innerHTML = `
 
             <div class="dictionary-empty">
 
-                <span
-                    class="dictionary-empty-icon"
-                    aria-hidden="true"
-                >
-                    🔎
-                </span>
+                <span class="dictionary-empty-icon" aria-hidden="true">🔎</span>
 
-
-                <strong>
-                    No words found.
-                </strong>
-
+                <strong>No words found.</strong>
 
                 <span>
-                    Try another Vietnamese word
-                    or English meaning.
+                    Try another Vietnamese word or English meaning.
                 </span>
 
             </div>
 
         `;
 
+        return;
+
+    }
+
+    results.forEach(
+        item => dictionaryResults.appendChild(
+            createDictionaryCard(item)
+        )
+    );
+
+}
+
+/* =====================================================
+   LISTENING TEST
+====================================================== */
+
+function getListeningTestInfo(part) {
+
+    if (part === "part1") {
+        return {
+            questions: 14,
+            time: "10 MINUTES",
+            description: "Listen to 4 short conversations and answer the questions."
+        };
+    }
+
+    if (part === "part2") {
+        return {
+            questions: 16,
+            time: "15 MINUTES",
+            description: "Listen to 2 longer paragraphs and answer the questions."
+        };
+    }
+
+    return {
+        questions: 30,
+        time: "25 MINUTES",
+        description: "Complete both parts of the Vietnamese listening test."
+    };
+
+}
+
+
+function getListeningTestUrl(testNumber, part) {
+
+    return (
+        "Listening%20Test/Test%20" +
+        encodeURIComponent(testNumber) +
+        "/test" +
+        encodeURIComponent(testNumber) +
+        ".html?part=" +
+        encodeURIComponent(part)
+    );
+
+}
+
+
+
+function createListeningTestCard(testNumber, part) {
+
+    const isComingSoon = testNumber === 3;
+    const info = getListeningTestInfo(part);
+
+    const card = document.createElement("div");
+
+    card.className = "listening-test-card";
+
+    if (isComingSoon) {
+        card.classList.add("coming-soon");
+    }
+
+    card.innerHTML = `
+
+        <div class="listening-test-card-content">
+
+            <p class="listening-test-number">
+                Test ${escapeHtml(testNumber)}
+            </p>
+
+            <h3 class="listening-test-card-title">
+                Vietnamese Listening Test ${escapeHtml(testNumber)}
+            </h3>
+
+            <p class="listening-test-card-description">
+                ${isComingSoon
+                    ? "COMING SOON."
+                    : escapeHtml(info.description)
+                }
+            </p>
+
+        </div>
+
+        <div class="listening-test-card-footer">
+
+            <span class="listening-test-meta">
+                ${isComingSoon
+                    ? "COMING SOON"
+                    : `${info.questions} QUESTIONS<br>${escapeHtml(info.time)}`
+                }
+            </span>
+
+            ${isComingSoon
+                ? `<span class="listening-test-start disabled">COMING SOON</span>`
+                : `
+                    <a
+                        class="listening-test-start"
+                        href="${getListeningTestUrl(testNumber, part)}"
+                    >
+                        START
+                    </a>
+                `
+            }
+
+        </div>
+
+    `;
+
+    return card;
+
+}
+
+
+function renderListeningTests(part = "full") {
+
+    currentListeningPart = part;
+
+    listeningTestList.innerHTML = "";
+
+    if (
+        !Array.isArray(LISTENING_TESTS) ||
+        LISTENING_TESTS.length === 0
+    ) {
+
+        listeningTestList.innerHTML = `
+
+            <div class="listening-test-empty">
+
+                <strong>No listening tests available yet.</strong>
+
+                <span>
+                    Check back later for more Vietnamese listening practice.
+                </span>
+
+            </div>
+
+        `;
 
         return;
 
     }
 
+    LISTENING_TESTS.forEach(
+        testNumber => listeningTestList.appendChild(
+            createListeningTestCard(testNumber, part)
+        )
+    );
 
-    results.forEach(
-        item => {
-
-            const card =
-                createDictionaryCard(
-                    item
-                );
+}
 
 
-            dictionaryResults.appendChild(
-                card
-            );
+function updateListeningTestFilters(activePart) {
+
+    listeningTestFilters.forEach(
+        filter => {
+
+            const isActive =
+                filter.dataset.listeningPart === activePart;
+
+            filter.classList.toggle("active", isActive);
+
+            filter.setAttribute("aria-selected", String(isActive));
 
         }
     );
@@ -5887,8 +3243,26 @@ function renderDictionary(
 }
 
 
+function changeListeningTestPart(part) {
+
+    if (
+        part !== "full" &&
+        part !== "part1" &&
+        part !== "part2"
+    ) {
+        return;
+    }
+
+    currentListeningPart = part;
+
+    updateListeningTestFilters(part);
+
+    renderListeningTests(part);
+
+}
+
 /* =====================================================
-   UPDATE MAIN NAVIGATION
+   NAVIGATION
 ====================================================== */
 
 function updateMainNavigation() {
@@ -5896,297 +3270,161 @@ function updateMainNavigation() {
     mainNavLinks.forEach(
         link => {
 
-            const page =
-                link.dataset.page;
-
-
-            const isActive =
-                page ===
-                currentPage;
-
-
             link.classList.toggle(
                 "active",
-                isActive
+                link.dataset.page === currentPage
             );
 
         }
     );
 
+    /* Every lobby tab shows the Preply badge. */
+    updatePreplyBadge(true);
+
 }
 
 
-/* =====================================================
-   SHOW ABOUT
-====================================================== */
+function showOnlyPage(pageElement) {
 
-function showAbout() {
-
-    currentPage =
-        "about";
-
-
-    aboutPage.style.display =
-        "block";
-
-
-    contentPage.style.display =
-        "none";
-
-
-    dictionaryPage.style.display =
-        "none";
-
-
-    supportPage.style.display =
-        "none";
-
-
-    updateMainNavigation();
-
-
-    window.scrollTo(
-        {
-            top:
-                0,
-
-            behavior:
-                "smooth"
+    [
+        aboutPage,
+        contentPage,
+        dictionaryPage,
+        listeningTestPage,
+        supportPage
+    ].forEach(
+        page => {
+            page.style.display =
+                page === pageElement ? "block" : "none";
         }
     );
 
 }
 
 
-/* =====================================================
-   SHOW CONTENT
-====================================================== */
+function scrollToTop() {
 
-function showContent(
-    contentType =
-        "vocabulary"
-) {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-    currentPage =
-        contentType;
+}
 
 
-    currentContentType =
-        contentType;
+function showAbout() {
 
+    currentPage = "about";
 
-    aboutPage.style.display =
-        "none";
-
-
-    contentPage.style.display =
-        "block";
-
-
-    dictionaryPage.style.display =
-        "none";
-
-
-    supportPage.style.display =
-        "none";
-
+    showOnlyPage(aboutPage);
 
     updateMainNavigation();
 
+    scrollToTop();
+
+}
+
+
+function showContent(contentType = "vocabulary") {
+
+    currentPage = contentType;
+    currentContentType = contentType;
+
+    showOnlyPage(contentPage);
+
+    updateMainNavigation();
 
     contentTabs.forEach(
         tab => {
 
-            const tabType =
-                tab.dataset.contentType;
-
-
             const isActive =
-                tabType ===
-                currentContentType;
+                tab.dataset.contentType === currentContentType;
 
+            tab.classList.toggle("active", isActive);
 
-            tab.classList.toggle(
-                "active",
-                isActive
-            );
-
-
-            tab.setAttribute(
-                "aria-selected",
-                String(
-                    isActive
-                )
-            );
+            tab.setAttribute("aria-selected", String(isActive));
 
         }
     );
 
-
-    if (
-        Object.keys(
-            allCategories
-        ).length > 0
-    ) {
-
+    if (Object.keys(allCategories).length > 0) {
         renderCategories();
-
     }
 
-
-    window.scrollTo(
-        {
-            top:
-                0,
-
-            behavior:
-                "smooth"
-        }
-    );
+    scrollToTop();
 
 }
 
 
-/* =====================================================
-   SHOW DICTIONARY
-====================================================== */
-
 function showDictionary() {
 
-    currentPage =
-        "dictionary";
+    currentPage = "dictionary";
 
-
-    aboutPage.style.display =
-        "none";
-
-
-    contentPage.style.display =
-        "none";
-
-
-    dictionaryPage.style.display =
-        "block";
-
-
-    supportPage.style.display =
-        "none";
-
+    showOnlyPage(dictionaryPage);
 
     updateMainNavigation();
 
-
-    if (
-        Object.keys(
-            allCategories
-        ).length > 0
-    ) {
-
+    if (Object.keys(allCategories).length > 0) {
         loadDictionaryWords();
-
     }
 
+    renderDictionary(dictionarySearch.value);
 
-    renderDictionary(
-        dictionarySearch.value
-    );
-
-
-    window.scrollTo(
-        {
-            top:
-                0,
-
-            behavior:
-                "smooth"
-        }
-    );
-
+    scrollToTop();
 
     setTimeout(
-        () => {
-
-            dictionarySearch.focus();
-
-        },
+        () => dictionarySearch.focus(),
         250
     );
 
 }
 
 
-/* =====================================================
-   SHOW SUPPORT
-====================================================== */
+function showListeningTest() {
 
-function showSupport() {
+    currentPage = "listening-test";
 
-    currentPage =
-        "support";
-
-
-    aboutPage.style.display =
-        "none";
-
-
-    contentPage.style.display =
-        "none";
-
-
-    dictionaryPage.style.display =
-        "none";
-
-
-    supportPage.style.display =
-        "block";
-
+    showOnlyPage(listeningTestPage);
 
     updateMainNavigation();
 
+    updateListeningTestFilters(currentListeningPart);
 
-    window.scrollTo(
-        {
-            top:
-                0,
+    renderListeningTests(currentListeningPart);
 
-            behavior:
-                "smooth"
-        }
-    );
+    scrollToTop();
 
 }
 
 
-/* =====================================================
-   CHANGE CONTENT TYPE
-====================================================== */
+function showSupport() {
 
-function changeContentType(
-    contentType
-) {
+    currentPage = "support";
+
+    showOnlyPage(supportPage);
+
+    updateMainNavigation();
+
+    scrollToTop();
+
+}
+
+
+function changeContentType(contentType) {
 
     if (
-        contentType !==
-            "vocabulary" &&
-
-        contentType !==
-            "phrases"
+        contentType !== "vocabulary" &&
+        contentType !== "phrases"
     ) {
-
         return;
-
     }
 
-
-    showContent(
-        contentType
-    );
+    showContent(contentType);
 
 }
 
-
 /* =====================================================
-   MAIN NAV EVENTS
+   EVENTS
 ====================================================== */
 
 mainNavLinks.forEach(
@@ -6196,69 +3434,35 @@ mainNavLinks.forEach(
             "click",
             () => {
 
-                const page =
-                    link.dataset.page;
+                const page = link.dataset.page;
 
-
-                if (
-                    page ===
-                    "about"
-                ) {
-
+                if (page === "about") {
                     showAbout();
-
                     return;
-
                 }
 
-
-                if (
-                    page ===
-                    "vocabulary"
-                ) {
-
-                    showContent(
-                        "vocabulary"
-                    );
-
+                if (page === "vocabulary") {
+                    showContent("vocabulary");
                     return;
-
                 }
 
-
-                if (
-                    page ===
-                    "phrases"
-                ) {
-
-                    showContent(
-                        "phrases"
-                    );
-
+                if (page === "phrases") {
+                    showContent("phrases");
                     return;
-
                 }
 
-
-                if (
-                    page ===
-                    "dictionary"
-                ) {
-
+                if (page === "dictionary") {
                     showDictionary();
-
                     return;
-
                 }
 
+                if (page === "listening-test") {
+                    showListeningTest();
+                    return;
+                }
 
-                if (
-                    page ===
-                    "support"
-                ) {
-
+                if (page === "support") {
                     showSupport();
-
                 }
 
             }
@@ -6267,32 +3471,30 @@ mainNavLinks.forEach(
     }
 );
 
-
-/* =====================================================
-   CONTENT TAB EVENTS
-====================================================== */
 
 contentTabs.forEach(
     tab => {
 
         tab.addEventListener(
             "click",
-            () => {
-
-                changeContentType(
-                    tab.dataset.contentType
-                );
-
-            }
+            () => changeContentType(tab.dataset.contentType)
         );
 
     }
 );
 
 
-/* =====================================================
-   START BUTTON EVENTS
-====================================================== */
+listeningTestFilters.forEach(
+    filter => {
+
+        filter.addEventListener(
+            "click",
+            () => changeListeningTestPart(filter.dataset.listeningPart)
+        );
+
+    }
+);
+
 
 startButtons.forEach(
     button => {
@@ -6301,19 +3503,8 @@ startButtons.forEach(
             "click",
             () => {
 
-                const page =
-                    button.dataset.page;
-
-
-                if (
-                    page ===
-                    "vocabulary"
-                ) {
-
-                    showContent(
-                        "vocabulary"
-                    );
-
+                if (button.dataset.page === "vocabulary") {
+                    showContent("vocabulary");
                 }
 
             }
@@ -6323,21 +3514,10 @@ startButtons.forEach(
 );
 
 
-/* =====================================================
-   DICTIONARY SEARCH
-====================================================== */
-
 dictionarySearch.addEventListener(
     "input",
-    () => {
-
-        renderDictionary(
-            dictionarySearch.value
-        );
-
-    }
+    () => renderDictionary(dictionarySearch.value)
 );
-
 
 /* =====================================================
    SUPPORT / FEEDBACK
@@ -6349,22 +3529,12 @@ feedbackForm.addEventListener(
 
         event.preventDefault();
 
+        feedbackStatus.className = "support-message";
+        feedbackStatus.textContent = "";
 
-        feedbackStatus.className =
-            "support-message";
+        if (!window.supabaseClient) {
 
-
-        feedbackStatus.textContent =
-            "";
-
-
-        if (
-            !window.supabaseClient
-        ) {
-
-            feedbackStatus.className =
-                "support-message error";
-
+            feedbackStatus.className = "support-message error";
 
             feedbackStatus.textContent =
                 "Unable to connect to the feedback system. Please try again later.";
@@ -6373,27 +3543,12 @@ feedbackForm.addEventListener(
 
         }
 
+        const type = String(feedbackType.value ?? "").trim();
+        const message = String(feedbackMessage.value ?? "").trim();
 
-        const type =
-            String(
-                feedbackType.value ?? ""
-            ).trim();
+        if (!type || !message) {
 
-
-        const message =
-            String(
-                feedbackMessage.value ?? ""
-            ).trim();
-
-
-        if (
-            !type ||
-            !message
-        ) {
-
-            feedbackStatus.className =
-                "support-message error";
-
+            feedbackStatus.className = "support-message error";
 
             feedbackStatus.textContent =
                 "Please choose a feedback type and enter your message.";
@@ -6402,127 +3557,68 @@ feedbackForm.addEventListener(
 
         }
 
-
-        feedbackSubmit.disabled =
-            true;
-
-
-        feedbackSubmit.textContent =
-            "Sending...";
-
+        feedbackSubmit.disabled = true;
+        feedbackSubmit.textContent = "Sending...";
 
         try {
 
             const {
-                data: {
-                    user
-                } = {},
+                data: { user } = {},
                 error: userError
-            } =
-                await window.supabaseClient
-                    .auth
-                    .getUser();
-
+            } = await window.supabaseClient.auth.getUser();
 
             if (userError) {
-
-                console.warn(
-                    "Could not get current user:",
-                    userError
-                );
-
+                console.warn("Could not get current user:", userError);
             }
-
 
             const feedbackData = {
-
-                feedback_type:
-                    type,
-
-                message:
-                    message
-
+                feedback_type: type,
+                message: message
             };
 
-
-            if (
-                user &&
-                user.id
-            ) {
-
-                feedbackData.user_id =
-                    user.id;
-
+            if (user && user.id) {
+                feedbackData.user_id = user.id;
             }
 
-
-            const {
-                error
-            } =
-                await window.supabaseClient
-                    .from("feedback")
-                    .insert(
-                        feedbackData
-                    );
-
+            const { error } = await window.supabaseClient
+                .from("feedback")
+                .insert(feedbackData);
 
             if (error) {
 
-                console.error(
-                    "Feedback submission error:",
-                    error
-                );
-
+                console.error("Feedback submission error:", error);
 
                 if (
                     user &&
                     user.id &&
                     (
-                        error.message
-                            ?.toLowerCase()
-                            .includes("user_id") ||
-
+                        error.message?.toLowerCase().includes("user_id") ||
                         error.code === "PGRST204"
                     )
                 ) {
 
-                    const retry =
-                        await window.supabaseClient
-                            .from("feedback")
-                            .insert({
-
-                                feedback_type:
-                                    type,
-
-                                message:
-                                    message
-
-                            });
-
+                    const retry = await window.supabaseClient
+                        .from("feedback")
+                        .insert({
+                            feedback_type: type,
+                            message: message
+                        });
 
                     if (retry.error) {
-
                         throw retry.error;
-
                     }
 
                 }
 
                 else {
-
                     throw error;
-
                 }
 
             }
 
-
             feedbackForm.reset();
 
-
-            feedbackStatus.className =
-                "support-message success";
-
+            feedbackStatus.className = "support-message success";
 
             feedbackStatus.textContent =
                 "Thank you! Your feedback has been sent successfully.";
@@ -6531,15 +3627,9 @@ feedbackForm.addEventListener(
 
         catch (error) {
 
-            console.error(
-                "Feedback error:",
-                error
-            );
+            console.error("Feedback error:", error);
 
-
-            feedbackStatus.className =
-                "support-message error";
-
+            feedbackStatus.className = "support-message error";
 
             feedbackStatus.textContent =
                 error?.message ||
@@ -6549,18 +3639,13 @@ feedbackForm.addEventListener(
 
         finally {
 
-            feedbackSubmit.disabled =
-                false;
-
-
-            feedbackSubmit.textContent =
-                "Send Feedback";
+            feedbackSubmit.disabled = false;
+            feedbackSubmit.textContent = "Send Feedback";
 
         }
 
     }
 );
-
 
 /* =====================================================
    INITIAL PAGE FROM URL
@@ -6568,56 +3653,17 @@ feedbackForm.addEventListener(
 
 function initializePageFromUrl() {
 
-    const params =
-        new URLSearchParams(
-            window.location.search
-        );
+    const page = new URLSearchParams(window.location.search).get("page");
 
-
-    const page =
-        params.get("page");
-
-
-    if (page === "vocabulary") {
-
-        showContent("vocabulary");
-
-        return;
-
-    }
-
-
-    if (page === "phrases") {
-
-        showContent("phrases");
-
-        return;
-
-    }
-
-
-    if (page === "dictionary") {
-
-        showDictionary();
-
-        return;
-
-    }
-
-
-    if (page === "support") {
-
-        showSupport();
-
-        return;
-
-    }
-
+    if (page === "vocabulary") { showContent("vocabulary"); return; }
+    if (page === "phrases") { showContent("phrases"); return; }
+    if (page === "dictionary") { showDictionary(); return; }
+    if (page === "listening-test") { showListeningTest(); return; }
+    if (page === "support") { showSupport(); return; }
 
     showAbout();
 
 }
-
 
 /* =====================================================
    INITIALIZE CATEGORIES
@@ -6627,115 +3673,63 @@ async function initializeCategories() {
 
     try {
 
-        allCategories =
-            await loadCategories();
-
+        allCategories = await loadCategories();
 
         loadDictionaryWords();
 
-
-        if (
-            currentPage ===
-            "dictionary"
-        ) {
-
-            renderDictionary(
-                dictionarySearch.value
-            );
-
+        if (currentPage === "dictionary") {
+            renderDictionary(dictionarySearch.value);
         }
 
-
         if (
-            currentPage !==
-                "about" &&
-
-            currentPage !==
-                "dictionary" &&
-
-            currentPage !==
-                "support"
+            currentPage !== "about" &&
+            currentPage !== "dictionary" &&
+            currentPage !== "listening-test" &&
+            currentPage !== "support"
         ) {
-
             renderCategories();
-
         }
 
     }
 
     catch (error) {
 
-        console.error(
-            "Category loader error:",
-            error
-        );
+        console.error("Category loader error:", error);
 
-
-        totalCategoriesElement.textContent =
-            "—";
-
-
-        totalItemsElement.textContent =
-            "—";
-
+        totalCategoriesElement.textContent = "—";
+        totalItemsElement.textContent = "—";
 
         categoryContainer.innerHTML = `
 
             <div class="error-message">
 
-                <strong>
-                    Unable to load categories.
-                </strong>
-
+                <strong>Unable to load categories.</strong>
 
                 <br><br>
-
 
                 Please check that
-                <strong>
-                    categories.json
-                </strong>
+                <strong>categories.json</strong>
                 exists and contains valid JSON.
-
 
                 <br><br>
 
-
-                <small>
-                    ${escapeHtml(
-                        error.message
-                    )}
-                </small>
+                <small>${escapeHtml(error.message)}</small>
 
             </div>
 
         `;
 
-
-        dictionaryResultsInfo.textContent =
-            "Unable to load dictionary.";
-
+        dictionaryResultsInfo.textContent = "Unable to load dictionary.";
 
         dictionaryResults.innerHTML = `
 
             <div class="dictionary-empty">
 
-                <span
-                    class="dictionary-empty-icon"
-                    aria-hidden="true"
-                >
-                    ⚠️
-                </span>
+                <span class="dictionary-empty-icon" aria-hidden="true">⚠️</span>
 
+                <strong>Unable to load dictionary.</strong>
 
-                <strong>
-                    Unable to load dictionary.
-                </strong>
-
-
-                <span>
-                    Please check categories.json.
-                </span>
+                <span>Please check categories.json.</span>
 
             </div>
 
@@ -6745,50 +3739,36 @@ async function initializeCategories() {
 
 }
 
-
 /* =====================================================
-   SUPABASE
+   SUPABASE / ANALYTICS
 ====================================================== */
 
 function initializeAnalytics() {
 
-    if (
-        window.supabaseClient
-    ) {
-
-        console.log(
-            "Supabase client available for analytics."
-        );
-
+    if (window.supabaseClient) {
+        console.log("Supabase client available for analytics.");
     }
 
     else {
-
-        console.warn(
-            "Supabase client is not available."
-        );
-
+        console.warn("Supabase client is not available.");
     }
 
 }
-
 
 /* =====================================================
    START APPLICATION
 ====================================================== */
 
-initializeAnalytics();
+updatePreplyBadge(true);
 
+initializeAnalytics();
 
 initializeCategories()
     .then(() => {
-
         initializePageFromUrl();
-
     });
 
 </script>
 
 </body>
-
 </html>

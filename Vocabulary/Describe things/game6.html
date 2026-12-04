@@ -903,7 +903,7 @@ body{
         /
 
         <span id="totalQuestions">
-            20
+            8
         </span>
 
     </div>
@@ -1039,7 +1039,7 @@ body{
 
         <span id="finalScore">
 
-            0 / 20
+            0 / 8
 
         </span>
 
@@ -1077,30 +1077,19 @@ body{
    WEATHER EXCLUDED
 ========================================================= */
 
+/* =========================================================
+   QUESTION DATABASE
+   8 UNIQUE QUESTIONS
+   ONLY DESCRIBE THINGS VOCABULARY
+   WEATHER EXCLUDED
+========================================================= */
+
 const database = [
-
-    {
-        question:"The box is big.",
-        answer:"to",
-        meaning:"big, large"
-    },
-
-    {
-        question:"The cup is small.",
-        answer:"nhỏ",
-        meaning:"small"
-    },
 
     {
         question:"The table is very big.",
         answer:"bự",
         meaning:"big, huge"
-    },
-
-    {
-        question:"The road is long.",
-        answer:"dài",
-        meaning:"long"
     },
 
     {
@@ -1110,21 +1099,9 @@ const database = [
     },
 
     {
-        question:"The building is tall.",
-        answer:"cao",
-        meaning:"tall, high"
-    },
-
-    {
         question:"The table is low.",
         answer:"thấp",
         meaning:"low, short"
-    },
-
-    {
-        question:"The room is spacious.",
-        answer:"rộng",
-        meaning:"wide, spacious"
     },
 
     {
@@ -1134,21 +1111,9 @@ const database = [
     },
 
     {
-        question:"The bag is heavy.",
-        answer:"nặng",
-        meaning:"heavy"
-    },
-
-    {
         question:"The box is light.",
         answer:"nhẹ",
         meaning:"light"
-    },
-
-    {
-        question:"The table is hard.",
-        answer:"cứng",
-        meaning:"hard"
     },
 
     {
@@ -1158,159 +1123,15 @@ const database = [
     },
 
     {
-        question:"The coffee is hot.",
-        answer:"nóng",
-        meaning:"hot"
-    },
-
-    {
-        question:"The water is cold.",
-        answer:"lạnh",
-        meaning:"cold"
-    },
-
-    {
         question:"The towel is dry.",
         answer:"khô",
         meaning:"dry"
     },
 
     {
-        question:"The floor is wet.",
-        answer:"ướt",
-        meaning:"wet"
-    },
-
-    {
-        question:"This shirt is new.",
-        answer:"mới",
-        meaning:"new"
-    },
-
-    {
-        question:"This phone is old.",
-        answer:"cũ",
-        meaning:"old"
-    },
-
-    {
         question:"The room is clean.",
         answer:"sạch",
         meaning:"clean"
-    },
-
-    {
-        question:"The shoes are dirty.",
-        answer:"dơ",
-        meaning:"dirty"
-    },
-
-    {
-        question:"The ball is round.",
-        answer:"tròn",
-        meaning:"round"
-    },
-
-    {
-        question:"The window is square.",
-        answer:"vuông",
-        meaning:"square"
-    },
-
-    {
-        question:"The road is straight.",
-        answer:"thẳng",
-        meaning:"straight"
-    },
-
-    {
-        question:"The line is curved.",
-        answer:"cong",
-        meaning:"curved, bent"
-    },
-
-    {
-        question:"The knife is sharp.",
-        answer:"nhọn",
-        meaning:"pointed, sharp"
-    },
-
-    {
-        question:"Her hair is curly.",
-        answer:"xoăn",
-        meaning:"curly"
-    },
-
-    {
-        question:"The dress is beautiful.",
-        answer:"đẹp",
-        meaning:"beautiful, pretty"
-    },
-
-    {
-        question:"The picture is ugly.",
-        answer:"xấu",
-        meaning:"ugly"
-    },
-
-    {
-        question:"The baby is cute.",
-        answer:"dễ thương",
-        meaning:"cute"
-    },
-
-    {
-        question:"She is pretty.",
-        answer:"xinh",
-        meaning:"pretty, lovely"
-    },
-
-    {
-        question:"The dog looks fierce.",
-        answer:"dữ",
-        meaning:"fierce, mean"
-    },
-
-    {
-        question:"He looks serious.",
-        answer:"nghiêm túc",
-        meaning:"serious"
-    },
-
-    {
-        question:"The boy is young.",
-        answer:"trẻ",
-        meaning:"young"
-    },
-
-    {
-        question:"The man is old.",
-        answer:"già",
-        meaning:"old"
-    },
-
-    {
-        question:"He is skinny.",
-        answer:"ốm",
-        meaning:"thin, skinny"
-    },
-
-    {
-        question:"The child is chubby.",
-        answer:"mập",
-        meaning:"fat, chubby"
-    },
-
-    {
-        question:"There are many books.",
-        answer:"nhiều",
-        meaning:"many, much"
-    },
-
-    {
-        question:"There are only a few apples.",
-        answer:"ít",
-        meaning:"few, little"
     }
 
 ];
@@ -1477,10 +1298,7 @@ function startGame(){
     }
 
 
-    questions =
-
-        shuffle(database)
-        .slice(0,20);
+    questions = shuffle(database);
 
 
     currentQuestion = 0;

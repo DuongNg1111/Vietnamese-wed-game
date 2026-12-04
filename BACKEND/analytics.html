@@ -1,5240 +1,752 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Analytics | Survival Vietnamese</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="./supabase.js"></script>
-
-    <!-- PDF -->
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
-
-
-    <style>
-
-        
-        :root {
-            --accent: #2563eb;
-            --accent-dark: #1d4ed8;
-            --accent-darker: #163b8f;
-            --accent-light: #eff6ff;
-            --accent-bg: #f8fafc;
-            --accent-border: #dbeafe;
-
-            --ink: #0f172a;
-            --text: #334155;
-            --muted: #64748b;
-            --muted-light: #94a3b8;
-            --line: #e2e8f0;
-            --white: #ffffff;
-
-            --success: #15803d;
-            --success-bg: #f0fdf4;
-            --wrong: #dc3558;
-            --wrong-bg: #fff1f2;
-
-            --radius: 16px;
-            --shadow-sm: 0 1px 2px rgba(15, 23, 42, .04);
-            --shadow-md: 0 10px 30px rgba(15, 23, 42, .07);
-        }
-
-        * { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(circle at 15% -10%, rgba(37, 99, 235, .08), transparent 28%),
-                radial-gradient(circle at 90% 0%, rgba(59, 130, 246, .06), transparent 24%),
-                #f8fafc;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        button, input { font-family: inherit; }
-
-        button { -webkit-tap-highlight-color: transparent; }
-
-        .login-screen {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background:
-                radial-gradient(circle at 50% 0%, rgba(37, 99, 235, .14), transparent 34%),
-                linear-gradient(180deg, #f8fbff 0%, #f8fafc 100%);
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 410px;
-            padding: 40px;
-            background: rgba(255,255,255,.96);
-            border: 1px solid rgba(226,232,240,.9);
-            border-radius: 20px;
-            box-shadow: 0 24px 60px rgba(15,23,42,.10);
-        }
-
-        .login-brand {
-            display: inline-flex;
-            margin: 0 0 24px;
-            padding: 7px 12px;
-            border: 1px solid var(--accent-border);
-            border-radius: 999px;
-            color: var(--accent-dark);
-            background: var(--accent-light);
-            font-family: "Kalam", cursive;
-            font-size: 14px;
-        }
-
-        .login-title {
-            margin: 0 0 7px;
-            color: var(--ink);
-            font-size: 25px;
-            line-height: 1.2;
-            font-weight: 750;
-            letter-spacing: -.02em;
-        }
-
-        .login-subtitle {
-            margin: 0 0 28px;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .form-group { margin-bottom: 17px; }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 12px 13px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            outline: none;
-            color: var(--ink);
-            background: #fff;
-            font-size: 14px;
-            transition: border-color .15s, box-shadow .15s, background .15s;
-        }
-
-        .form-group input::placeholder { color: #a8b2c1; }
-
-        .form-group input:focus {
-            border-color: #93c5fd;
-            background: #fff;
-            box-shadow: 0 0 0 4px rgba(37,99,235,.10);
-        }
-
-        .login-button {
-            width: 100%;
-            margin-top: 6px;
-            padding: 12px 14px;
-            border: 0;
-            border-radius: 10px;
-            color: #fff;
-            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-            box-shadow: 0 7px 16px rgba(37,99,235,.20);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform .15s, box-shadow .15s, filter .15s;
-        }
-
-        .login-button:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 22px rgba(37,99,235,.24);
-            filter: brightness(1.02);
-        }
-
-        .login-button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-
-        .login-error, .error-message {
-            display: none;
-            color: var(--wrong);
-            background: var(--wrong-bg);
-            border: 1px solid #fecdd3;
-            border-radius: 10px;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .login-error {
-            margin-top: 14px;
-            padding: 10px 12px;
-        }
-
-        .dashboard {
-            display: none;
-            width: 100%;
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 34px 26px 72px;
-        }
-
-        .dashboard-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 30px;
-            padding: 0 0 22px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .brand-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .dashboard-title {
-            margin: 0;
-            color: var(--ink);
-            font-size: 28px;
-            line-height: 1;
-            font-weight: 800;
-            letter-spacing: -.035em;
-        }
-
-        .dashboard-brand-tag {
-            padding: 5px 10px;
-            border: 1px solid var(--accent-border);
-            border-radius: 999px;
-            color: var(--accent-dark);
-            background: var(--accent-light);
-            font-family: "Kalam", cursive;
-            font-size: 13px;
-            line-height: 1;
-        }
-
-        .dashboard-subtitle {
-            margin: 9px 0 0;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .action-button {
-            padding: 9px 13px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            color: #334155;
-            background: #fff;
-            box-shadow: var(--shadow-sm);
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background .15s, border-color .15s, color .15s, transform .15s;
-        }
-
-        .action-button:hover {
-            background: var(--accent-light);
-            border-color: #bfdbfe;
-            color: var(--accent-dark);
-            transform: translateY(-1px);
-        }
-
-        .action-button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
-
-        .action-button.logout {
-            color: var(--wrong);
-            border-color: #fecdd3;
-        }
-
-        .action-button.logout:hover {
-            background: var(--wrong-bg);
-            border-color: #fda4af;
-            color: #be123c;
-        }
-
-        .section { margin-bottom: 30px; }
-
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            margin: 0 0 11px;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .11em;
-            text-transform: uppercase;
-        }
-
-        .section-title::before {
-            content: "";
-            width: 3px;
-            height: 14px;
-            border-radius: 99px;
-            background: var(--accent);
-        }
-
-        .card {
-            background: rgba(255,255,255,.98);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .timeline-card {
-            padding: 22px 22px 18px;
-            overflow: hidden;
-        }
-
-        .timeline-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-        }
-
-        .timeline-description {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .timeline-legend {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: #64748b;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-        .legend-views { background: #3b82f6; }
-        .legend-starts { background: #8b5cf6; }
-        .legend-completions { background: #16a34a; }
-
-        .timeline-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding-bottom: 5px;
-            scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 transparent;
-        }
-
-        .timeline-wrapper::-webkit-scrollbar { height: 6px; }
-        .timeline-wrapper::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-
-        .timeline-chart { min-width: 700px; }
-
-        .timeline-plot {
-            position: relative;
-            height: 270px;
-            padding-left: 55px;
-        }
-
-        .timeline-grid {
-            position: absolute;
-            left: 55px;
-            right: 0;
-            top: 8px;
-            bottom: 35px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .timeline-grid-line {
-            width: 100%;
-            height: 1px;
-            background: #edf2f7;
-        }
-
-        .timeline-y-axis {
-            position: absolute;
-            left: 0;
-            top: 8px;
-            width: 45px;
-            height: 227px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            z-index: 2;
-        }
-
-        .timeline-y-label {
-            padding-right: 8px;
-            color: #94a3b8;
-            text-align: right;
-            font-size: 10px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .timeline-columns {
-            position: absolute;
-            left: 55px;
-            right: 0;
-            top: 8px;
-            bottom: 35px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            gap: 18px;
-            z-index: 1;
-        }
-
-        .timeline-day {
-            flex: 1;
-            min-width: 55px;
-            max-width: 100px;
-            height: 100%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-        }
-
-        .timeline-day-group {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        .timeline-bar-wrap {
-            height: 100%;
-            flex: 1;
-            max-width: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            position: relative;
-        }
-
-        .timeline-value {
-            min-height: 17px;
-            margin-bottom: 4px;
-            color: #475569;
-            font-size: 9px;
-            font-weight: 700;
-            line-height: 1;
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .timeline-bar {
-            width: 100%;
-            min-height: 2px;
-            border-radius: 5px 5px 2px 2px;
-            transition: height .25s ease;
-        }
-
-        .timeline-bar.views { background: #3b82f6; }
-        .timeline-bar.starts { background: #8b5cf6; }
-        .timeline-bar.completions { background: #16a34a; }
-
-        .timeline-dates {
-            margin-left: 55px;
-            display: flex;
-            justify-content: space-around;
-            gap: 18px;
-            padding-top: 8px;
-        }
-
-        .timeline-date {
-            flex: 1;
-            min-width: 55px;
-            max-width: 100px;
-            text-align: center;
-            color: #64748b;
-            font-size: 10px;
-            white-space: nowrap;
-        }
-
-        .timeline-empty {
-            padding: 48px 20px;
-            color: var(--muted);
-            text-align: center;
-            font-size: 12px;
-        }
-
-        .overview-grid {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .metric-card {
-            position: relative;
-            min-width: 0;
-            padding: 17px 18px 18px;
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-        }
-
-        .metric-card::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 2px;
-            background: #dbeafe;
-        }
-
-        .metric-label {
-            margin-bottom: 9px;
-            color: var(--muted);
-            font-size: 10.5px;
-            font-weight: 750;
-            letter-spacing: .02em;
-            text-transform: uppercase;
-        }
-
-        .metric-value {
-            color: var(--ink);
-            font-size: 25px;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -.025em;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .completion-card {
-            padding: 18px 20px;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-            flex-wrap: wrap;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .completion-info { flex: 1; min-width: 220px; }
-
-        .completion-title {
-            margin-bottom: 5px;
-            color: var(--ink);
-            font-size: 13px;
-            font-weight: 750;
-        }
-
-        .completion-subtitle { color: var(--muted); font-size: 11.5px; }
-
-        .completion-progress { width: 100%; max-width: 520px; flex: 1; }
-
-        .progress-track {
-            width: 100%;
-            height: 9px;
-            overflow: hidden;
-            border-radius: 99px;
-            background: #eaf2ff;
-        }
-
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            border-radius: 99px;
-            background: linear-gradient(90deg, #2563eb, #60a5fa);
-            transition: width .35s ease;
-        }
-
-        .completion-percent {
-            margin-top: 7px;
-            color: var(--accent-darker);
-            text-align: right;
-            font-size: 11.5px;
-            font-weight: 800;
-        }
-
-        .table-card {
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .table-toolbar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 13px 15px;
-            background: #fbfdff;
-            border-bottom: 1px solid var(--line);
-            flex-wrap: wrap;
-        }
-
-        .table-filter {
-            position: relative;
-            width: 100%;
-            max-width: 330px;
-        }
-
-        .table-filter::before {
-            content: "⌕";
-            position: absolute;
-            left: 11px;
-            top: 50%;
-            transform: translateY(-51%);
-            color: #94a3b8;
-            font-size: 15px;
-            pointer-events: none;
-        }
-
-        .table-filter input {
-            width: 100%;
-            padding: 9px 12px 9px 31px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            outline: none;
-            background: #fff;
-            color: var(--text);
-            font-size: 12px;
-            transition: border-color .15s, box-shadow .15s;
-        }
-
-        .table-filter input:focus {
-            border-color: #93c5fd;
-            box-shadow: 0 0 0 3px rgba(37,99,235,.08);
-        }
-
-        .table-row-count {
-            margin-left: auto;
-            color: #94a3b8;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .table-scroll {
-            max-height: 315px;
-            overflow-y: auto;
-            overflow-x: auto;
-            scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 transparent;
-        }
-
-        .table-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
-        .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-
-        table {
-            width: 100%;
-            min-width: 760px;
-            border-collapse: separate;
-            border-spacing: 0;
-        }
-
-        th, td {
-            padding: 11px 15px;
-            border-bottom: 1px solid #edf2f7;
-            text-align: left;
-            font-size: 12px;
-        }
-
-        th {
-            position: sticky;
-            top: 0;
-            z-index: 3;
-            background: #f8fafc;
-            color: #64748b;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        th:hover {
-            background: #eff6ff;
-            color: var(--accent-dark);
-        }
-
-        th.is-sorted { color: var(--accent-dark); }
-
-        .th-content {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .sort-arrow {
-            width: 9px;
-            color: var(--accent);
-            font-size: 8px;
-            opacity: .3;
-        }
-
-        th.is-sorted .sort-arrow { opacity: 1; }
-
-        td { color: #475569; }
-
-        tbody tr { transition: background .12s; }
-        tbody tr:hover { background: #f8fbff; }
-
-        tbody tr:last-child td { border-bottom: 0; }
-
-        .game-name, .page-name {
-            color: var(--ink);
-            font-weight: 700;
-        }
-
-        .number-cell {
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-
-        .rate-pill {
-            display: inline-block;
-            min-width: 52px;
-            padding: 4px 8px;
-            border-radius: 999px;
-            text-align: center;
-            font-size: 11px;
-            font-weight: 750;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .rate-high { color: #15803d; background: #f0fdf4; }
-        .rate-mid { color: #1d4ed8; background: #eff6ff; }
-        .rate-low { color: #be123c; background: #fff1f2; }
-
-        .empty-row {
-            padding: 38px !important;
-            color: #94a3b8;
-            text-align: center;
-        }
-
-        .loading {
-            padding: 45px 20px;
-            color: var(--muted);
-            text-align: center;
-            font-size: 12px;
-        }
-
-        .error-message {
-            margin-bottom: 18px;
-            padding: 11px 14px;
-        }
-
-        @media (max-width: 1050px) {
-            .overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 700px) {
-            .dashboard { padding: 22px 14px 48px; }
-            .dashboard-header { align-items: flex-start; flex-direction: column; }
-            .header-actions { width: 100%; }
-            .action-button { flex: 1; }
-            .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .timeline-chart { min-width: 650px; }
-            .completion-card { align-items: stretch; flex-direction: column; }
-            .completion-progress { max-width: none; }
-        }
-
-        @media (max-width: 450px) {
-            .login-card { padding: 30px 24px; }
-            .overview-grid { grid-template-columns: 1fr; }
-            .brand-row { align-items: flex-start; flex-direction: column; gap: 7px; }
-            .dashboard-title { font-size: 25px; }
-        }
-
-        @media print {
-            .login-screen, .header-actions, .table-filter { display: none !important; }
-            .dashboard { display: block !important; max-width: none; padding: 0; }
-            body { background: #fff; }
-            .card, .metric-card, .completion-card { box-shadow: none; }
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics | Survival Vietnamese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--accent:#2563eb;--accent-d:#1d4ed8;--accent-l:#eff6ff;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e2e8f0;--ok:#15803d;--bad:#dc3558}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 15% -10%,rgba(37,99,235,.08),transparent 28%),#f8fafc;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 24px 60px rgba(15,23,42,.1)}
+.tag{display:inline-block;padding:5px 11px;border:1px solid #dbeafe;border-radius:99px;color:var(--accent-d);background:var(--accent-l);font:700 13px Kalam,cursive}
+.login-card h1{margin:18px 0 6px;font-size:23px;color:var(--ink)}
+.login-card p{margin:0 0 22px;font-size:13px;color:var(--muted)}
+.fg{margin-bottom:14px}.fg label{display:block;margin-bottom:6px;font-size:12px;font-weight:700}
+.fg input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none}
+.fg input:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+.btn{padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--accent-l);border-color:#bfdbfe;color:var(--accent-d)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{width:100%;padding:12px;border:0;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-d))}
+.btn.out{color:var(--bad);border-color:#fecdd3}
+.err{display:none;margin:12px 0;padding:10px 12px;border:1px solid #fecdd3;border-radius:10px;background:#fff1f2;color:var(--bad);font-size:12px}
+#dashboard{display:none;max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:24px;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sub{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.seg button{padding:6px 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.kpi{padding:14px 15px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.kpi .l{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{margin:6px 0 4px;font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.delta{font-size:11px;font-weight:700;color:var(--muted)}.delta.up{color:var(--ok)}.delta.dn{color:var(--bad)}
+.delta span{font-weight:500;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ch h2{margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#475569;display:flex;align-items:center;gap:8px}
+.ch h2:before{content:"";width:3px;height:13px;border-radius:9px;background:var(--accent)}
+.legend{display:flex;gap:14px;font-size:11px;font-weight:600;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.chart{width:100%;height:auto;display:block}.ax{font-size:10px;fill:#94a3b8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2 .card{margin-bottom:14px}
+.more{border:0;background:none;color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;text-align:left;font-size:12px;border-bottom:1px solid #edf2f7}
+th{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.name{font-weight:700;color:var(--ink)}
+.pill{display:inline-block;min-width:50px;padding:3px 8px;border-radius:99px;text-align:center;font-size:11px;font-weight:700}
+.hi{color:#15803d;background:#f0fdf4}.mid{color:#1d4ed8;background:#eff6ff}.lo{color:#be123c;background:#fff1f2}
+.fun{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px}
+.fun .t{width:110px;font-weight:600}.fun .bar{flex:1;height:10px;border-radius:9px;background:#eaf2ff;overflow:hidden}
+.fun .bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.fun .x{width:105px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.fun .x b{color:var(--ink)}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hl div{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfdff}
+.hl small{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.hl b{font-size:13px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:4px 10px;border-radius:99px;background:var(--accent-l);color:var(--accent-d);font-size:11px;font-weight:700}
+.fb{padding:9px 0;border-bottom:1px solid #edf2f7;font-size:12.5px}.fb:last-child{border:0}
+.fb small{display:block;margin-bottom:3px;color:var(--muted);font-size:11px}.fb small b{color:var(--accent-d)}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid3 .card{margin-bottom:14px}
+.seg.sm button{padding:4px 10px;font-size:11px}
+.mix2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mix2 div,.tile{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdff}
+.mix2 small,.tile small{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mix2 b{font-size:22px;color:var(--ink);margin-right:6px}.mix2 span{font-size:12px;color:var(--muted);font-weight:600}
+.split{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#eaf2ff;margin-bottom:10px}.split i{display:block;height:100%}
+.note{margin:0;font-size:11px;line-height:1.5;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tile b{font-size:16px;color:var(--ink)}.tile span{font-size:11px;color:var(--muted);margin-left:6px}
+.tile .bar{height:5px;border-radius:9px;background:#eaf2ff;margin-top:6px;overflow:hidden}.tile .bar i{display:block;height:100%;background:var(--accent)}
+.sub2{color:var(--muted);font-weight:500}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}.hl{grid-template-columns:1fr}}
 </style>
 </head>
-
-
 <body>
 
+<div id="loginScreen" class="login">
+  <div class="login-card">
+    <span class="tag">Survival Vietnamese</span>
+    <h1>Analytics dashboard</h1>
+    <p>Sign in with your admin account to continue.</p>
+    <form id="loginForm">
+      <div class="fg"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" required></div>
+      <div class="fg"><label for="password">Password</label><input id="password" type="password" placeholder="••••••••" required></div>
+      <button id="loginButton" class="btn primary" type="submit">Sign in</button>
+      <div id="loginError" class="err"></div>
+    </form>
+  </div>
+</div>
 
-    <!-- =========================================================
-         LOGIN
-    ========================================================= -->
-
-    <div
-        id="loginScreen"
-        class="login-screen"
-    >
-
-        <div class="login-card">
-
-            <p class="login-brand">
-                Survival Vietnamese
-            </p>
-
-
-            <h1 class="login-title">
-                Analytics dashboard
-            </h1>
-
-
-            <p class="login-subtitle">
-                Sign in with your admin account to continue.
-            </p>
-
-
-            <form id="loginForm">
-
-                <div class="form-group">
-
-                    <label for="email">
-                        Email
-                    </label>
-
-                    <input
-                        id="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="password">
-                        Password
-                    </label>
-
-                    <input
-                        id="password"
-                        type="password"
-                        placeholder="••••••••"
-                        required
-                    >
-
-                </div>
-
-
-                <button
-                    id="loginButton"
-                    class="login-button"
-                    type="submit"
-                >
-                    Sign in
-                </button>
-
-
-                <div
-                    id="loginError"
-                    class="login-error"
-                ></div>
-
-            </form>
-
-        </div>
-
+<main id="dashboard">
+  <header class="top">
+    <div>
+      <h1>Analytics <span class="tag">Survival Vietnamese</span></h1>
+      <p id="subtitle" class="sub"></p>
     </div>
-
-
-
-    <!-- =========================================================
-         DASHBOARD
-    ========================================================= -->
-
-    <main
-        id="dashboard"
-        class="dashboard"
-    >
-
-
-        <!-- =====================================================
-             HEADER
-        ====================================================== -->
-
-        <header class="dashboard-header">
-
-            <div>
-
-                <div class="brand-row">
-
-                    <h1 class="dashboard-title">
-                        Analytics
-                    </h1>
-
-                    <span class="dashboard-brand-tag">
-                        Survival Vietnamese
-                    </span>
-
-                </div>
-
-
-                <p
-                    id="dashboardSubtitle"
-                    class="dashboard-subtitle"
-                >
-                    Product usage from September 2, 2026 · Updated —
-                </p>
-
-            </div>
-
-
-            <div class="header-actions">
-
-                <button
-                    id="refreshButton"
-                    class="action-button"
-                >
-                    ↻ Refresh
-                </button>
-
-
-                <button
-                    id="exportPdfButton"
-                    class="action-button"
-                >
-                    ↓ Export PDF
-                </button>
-
-
-                <button
-                    id="logoutButton"
-                    class="action-button logout"
-                >
-                    Log out
-                </button>
-
-            </div>
-
-        </header>
-
-
-        <div
-            id="dashboardError"
-            class="error-message"
-        ></div>
-
-
-
-        <!-- =====================================================
-             TIMELINE
-        ====================================================== -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Timeline
-            </h2>
-
-
-            <div class="card timeline-card">
-
-                <div class="timeline-header">
-
-                    <div class="timeline-description">
-                        Daily activity from September 2, 2026
-                    </div>
-
-
-                    <div class="timeline-legend">
-
-                        <div class="legend-item">
-
-                            <span
-                                class="legend-dot legend-views"
-                            ></span>
-
-                            Views
-
-                        </div>
-
-
-                        <div class="legend-item">
-
-                            <span
-                                class="legend-dot legend-starts"
-                            ></span>
-
-                            Game starts
-
-                        </div>
-
-
-                        <div class="legend-item">
-
-                            <span
-                                class="legend-dot legend-completions"
-                            ></span>
-
-                            Completions
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div id="timelineContainer">
-
-                    <div class="loading">
-                        Loading timeline…
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             OVERVIEW
-        ====================================================== -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Overview
-            </h2>
-
-
-            <div class="overview-grid">
-
-
-                <div class="metric-card">
-
-                    <div class="metric-label">
-                        Unique visitors
-                    </div>
-
-                    <div
-                        id="uniqueVisitors"
-                        class="metric-value"
-                    >
-                        —
-                    </div>
-
-                </div>
-
-
-                <div class="metric-card">
-
-                    <div class="metric-label">
-                        Sessions
-                    </div>
-
-                    <div
-                        id="sessions"
-                        class="metric-value"
-                    >
-                        —
-                    </div>
-
-                </div>
-
-
-                <div class="metric-card">
-
-                    <div class="metric-label">
-                        Page views
-                    </div>
-
-                    <div
-                        id="pageViews"
-                        class="metric-value"
-                    >
-                        —
-                    </div>
-
-                </div>
-
-
-                <div class="metric-card">
-
-                    <div class="metric-label">
-                        Game starts
-                    </div>
-
-                    <div
-                        id="gameStarts"
-                        class="metric-value"
-                    >
-                        —
-                    </div>
-
-                </div>
-
-
-                <div class="metric-card">
-
-                    <div class="metric-label">
-                        Game completions
-                    </div>
-
-                    <div
-                        id="gameCompletions"
-                        class="metric-value"
-                    >
-                        —
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="completion-card">
-
-                <div class="completion-info">
-
-                    <div class="completion-title">
-                        Game completion rate
-                    </div>
-
-                    <div
-                        id="completionDescription"
-                        class="completion-subtitle"
-                    >
-                        Completions compared with game starts
-                    </div>
-
-                </div>
-
-
-                <div class="completion-progress">
-
-                    <div class="progress-track">
-
-                        <div
-                            id="completionProgress"
-                            class="progress-fill"
-                        ></div>
-
-                    </div>
-
-
-                    <div
-                        id="completionPercent"
-                        class="completion-percent"
-                    >
-                        0%
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             GAMES
-        ====================================================== -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Games
-            </h2>
-
-
-            <div class="card table-card">
-
-                <div class="table-toolbar">
-
-                    <div class="table-filter">
-
-                        <input
-                            id="gamesFilter"
-                            type="text"
-                            placeholder="Filter by game name…"
-                            autocomplete="off"
-                        >
-
-                    </div>
-
-
-                    <div
-                        id="gamesRowCount"
-                        class="table-row-count"
-                    ></div>
-
-                </div>
-
-
-                <div class="table-scroll">
-
-                    <table>
-
-                        <thead>
-
-                            <tr id="gamesTableHead">
-
-                                <th data-key="name">
-                                    <span class="th-content">
-                                        Game
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="starts">
-                                    <span class="th-content">
-                                        Starts
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="completions">
-                                    <span class="th-content">
-                                        Completions
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="completionRate">
-                                    <span class="th-content">
-                                        Completion rate
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="averageScore">
-                                    <span class="th-content">
-                                        Avg score
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="averageAccuracy">
-                                    <span class="th-content">
-                                        Avg accuracy
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="highestScore">
-                                    <span class="th-content">
-                                        Highest score
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="gamesTableBody">
-
-                            <tr>
-
-                                <td
-                                    colspan="7"
-                                    class="empty-row"
-                                >
-                                    Loading…
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             PAGES
-        ====================================================== -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Pages
-            </h2>
-
-
-            <div class="card table-card">
-
-                <div class="table-toolbar">
-
-                    <div class="table-filter">
-
-                        <input
-                            id="pagesFilter"
-                            type="text"
-                            placeholder="Filter by page…"
-                            autocomplete="off"
-                        >
-
-                    </div>
-
-
-                    <div
-                        id="pagesRowCount"
-                        class="table-row-count"
-                    ></div>
-
-                </div>
-
-
-                <div class="table-scroll">
-
-                    <table>
-
-                        <thead>
-
-                            <tr id="pagesTableHead">
-
-                                <th data-key="name">
-                                    <span class="th-content">
-                                        Page
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="views">
-                                    <span class="th-content">
-                                        Page views
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-
-                                <th data-key="visitors">
-                                    <span class="th-content">
-                                        Unique visitors
-                                        <span class="sort-arrow"></span>
-                                    </span>
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="pagesTableBody">
-
-                            <tr>
-
-                                <td
-                                    colspan="3"
-                                    class="empty-row"
-                                >
-                                    Loading…
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             FEEDBACK
-        ====================================================== -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Feedback
-            </h2>
-
-
-            <div class="card table-card">
-
-                <div class="table-toolbar">
-
-                    <div class="table-filter">
-
-                        <input
-                            id="feedbackFilter"
-                            type="text"
-                            placeholder="Filter feedback…"
-                            autocomplete="off"
-                        >
-
-                    </div>
-
-
-                    <div
-                        id="feedbackRowCount"
-                        class="table-row-count"
-                    ></div>
-
-                </div>
-
-
-                <div class="table-scroll">
-
-                    <table id="feedbackTable">
-
-                        <thead>
-
-                            <tr id="feedbackTableHead">
-
-                                <th>
-                                    <span class="th-content">
-                                        Feedback
-                                    </span>
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="feedbackTableBody">
-
-                            <tr>
-
-                                <td
-                                    class="empty-row"
-                                >
-                                    Loading…
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- =========================================================
-         JAVASCRIPT
-    ========================================================= -->
-
-    <script>
-
-        "use strict";
-
-
-        /* ========================================================
-           CONFIG
-        ========================================================= */
-
-        const ADMIN_UID =
-            "a135607e-d828-4992-982b-c518cb383d3c";
-
-        const TABLE_NAME =
-            "analytics_events";
-
-        const FEEDBACK_TABLE_NAME =
-            "feedback";
-
-        const PAGE_SIZE =
-            1000;
-
-
-        const TIMELINE_START =
-            new Date(
-                2026,
-                8,
-                2,
-                0,
-                0,
-                0,
-                0
-            );
-
-
-        let allAnalyticsEvents = [];
-
-        let allFeedbackRows = [];
-
-
-        const gamesSort = {
-            key: "starts",
-            direction: "desc"
-        };
-
-
-        const pagesSort = {
-            key: "views",
-            direction: "desc"
-        };
-
-
-        const feedbackSort = {
-            key: "created_at",
-            direction: "desc"
-        };
-
-
-
-        /* ========================================================
-           DOM
-        ======================================================== */
-
-        const loginScreen =
-            document.getElementById(
-                "loginScreen"
-            );
-
-        const dashboard =
-            document.getElementById(
-                "dashboard"
-            );
-
-        const loginForm =
-            document.getElementById(
-                "loginForm"
-            );
-
-        const loginButton =
-            document.getElementById(
-                "loginButton"
-            );
-
-        const loginError =
-            document.getElementById(
-                "loginError"
-            );
-
-        const dashboardError =
-            document.getElementById(
-                "dashboardError"
-            );
-
-        const refreshButton =
-            document.getElementById(
-                "refreshButton"
-            );
-
-        const exportPdfButton =
-            document.getElementById(
-                "exportPdfButton"
-            );
-
-        const logoutButton =
-            document.getElementById(
-                "logoutButton"
-            );
-
-        const gamesFilter =
-            document.getElementById(
-                "gamesFilter"
-            );
-
-        const pagesFilter =
-            document.getElementById(
-                "pagesFilter"
-            );
-
-        const feedbackFilter =
-            document.getElementById(
-                "feedbackFilter"
-            );
-
-        const gamesTableHead =
-            document.getElementById(
-                "gamesTableHead"
-            );
-
-        const pagesTableHead =
-            document.getElementById(
-                "pagesTableHead"
-            );
-
-        const feedbackTableHead =
-            document.getElementById(
-                "feedbackTableHead"
-            );
-
-
-
-        /* ========================================================
-           HELPERS
-        ======================================================== */
-
-        function escapeHtml(value) {
-
-            return String(
-                value ?? ""
-            )
-            .replace(
-                /&/g,
-                "&amp;"
-            )
-            .replace(
-                /</g,
-                "&lt;"
-            )
-            .replace(
-                />/g,
-                "&gt;"
-            )
-            .replace(
-                /"/g,
-                "&quot;"
-            )
-            .replace(
-                /'/g,
-                "&#039;"
-            );
-        }
-
-
-        function formatNumber(value) {
-
-            return Number(
-                value || 0
-            ).toLocaleString(
-                "en-US"
-            );
-        }
-
-
-        function formatFeedbackValue(value) {
-
-            if (
-                value === null ||
-                value === undefined ||
-                value === ""
-            ) {
-                return "—";
-            }
-
-
-            if (
-                typeof value === "object"
-            ) {
-
-                try {
-                    return JSON.stringify(value);
-                }
-
-                catch {
-                    return String(value);
-                }
-            }
-
-
-            if (
-                typeof value === "boolean"
-            ) {
-                return value ? "Yes" : "No";
-            }
-
-
-            return String(value);
-        }
-
-
-        function formatFeedbackHeader(key) {
-
-            return String(key)
-                .replace(/_/g, " ")
-                .replace(/\b\w/g, char => char.toUpperCase());
-        }
-
-
-        function formatFeedbackDate(value) {
-
-            if (!value) {
-                return "—";
-            }
-
-
-            const date =
-                new Date(value);
-
-
-            if (
-                Number.isNaN(
-                    date.getTime()
-                )
-            ) {
-                return formatFeedbackValue(value);
-            }
-
-
-            return date.toLocaleString(
-                "en-GB",
-                {
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: false
-                }
-            );
-        }
-
-
-        function parseMetadata(metadata) {
-
-            if (!metadata) {
-                return {};
-            }
-
-
-            if (
-                typeof metadata ===
-                "object"
-            ) {
-
-                return metadata;
-            }
-
-
-            if (
-                typeof metadata ===
-                "string"
-            ) {
-
-                try {
-
-                    return JSON.parse(
-                        metadata
-                    );
-
-                }
-
-                catch {
-
-                    return {};
-                }
-
-            }
-
-
-            return {};
-        }
-
-
-        function rateClass(rate) {
-
-            if (rate >= 66) {
-                return "rate-high";
-            }
-
-
-            if (rate >= 33) {
-                return "rate-mid";
-            }
-
-
-            return "rate-low";
-        }
-
-
-        function compareValues(a, b) {
-
-            if (
-                typeof a === "string" ||
-                typeof b === "string"
-            ) {
-
-                return String(a ?? "")
-                    .localeCompare(
-                        String(b ?? ""),
-                        undefined,
-                        {
-                            sensitivity:
-                                "base"
-                        }
-                    );
-            }
-
-
-            const valueA =
-                a === null ||
-                a === undefined
-                    ? -Infinity
-                    : a;
-
-
-            const valueB =
-                b === null ||
-                b === undefined
-                    ? -Infinity
-                    : b;
-
-
-            return valueA - valueB;
-        }
-
-
-        function sortRows(
-            rows,
-            sortState
-        ) {
-
-            const result =
-                [...rows].sort(
-                    (a, b) =>
-                        compareValues(
-                            a[
-                                sortState.key
-                            ],
-                            b[
-                                sortState.key
-                            ]
-                        )
-                );
-
-
-            if (
-                sortState.direction ===
-                "desc"
-            ) {
-
-                result.reverse();
-            }
-
-
-            return result;
-        }
-
-
-        function getLocalDateString(
-            date = new Date()
-        ) {
-
-            const year =
-                date.getFullYear();
-
-            const month =
-                String(
-                    date.getMonth() + 1
-                ).padStart(
-                    2,
-                    "0"
-                );
-
-            const day =
-                String(
-                    date.getDate()
-                ).padStart(
-                    2,
-                    "0"
-                );
-
-            return `${year}-${month}-${day}`;
-        }
-
-
-
-        /* ========================================================
-           SORT HEADER
-        ========================================================= */
-
-        function updateSortHeaders(
-            head,
-            sortState
-        ) {
-
-            head
-                .querySelectorAll("th")
-                .forEach(th => {
-
-                    const arrow =
-                        th.querySelector(
-                            ".sort-arrow"
-                        );
-
-
-                    if (
-                        th.dataset.key ===
-                        sortState.key
-                    ) {
-
-                        th.classList.add(
-                            "is-sorted"
-                        );
-
-
-                        arrow.textContent =
-                            sortState.direction ===
-                            "asc"
-                                ? "▲"
-                                : "▼";
-
-                    }
-
-                    else {
-
-                        th.classList.remove(
-                            "is-sorted"
-                        );
-
-
-                        arrow.textContent =
-                            "";
-                    }
-
-                });
-        }
-
-
-
-        /* ========================================================
-           TIME
-        ========================================================= */
-
-        function updateDashboardTime() {
-
-            const now =
-                new Date();
-
-            const date = now.toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric"
-            });
-
-            const time =
-                now.toLocaleTimeString(
-                    "en-GB",
-                    {
-                        hour:
-                            "2-digit",
-
-                        minute:
-                            "2-digit",
-
-                        hour12:
-                            false
-                    }
-                );
-
-
-            document.getElementById(
-                "dashboardSubtitle"
-            ).textContent =
-                `Updated: ${date} - ${time}`;
-        }
-
-
-        setInterval(
-            updateDashboardTime,
-            60000
-        );
-
-
-
-        /* ========================================================
-           LOAD EVENTS
-        ========================================================= */
-
-        async function loadAllEvents() {
-
-            const events = [];
-
-            let from = 0;
-
-
-            while (true) {
-
-                const to =
-                    from +
-                    PAGE_SIZE -
-                    1;
-
-
-                const {
-                    data,
-                    error
-                } =
-                    await window
-                        .supabaseClient
-                        .from(TABLE_NAME)
-                        .select(
-                            `
-                            id,
-                            visitor_id,
-                            session_id,
-                            event_name,
-                            page,
-                            game,
-                            metadata,
-                            created_at
-                            `
-                        )
-                        .order(
-                            "created_at",
-                            {
-                                ascending:
-                                    true
-                            }
-                        )
-                        .range(
-                            from,
-                            to
-                        );
-
-
-                if (error) {
-                    throw error;
-                }
-
-
-                if (
-                    data &&
-                    data.length
-                ) {
-
-                    events.push(
-                        ...data
-                    );
-                }
-
-
-                if (
-                    !data ||
-                    data.length <
-                        PAGE_SIZE
-                ) {
-
-                    break;
-                }
-
-
-                from +=
-                    PAGE_SIZE;
-            }
-
-
-            return events;
-        }
-
-
-
-        /* ========================================================
-           LOAD FEEDBACK
-        ========================================================= */
-
-        async function loadAllFeedback() {
-
-            const rows = [];
-
-            let from = 0;
-
-
-            while (true) {
-
-                const to =
-                    from +
-                    PAGE_SIZE -
-                    1;
-
-
-                const {
-                    data,
-                    error
-                } =
-                    await window
-                        .supabaseClient
-                        .from(FEEDBACK_TABLE_NAME)
-                        .select("*")
-                        .range(
-                            from,
-                            to
-                        );
-
-
-                if (error) {
-                    throw error;
-                }
-
-
-                if (
-                    data &&
-                    data.length
-                ) {
-
-                    rows.push(
-                        ...data
-                    );
-                }
-
-
-                if (
-                    !data ||
-                    data.length <
-                        PAGE_SIZE
-                ) {
-
-                    break;
-                }
-
-
-                from +=
-                    PAGE_SIZE;
-            }
-
-
-            return rows;
-        }
-
-
-
-        /* ========================================================
-           OVERVIEW DATA
-
-           Completion rate is calculated purely from raw event
-           counts: total "game_start" events vs total
-           "game_complete" events. No session/ID dedupe.
-        ========================================================= */
-
-        function buildOverviewData(
-            events
-        ) {
-
-            const visitors =
-                new Set();
-
-            const sessions =
-                new Set();
-
-
-            let pageViews = 0;
-
-            let gameStarts = 0;
-
-            let gameCompletions = 0;
-
-
-            events.forEach(
-                event => {
-
-                    if (
-                        event.visitor_id
-                    ) {
-
-                        visitors.add(
-                            event.visitor_id
-                        );
-                    }
-
-
-                    if (
-                        event.session_id
-                    ) {
-
-                        sessions.add(
-                            event.session_id
-                        );
-                    }
-
-
-                    if (
-                        event.event_name ===
-                        "page_view"
-                    ) {
-
-                        pageViews++;
-                    }
-
-
-                    if (
-                        event.event_name ===
-                        "game_start"
-                    ) {
-
-                        gameStarts++;
-                    }
-
-
-                    if (
-                        event.event_name ===
-                        "game_complete"
-                    ) {
-
-                        gameCompletions++;
-                    }
-
-                }
-            );
-
-
-            const completionRate =
-                gameStarts > 0
-                    ? (
-                        gameCompletions /
-                        gameStarts
-                    ) * 100
-                    : 0;
-
-
-            return {
-
-                visitors:
-                    visitors.size,
-
-                sessions:
-                    sessions.size,
-
-                pageViews,
-
-                gameStarts,
-
-                gameCompletions,
-
-                completionRate
-
-            };
-        }
-
-
-
-        /* ========================================================
-           OVERVIEW
-        ========================================================= */
-
-        function renderOverview(events) {
-
-            const stats =
-                buildOverviewData(
-                    events
-                );
-
-
-            document.getElementById(
-                "uniqueVisitors"
-            ).textContent =
-                formatNumber(
-                    stats.visitors
-                );
-
-
-            document.getElementById(
-                "sessions"
-            ).textContent =
-                formatNumber(
-                    stats.sessions
-                );
-
-
-            document.getElementById(
-                "pageViews"
-            ).textContent =
-                formatNumber(
-                    stats.pageViews
-                );
-
-
-            document.getElementById(
-                "gameStarts"
-            ).textContent =
-                formatNumber(
-                    stats.gameStarts
-                );
-
-
-            document.getElementById(
-                "gameCompletions"
-            ).textContent =
-                formatNumber(
-                    stats.gameCompletions
-                );
-
-
-            const safeRate =
-                Math.min(
-                    100,
-                    Math.max(
-                        0,
-                        stats.completionRate
-                    )
-                );
-
-
-            document.getElementById(
-                "completionProgress"
-            ).style.width =
-                `${safeRate}%`;
-
-
-            document.getElementById(
-                "completionPercent"
-            ).textContent =
-                `${stats.completionRate.toFixed(1)}%`;
-
-
-            document.getElementById(
-                "completionDescription"
-            ).textContent =
-                `${formatNumber(stats.gameCompletions)} completions / ${formatNumber(stats.gameStarts)} starts`;
-        }
-
-        /* ========================================================
-        GAMES DATA
-
-        Completion rate per game is calculated by matching
-        "game_start" events with "game_complete" events
-        within the same game + session.
-
-        Each game_start can match only one game_complete.
-        Extra game_complete events without an unmatched
-        game_start are ignored.
-
-        Score / accuracy statistics are calculated only from
-        matched game_complete events.
-        ======================================================== */
-
-        function buildGamesData(events) {
-
-            const games = {};
-
-
-            /*
-            * ======================================================
-            * GROUP EVENTS BY GAME + SESSION
-            * ======================================================
-            */
-
-            const sessions = {};
-
-
-            events.forEach(event => {
-
-                if (
-                    event.event_name !== "game_start" &&
-                    event.event_name !== "game_complete"
-                ) {
-                    return;
-                }
-
-
-                const game =
-                    event.game ||
-                    "Unknown game";
-
-
-                const session =
-                    event.session_id ||
-                    "unknown-session";
-
-
-                const key =
-                    game +
-                    "||" +
-                    session;
-
-
-                if (!sessions[key]) {
-
-                    sessions[key] = [];
-
-                }
-
-
-                sessions[key].push(event);
-
-            });
-
-
-            /*
-            * ======================================================
-            * MATCH START → COMPLETE
-            * ======================================================
-            */
-
-            Object.values(sessions).forEach(
-                sessionEvents => {
-
-                    /*
-                    * Process events chronologically.
-                    */
-
-                    sessionEvents.sort(
-                        (a, b) =>
-                            new Date(a.created_at) -
-                            new Date(b.created_at)
-                    );
-
-
-                    let openStarts = 0;
-
-
-                    sessionEvents.forEach(event => {
-
-                        const game =
-                            event.game ||
-                            "Unknown game";
-
-
-                        /*
-                        * Create game record if needed.
-                        */
-
-                        if (!games[game]) {
-
-                            games[game] = {
-
-                                starts: 0,
-
-                                completions: 0,
-
-                                totalScore: 0,
-
-                                totalAccuracy: 0,
-
-                                scoreCount: 0,
-
-                                accuracyCount: 0,
-
-                                highestScore: null
-
-                            };
-
-                        }
-
-
-                        /*
-                        * ==================================================
-                        * GAME START
-                        * ==================================================
-                        */
-
-                        if (
-                            event.event_name ===
-                            "game_start"
-                        ) {
-
-                            games[game].starts++;
-
-                            openStarts++;
-
-                        }
-
-
-                        /*
-                        * ==================================================
-                        * GAME COMPLETE
-                        *
-                        * Only count the completion if there is an
-                        * unmatched game_start in the same game + session.
-                        * ==================================================
-                        */
-
-                        else if (
-                            event.event_name ===
-                            "game_complete"
-                        ) {
-
-                            /*
-                            * Ignore unmatched completion events.
-                            */
-
-                            if (openStarts <= 0) {
-                                return;
-                            }
-
-
-                            /*
-                            * Match this completion to one start.
-                            */
-
-                            games[game].completions++;
-
-                            openStarts--;
-
-
-                            /*
-                            * ==================================================
-                            * SCORE / ACCURACY
-                            * ==================================================
-                            */
-
-                            const metadata =
-                                event.metadata || {};
-
-
-                            const score =
-                                Number(
-                                    metadata.score
-                                );
-
-
-                            const accuracy =
-                                Number(
-                                    metadata.accuracy
-                                );
-
-
-                            /*
-                            * Average score
-                            */
-
-                            if (
-                                Number.isFinite(score)
-                            ) {
-
-                                games[game].totalScore +=
-                                    score;
-
-                                games[game].scoreCount++;
-
-                            }
-
-
-                            /*
-                            * Average accuracy
-                            */
-
-                            if (
-                                Number.isFinite(accuracy)
-                            ) {
-
-                                games[game].totalAccuracy +=
-                                    accuracy;
-
-                                games[game].accuracyCount++;
-
-                            }
-
-
-                            /*
-                            * Highest score
-                            */
-
-                            if (
-                                Number.isFinite(score)
-                            ) {
-
-                                if (
-                                    games[game].highestScore ===
-                                    null ||
-                                    score >
-                                    games[game].highestScore
-                                ) {
-
-                                    games[game].highestScore =
-                                        score;
-
-                                }
-
-                            }
-
-                        }
-
-                    });
-
-                }
-            );
-
-
-            /*
-            * ======================================================
-            * BUILD FINAL DATA
-            * ======================================================
-            */
-
-            return Object.entries(games).map(
-                ([game, data]) => {
-
-                    const completionRate =
-                        data.starts > 0
-                            ? (
-                                data.completions /
-                                data.starts
-                            ) * 100
-                            : 0;
-
-
-                    const averageScore =
-                        data.scoreCount > 0
-                            ? (
-                                data.totalScore /
-                                data.scoreCount
-                            )
-                            : null;
-
-
-                    const averageAccuracy =
-                        data.accuracyCount > 0
-                            ? (
-                                data.totalAccuracy /
-                                data.accuracyCount
-                            )
-                            : null;
-
-
-                    return {
-
-                        name:
-                            game,
-
-                        starts:
-                            data.starts,
-
-                        completions:
-                            data.completions,
-
-                        completionRate:
-                            completionRate,
-
-                        averageScore:
-                            averageScore,
-
-                        averageAccuracy:
-                            averageAccuracy,
-
-                        highestScore:
-                            data.highestScore
-
-                    };
-
-                }
-            );
-
-        }
-
-
-        /* ========================================================
-        RENDER GAMES
-        ======================================================== */
-
-        function renderGames(
-            events,
-            filterText = ""
-        ) {
-
-            const rows =
-                buildGamesData(
-                    events
-                );
-
-
-            const keyword =
-                filterText
-                    .trim()
-                    .toLowerCase();
-
-
-            let filtered =
-                rows.filter(
-                    row =>
-                        row.name
-                            .toLowerCase()
-                            .includes(
-                                keyword
-                            )
-                );
-
-
-            filtered =
-                sortRows(
-                    filtered,
-                    gamesSort
-                );
-
-
-            updateSortHeaders(
-                gamesTableHead,
-                gamesSort
-            );
-
-
-            document.getElementById(
-                "gamesRowCount"
-            ).textContent =
-                `${filtered.length} game${filtered.length === 1 ? "" : "s"}`;
-
-
-            const tbody =
-                document.getElementById(
-                    "gamesTableBody"
-                );
-
-
-            if (
-                !filtered.length
-            ) {
-
-                tbody.innerHTML = `
-
-                    <tr>
-
-                        <td
-                            colspan="7"
-                            class="empty-row"
-                        >
-                            ${
-                                keyword
-                                    ? "No games match your filter."
-                                    : "No game data yet."
-                            }
-                        </td>
-
-                    </tr>
-
-                `;
-
-                return;
-            }
-
-
-            tbody.innerHTML =
-                filtered
-                    .map(
-                        row => `
-
-                            <tr>
-
-                                <td class="game-name">
-                                    ${escapeHtml(row.name)}
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${formatNumber(row.starts)}
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${formatNumber(row.completions)}
-                                </td>
-
-
-                                <td class="number-cell">
-
-                                    <span
-                                        class="rate-pill ${rateClass(row.completionRate)}"
-                                    >
-                                        ${row.completionRate.toFixed(1)}%
-                                    </span>
-
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${
-                                        row.averageScore !==
-                                        null
-                                            ? row.averageScore.toFixed(1)
-                                            : "—"
-                                    }
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${
-                                        row.averageAccuracy !==
-                                        null
-                                            ? row.averageAccuracy.toFixed(1) + "%"
-                                            : "—"
-                                    }
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${
-                                        row.highestScore !==
-                                        null
-                                            ? formatNumber(
-                                                row.highestScore
-                                            )
-                                            : "—"
-                                    }
-                                </td>
-
-                            </tr>
-
-                        `
-                    )
-                    .join("");
-        }
-
-        /* ========================================================
-        PAGES DATA
-        ======================================================== */
-
-        function buildPagesData(events) {
-
-            const pages = {};
-
-
-            events.forEach(event => {
-
-                if (
-                    event.event_name !==
-                    "page_view"
-                ) {
-                    return;
-                }
-
-
-                const page =
-                    event.page ||
-                    "Unknown page";
-
-
-                if (!pages[page]) {
-
-                    pages[page] = {
-
-                        views: 0,
-
-                        visitors: new Set()
-
-                    };
-
-                }
-
-
-                /*
-                * Every page_view counts as one view.
-                */
-
-                pages[page].views++;
-
-
-                /*
-                * Count unique visitors.
-                */
-
-                if (
-                    event.visitor_id
-                ) {
-
-                    pages[page].visitors.add(
-                        event.visitor_id
-                    );
-
-                }
-
-            });
-
-
-            /*
-            * Convert internal data into the
-            * structure expected by renderPages().
-            */
-
-            return Object.entries(
-                pages
-            ).map(
-                ([page, data]) => {
-
-                    return {
-
-                        name:
-                            page,
-
-                        views:
-                            data.views,
-
-                        visitors:
-                            data.visitors.size
-
-                    };
-
-                }
-            );
-
-        }
-
-        /* ========================================================
-           RENDER PAGES
-        ========================================================= */
-
-        function renderPages(
-            events,
-            filterText = ""
-        ) {
-
-            const rows =
-                buildPagesData(
-                    events
-                );
-
-
-            const keyword =
-                filterText
-                    .trim()
-                    .toLowerCase();
-
-
-            let filtered =
-                rows.filter(
-                    row =>
-                        row.name
-                            .toLowerCase()
-                            .includes(
-                                keyword
-                            )
-                );
-
-
-            filtered =
-                sortRows(
-                    filtered,
-                    pagesSort
-                );
-
-
-            updateSortHeaders(
-                pagesTableHead,
-                pagesSort
-            );
-
-
-            document.getElementById(
-                "pagesRowCount"
-            ).textContent =
-                `${filtered.length} page${filtered.length === 1 ? "" : "s"}`;
-
-
-            const tbody =
-                document.getElementById(
-                    "pagesTableBody"
-                );
-
-
-            if (
-                !filtered.length
-            ) {
-
-                tbody.innerHTML = `
-
-                    <tr>
-
-                        <td
-                            colspan="3"
-                            class="empty-row"
-                        >
-                            ${
-                                keyword
-                                    ? "No pages match your filter."
-                                    : "No page view data yet."
-                            }
-                        </td>
-
-                    </tr>
-
-                `;
-
-                return;
-            }
-
-
-            tbody.innerHTML =
-                filtered
-                    .map(
-                        row => `
-
-                            <tr>
-
-                                <td class="page-name">
-                                    ${escapeHtml(row.name)}
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${formatNumber(row.views)}
-                                </td>
-
-
-                                <td class="number-cell">
-                                    ${formatNumber(row.visitors)}
-                                </td>
-
-                            </tr>
-
-                        `
-                    )
-                    .join("");
-        }
-
-
-
-        /* ========================================================
-           FEEDBACK
-        ========================================================= */
-
-        function getFeedbackColumns(rows) {
-
-            if (!rows.length) {
-                return [];
-            }
-
-
-            const allKeys =
-                Array.from(
-                    new Set(
-                        rows.flatMap(
-                            row =>
-                                Object.keys(
-                                    row || {}
-                                )
-                        )
-                    )
-                );
-
-
-            const hiddenKeys =
-                new Set([
-                    "id"
-                ]);
-
-
-            const priority = [
-                "created_at",
-                "date",
-                "rating",
-                "type",
-                "category",
-                "page",
-                "game",
-                "message",
-                "feedback",
-                "comment",
-                "email",
-                "visitor_id",
-                "user_id"
-            ];
-
-
-            return [
-                ...priority.filter(
-                    key =>
-                        allKeys.includes(key) &&
-                        !hiddenKeys.has(key)
-                ),
-
-                ...allKeys.filter(
-                    key =>
-                        !priority.includes(key) &&
-                        !hiddenKeys.has(key)
-                )
-            ];
-        }
-
-
-        function getFeedbackSortValue(
-            row,
-            key
-        ) {
-
-            const value =
-                row?.[key];
-
-
-            if (
-                key === "created_at" ||
-                key === "date"
-            ) {
-
-                const time =
-                    new Date(
-                        value
-                    ).getTime();
-
-
-                return Number.isFinite(time)
-                    ? time
-                    : -Infinity;
-            }
-
-
-            if (
-                typeof value === "number"
-            ) {
-                return value;
-            }
-
-
-            return formatFeedbackValue(
-                value
-            );
-        }
-
-
-        function renderFeedback(
-            rows,
-            filterText = ""
-        ) {
-
-            const keyword =
-                filterText
-                    .trim()
-                    .toLowerCase();
-
-
-            let filtered =
-                rows.filter(
-                    row => {
-
-                        if (!keyword) {
-                            return true;
-                        }
-
-
-                        return Object
-                            .values(
-                                row || {}
-                            )
-                            .some(
-                                value =>
-                                    formatFeedbackValue(
-                                        value
-                                    )
-                                    .toLowerCase()
-                                    .includes(
-                                        keyword
-                                    )
-                            );
-                    }
-                );
-
-
-            const columns =
-                getFeedbackColumns(
-                    filtered.length
-                        ? filtered
-                        : rows
-                );
-
-
-            if (
-                columns.length &&
-                !columns.includes(
-                    feedbackSort.key
-                )
-            ) {
-
-                feedbackSort.key =
-                    columns.includes(
-                        "created_at"
-                    )
-                        ? "created_at"
-                        : columns[0];
-
-
-                feedbackSort.direction =
-                    feedbackSort.key ===
-                    "created_at"
-                        ? "desc"
-                        : "asc";
-            }
-
-
-            if (
-                feedbackSort.key
-            ) {
-
-                filtered =
-                    [...filtered]
-                        .sort(
-                            (a, b) =>
-                                compareValues(
-                                    getFeedbackSortValue(
-                                        a,
-                                        feedbackSort.key
-                                    ),
-                                    getFeedbackSortValue(
-                                        b,
-                                        feedbackSort.key
-                                    )
-                                )
-                        );
-
-
-                if (
-                    feedbackSort.direction ===
-                    "desc"
-                ) {
-                    filtered.reverse();
-                }
-            }
-
-
-            document.getElementById(
-                "feedbackRowCount"
-            ).textContent =
-                `${filtered.length} feedback entr${filtered.length === 1 ? "y" : "ies"}`;
-
-
-            const thead =
-                document.getElementById(
-                    "feedbackTableHead"
-                );
-
-
-            const tbody =
-                document.getElementById(
-                    "feedbackTableBody"
-                );
-
-
-            if (
-                !columns.length
-            ) {
-
-                thead.innerHTML = `
-                    <th>
-                        <span class="th-content">
-                            Feedback
-                        </span>
-                    </th>
-                `;
-
-
-                tbody.innerHTML = `
-                    <tr>
-                        <td class="empty-row">
-                            No feedback yet.
-                        </td>
-                    </tr>
-                `;
-
-                return;
-            }
-
-
-            thead.innerHTML =
-                columns
-                    .map(
-                        key => `
-
-                            <th
-                                data-key="${escapeHtml(key)}"
-                                class="${feedbackSort.key === key ? "is-sorted" : ""}"
-                            >
-                                <span class="th-content">
-
-                                    ${escapeHtml(formatFeedbackHeader(key))}
-
-                                    <span class="sort-arrow">
-                                        ${
-                                            feedbackSort.key === key
-                                                ? (
-                                                    feedbackSort.direction === "asc"
-                                                        ? "▲"
-                                                        : "▼"
-                                                )
-                                                : ""
-                                        }
-                                    </span>
-
-                                </span>
-                            </th>
-
-                        `
-                    )
-                    .join("");
-
-
-            if (
-                !filtered.length
-            ) {
-
-                tbody.innerHTML = `
-
-                    <tr>
-
-                        <td
-                            colspan="${columns.length}"
-                            class="empty-row"
-                        >
-                            No feedback matches your filter.
-                        </td>
-
-                    </tr>
-
-                `;
-
-                return;
-            }
-
-
-            tbody.innerHTML =
-                filtered
-                    .map(
-                        row => `
-
-                            <tr>
-
-                                ${columns
-                                    .map(
-                                        key => {
-
-                                            const rawValue =
-                                                row?.[key];
-
-
-                                            const displayValue =
-                                                (
-                                                    key === "created_at" ||
-                                                    key === "date"
-                                                )
-                                                    ? formatFeedbackDate(
-                                                        rawValue
-                                                    )
-                                                    : formatFeedbackValue(
-                                                        rawValue
-                                                    );
-
-
-                                            const cellClass =
-                                                (
-                                                    typeof rawValue === "number"
-                                                )
-                                                    ? "number-cell"
-                                                    : "";
-
-
-                                            return `
-                                                <td class="${cellClass}">
-                                                    ${escapeHtml(displayValue)}
-                                                </td>
-                                            `;
-                                        }
-                                    )
-                                    .join("")}
-
-                            </tr>
-
-                        `
-                    )
-                    .join("");
-        }
-
-
-
-        /* ========================================================
-           DATE KEY
-        ========================================================= */
-
-        function getLocalDateKey(
-            dateString
-        ) {
-
-            const date =
-                new Date(
-                    dateString
-                );
-
-
-            const year =
-                date.getFullYear();
-
-
-            const month =
-                String(
-                    date.getMonth() + 1
-                ).padStart(
-                    2,
-                    "0"
-                );
-
-
-            const day =
-                String(
-                    date.getDate()
-                ).padStart(
-                    2,
-                    "0"
-                );
-
-
-            return `${year}-${month}-${day}`;
-        }
-
-
-
-        /* ========================================================
-           BUILD TIMELINE DATA
-        ========================================================= */
-
-        function buildTimelineData(
-            events
-        ) {
-
-            const days = {};
-
-
-            const now =
-                new Date();
-
-
-            events.forEach(
-                event => {
-
-                    const eventDate =
-                        new Date(
-                            event.created_at
-                        );
-
-
-                    if (
-                        eventDate <
-                        TIMELINE_START
-                    ) {
-
-                        return;
-                    }
-
-
-                    if (
-                        eventDate >
-                        now
-                    ) {
-
-                        return;
-                    }
-
-
-                    const key =
-                        getLocalDateKey(
-                            event.created_at
-                        );
-
-
-                    if (
-                        !days[key]
-                    ) {
-
-                        days[key] = {
-
-                            views:
-                                0,
-
-                            starts:
-                                0,
-
-                            completions:
-                                0
-
-                        };
-                    }
-
-
-                    if (
-                        event.event_name ===
-                        "page_view"
-                    ) {
-
-                        days[key].views++;
-                    }
-
-
-                    if (
-                        event.event_name ===
-                        "game_start"
-                    ) {
-
-                        days[key].starts++;
-                    }
-
-
-                    if (
-                        event.event_name ===
-                        "game_complete"
-                    ) {
-
-                        days[key]
-                            .completions++;
-                    }
-
-                }
-            );
-
-
-            const start =
-                new Date(
-                    TIMELINE_START
-                );
-
-
-            const today =
-                new Date();
-
-
-            today.setHours(
-                0,
-                0,
-                0,
-                0
-            );
-
-
-            const timelineDays = [];
-
-
-            const current =
-                new Date(
-                    start
-                );
-
-
-            while (
-                current <=
-                today
-            ) {
-
-                const key =
-                    [
-                        current.getFullYear(),
-
-                        String(
-                            current.getMonth() + 1
-                        ).padStart(
-                            2,
-                            "0"
-                        ),
-
-                        String(
-                            current.getDate()
-                        ).padStart(
-                            2,
-                            "0"
-                        )
-
-                    ].join("-");
-
-
-                timelineDays.push({
-
-                    key,
-
-                    label:
-                        `${String(
-                            current.getDate()
-                        ).padStart(2, "0")}/${String(
-                            current.getMonth() + 1
-                        ).padStart(2, "0")}`,
-
-                    views:
-                        days[key]?.views ||
-                        0,
-
-                    starts:
-                        days[key]?.starts ||
-                        0,
-
-                    completions:
-                        days[key]?.completions ||
-                        0
-
-                });
-
-
-                current.setDate(
-                    current.getDate() + 1
-                );
-            }
-
-
-            return timelineDays;
-        }
-
-
-
-        /* ========================================================
-           TIMELINE
-           
-           IMPORTANT:
-           3 VERTICAL BARS PER DAY
-        ========================================================= */
-
-        function renderTimeline(events) {
-
-            const timelineDays =
-                buildTimelineData(
-                    events
-                );
-
-
-            if (
-                !timelineDays.length
-            ) {
-
-                document.getElementById(
-                    "timelineContainer"
-                ).innerHTML = `
-
-                    <div class="timeline-empty">
-                        No activity data yet.
-                    </div>
-
-                `;
-
-                return;
-            }
-
-
-            const maxValue =
-                Math.max(
-                    1,
-
-                    ...timelineDays.flatMap(
-                        day => [
-
-                            day.views,
-
-                            day.starts,
-
-                            day.completions
-
-                        ]
-                    )
-                );
-
-
-            const steps = 4;
-
-
-            const scaleValues =
-                Array.from(
-                    {
-                        length:
-                            steps + 1
-                    },
-                    (_, index) => {
-
-                        return Math.round(
-                            maxValue -
-                            (
-                                maxValue /
-                                steps
-                            ) *
-                            index
-                        );
-
-                    }
-                );
-
-
-            const gridHtml =
-                scaleValues
-                    .map(
-                        () => `
-                            <div
-                                class="timeline-grid-line"
-                            ></div>
-                        `
-                    )
-                    .join("");
-
-
-            const yLabelsHtml =
-                scaleValues
-                    .map(
-                        value => `
-
-                            <div
-                                class="timeline-y-label"
-                            >
-                                ${formatNumber(value)}
-                            </div>
-
-                        `
-                    )
-                    .join("");
-
-
-            function createBar(
-                value,
-                className,
-                label
-            ) {
-
-                const height =
-                    value > 0
-                        ? Math.max(
-                            2,
-                            (
-                                value /
-                                maxValue
-                            ) * 190
-                        )
-                        : 2;
-
-
-                return `
-
-                    <div
-                        class="timeline-bar-wrap"
-                        title="${label}: ${formatNumber(value)}"
-                    >
-
-                        <div
-                            class="timeline-value"
-                        >
-                            ${
-                                value > 0
-                                    ? formatNumber(value)
-                                    : ""
-                            }
-                        </div>
-
-
-                        <div
-                            class="timeline-bar ${className}"
-                            style="height:${height}px;"
-                        ></div>
-
-                    </div>
-
-                `;
-            }
-
-
-            const columnsHtml =
-                timelineDays
-                    .map(
-                        day => `
-
-                            <div
-                                class="timeline-day"
-                            >
-
-                                <div
-                                    class="timeline-day-group"
-                                >
-
-                                    ${createBar(
-                                        day.views,
-                                        "views",
-                                        `Views · ${day.label}`
-                                    )}
-
-                                    ${createBar(
-                                        day.starts,
-                                        "starts",
-                                        `Game starts · ${day.label}`
-                                    )}
-
-                                    ${createBar(
-                                        day.completions,
-                                        "completions",
-                                        `Completions · ${day.label}`
-                                    )}
-
-                                </div>
-
-                            </div>
-
-                        `
-                    )
-                    .join("");
-
-
-            const datesHtml =
-                timelineDays
-                    .map(
-                        day => `
-
-                            <div
-                                class="timeline-date"
-                            >
-                                ${day.label}
-                            </div>
-
-                        `
-                    )
-                    .join("");
-
-
-            document.getElementById(
-                "timelineContainer"
-            ).innerHTML = `
-
-                <div class="timeline-wrapper">
-
-                    <div class="timeline-chart">
-
-
-                        <div class="timeline-plot">
-
-
-                            <div class="timeline-y-axis">
-                                ${yLabelsHtml}
-                            </div>
-
-
-                            <div class="timeline-grid">
-                                ${gridHtml}
-                            </div>
-
-
-                            <div class="timeline-columns">
-                                ${columnsHtml}
-                            </div>
-
-
-                        </div>
-
-
-                        <div class="timeline-dates">
-                            ${datesHtml}
-                        </div>
-
-
-                    </div>
-
-                </div>
-
-            `;
-        }
-
-
-
-        /* ========================================================
-           PDF HELPERS
-        ========================================================= */
-
-        function addPdfSectionTitle(
-            doc,
-            title
-        ) {
-
-            let y =
-                doc.lastAutoTable
-                    ? doc.lastAutoTable.finalY + 10
-                    : 28;
-
-
-            if (y > 190) {
-
-                doc.addPage();
-
-                y = 18;
-            }
-
-
-            doc.setFont(
-                "helvetica",
-                "bold"
-            );
-
-            doc.setFontSize(
-                13
-            );
-
-            doc.setTextColor(
-                17,
-                17,
-                17
-            );
-
-
-            doc.text(
-                title,
-                14,
-                y
-            );
-
-
-            return y + 5;
-        }
-
-
-        function formatPdfDate(
-            dateString
-        ) {
-
-            const date =
-                new Date(
-                    dateString
-                );
-
-
-            return date.toLocaleDateString(
-                "en-US",
-                {
-                    month:
-                        "short",
-
-                    day:
-                        "numeric",
-
-                    year:
-                        "numeric"
-                }
-            );
-        }
-
-
-        function getPdfNumber(
-            value
-        ) {
-
-            return Number(
-                value || 0
-            ).toLocaleString(
-                "en-US"
-            );
-        }
-
-
-
-        /* ========================================================
-           EXPORT PDF
-           
-           ORDER:
-           1. Timeline
-           2. Overview
-           3. Top 10 Games
-           4. Top 10 Pages
-           5. Feedback
-        ========================================================= */
-
-        async function exportAnalyticsPdf() {
-
-            if (
-                !window.jspdf ||
-                typeof window.jspdf.jsPDF !== "function"
-            ) {
-                dashboardError.textContent =
-                    "PDF library is not available. Please refresh the page and try again.";
-                dashboardError.style.display = "block";
-                return;
-            }
-
-            exportPdfButton.disabled = true;
-            exportPdfButton.textContent = "Exporting…";
-            dashboardError.style.display = "none";
-
-            try {
-
-                const { jsPDF } = window.jspdf;
-
-                const doc = new jsPDF({
-                    orientation: "landscape",
-                    unit: "mm",
-                    format: "a4",
-                    compress: true
-                });
-
-                const W = 297;
-                const H = 210;
-                const M = 16;
-                const BLUE = [37, 99, 235];
-                const NAVY = [15, 23, 42];
-                const SLATE = [71, 85, 105];
-                const MUTED = [100, 116, 139];
-                const LINE = [226, 232, 240];
-                const PALE = [248, 250, 252];
-                const PALE_BLUE = [239, 246, 255];
-                const GREEN = [21, 128, 61];
-
-                const generatedAt = new Date();
-                const generatedDate = generatedAt.toLocaleDateString(
-                    "en-US",
-                    { month: "long", day: "numeric", year: "numeric" }
-                );
-                const generatedTime = generatedAt.toLocaleTimeString(
-                    "en-GB",
-                    { hour: "2-digit", minute: "2-digit", hour12: false }
-                );
-
-                function setText(color = NAVY) {
-                    doc.setTextColor(...color);
-                }
-
-                function drawRoundedBox(x, y, w, h, fill, stroke = LINE, radius = 3) {
-                    doc.setFillColor(...fill);
-                    doc.setDrawColor(...stroke);
-                    doc.setLineWidth(.25);
-                    doc.roundedRect(x, y, w, h, radius, radius, "FD");
-                }
-
-                function sectionHeading(number, title, y) {
-                    doc.setFillColor(...BLUE);
-                    doc.roundedRect(M, y - 4.5, 2.2, 8, 1.1, 1.1, "F");
-
-                    doc.setFont("helvetica", "bold");
-                    doc.setFontSize(13);
-                    setText(NAVY);
-                    doc.text(`${number}. ${title}`, M + 7, y + 1);
-
-                    return y + 8;
-                }
-
-                function ensureSpace(y, needed = 30) {
-                    if (y + needed > 190) {
-                        doc.addPage();
-                        return 24;
-                    }
-                    return y;
-                }
-
-                function drawPageChrome(pageNumber, totalPages) {
-                    doc.setDrawColor(...LINE);
-                    doc.setLineWidth(.25);
-                    doc.line(M, 195, W - M, 195);
-
-                    doc.setFont("helvetica", "normal");
-                    doc.setFontSize(7.5);
-                    setText(MUTED);
-                    doc.text(
-                        "Survival Vietnamese · Analytics Report",
-                        M,
-                        201
-                    );
-                    doc.text(
-                        `${pageNumber} / ${totalPages}`,
-                        W - M,
-                        201,
-                        { align: "right" }
-                    );
-                }
-
-                /* =====================================================
-                   REPORT COVER / HEADER
-                ===================================================== */
-
-                doc.setFillColor(...NAVY);
-                doc.rect(0, 0, W, 33, "F");
-
-                doc.setFillColor(...BLUE);
-                doc.rect(0, 0, 7, 33, "F");
-
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(21);
-                doc.setTextColor(255, 255, 255);
-                doc.text("Analytics Report", M, 14);
-
-                doc.setFont("helvetica", "normal");
-                doc.setFontSize(9);
-                doc.setTextColor(203, 213, 225);
-                doc.text("Survival Vietnamese", M, 21);
-                doc.text(
-                    `Generated ${generatedDate} · ${generatedTime}`,
-                    W - M,
-                    21,
-                    { align: "right" }
-                );
-
-                const overview = buildOverviewData(allAnalyticsEvents);
-
-                let y = 43;
-
-                /* =====================================================
-                   1. TIMELINE
-                ===================================================== */
-
-                y = sectionHeading(1, "Timeline", y);
-
-                doc.setFont("helvetica", "normal");
-                doc.setFontSize(8.5);
-                setText(MUTED);
-                doc.text(
-                    "Daily activity from September 2, 2026",
-                    M,
-                    y
-                );
-
-                const timelineDays = buildTimelineData(allAnalyticsEvents);
-                const timelineRows = timelineDays.map(day => [
-                    formatPdfDate(`${day.key}T00:00:00`),
-                    getPdfNumber(day.views),
-                    getPdfNumber(day.starts),
-                    getPdfNumber(day.completions)
-                ]);
-
-                const timelineTotal = [
-                    "Total",
-                    getPdfNumber(
-                        timelineDays.reduce(
-                            (sum, day) => sum + Number(day.views || 0),
-                            0
-                        )
-                    ),
-                    getPdfNumber(
-                        timelineDays.reduce(
-                            (sum, day) => sum + Number(day.starts || 0),
-                            0
-                        )
-                    ),
-                    getPdfNumber(
-                        timelineDays.reduce(
-                            (sum, day) => sum + Number(day.completions || 0),
-                            0
-                        )
-                    )
-                ];
-                                doc.autoTable({
-                    startY: y + 5,
-                    margin: { left: M, right: M, bottom: 22 },
-                    head: [["Date", "Views", "Game Starts", "Completions"]],
-                    body: timelineRows.length
-                        ? [
-                            ...timelineRows,
-                            timelineTotal
-                        ]
-                        : [["Total", "0", "0", "0"]],
-                    theme: "grid",
-                    styles: {
-                        font: "helvetica",
-                        fontSize: 8,
-                        cellPadding: 2.7,
-                        textColor: NAVY,
-                        lineColor: LINE,
-                        lineWidth: .2,
-                        valign: "middle"
-                    },
-                    headStyles: {
-                        fillColor: NAVY,
-                        textColor: [255, 255, 255],
-                        fontStyle: "bold",
-                        lineColor: NAVY,
-                        lineWidth: .2
-                    },
-                    alternateRowStyles: {
-                        fillColor: [251, 253, 255]
-                    },
-                    columnStyles: {
-                        0: { cellWidth: 55 },
-                        1: { halign: "right" },
-                        2: { halign: "right" },
-                        3: { halign: "right" }
-                    },
-                    didParseCell(data) {
-
-                        if (
-                            data.section === "body" &&
-                            data.column.index > 0
-                        ) {
-                            data.cell.styles.fontStyle = "bold";
-                        }
-
-
-                        // Total row
-                        if (
-                            data.section === "body" &&
-                            data.row.index === timelineRows.length
-                        ) {
-
-                            data.cell.styles.fontStyle = "bold";
-                            data.cell.styles.fillColor = [245, 247, 252];
-                            data.cell.styles.lineWidth = 0.4;
-                        }
-                    }
-                });
-
-                y = doc.lastAutoTable.finalY + 12;
-
-                /* =====================================================
-                   2. OVERVIEW
-                ===================================================== */
-
-                y = ensureSpace(y, 48);
-                y = sectionHeading(2, "Overview", y);
-
-                const metrics = [
-                    ["Unique visitors", overview.visitors],
-                    ["Sessions", overview.sessions],
-                    ["Page views", overview.pageViews],
-                    ["Game starts", overview.gameStarts],
-                    ["Completions", overview.gameCompletions]
-                ];
-
-                const gap = 4;
-                const cardW = (W - (M * 2) - (gap * 4)) / 5;
-                const cardH = 25;
-
-                metrics.forEach((metric, i) => {
-                    const x = M + i * (cardW + gap);
-                    drawRoundedBox(x, y, cardW, cardH, [255, 255, 255], LINE, 3);
-
-                    doc.setFont("helvetica", "bold");
-                    doc.setFontSize(7);
-                    setText(MUTED);
-                    doc.text(metric[0].toUpperCase(), x + 5, y + 7);
-
-                    doc.setFont("helvetica", "bold");
-                    doc.setFontSize(15);
-                    setText(NAVY);
-                    doc.text(getPdfNumber(metric[1]), x + 5, y + 18);
-                });
-
-                const rateY = y + cardH + 7;
-                drawRoundedBox(M, rateY, W - M * 2, 24, PALE_BLUE, [191, 219, 254], 3);
-
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(8.5);
-                setText(NAVY);
-                doc.text("GAME COMPLETION RATE", M + 6, rateY + 8);
-
-                doc.setFont("helvetica", "normal");
-                doc.setFontSize(7.5);
-                setText(MUTED);
-                doc.text(
-                    `${getPdfNumber(overview.gameCompletions)} completions / ${getPdfNumber(overview.gameStarts)} starts`,
-                    M + 6,
-                    rateY + 15
-                );
-
-                const barX = M + 105;
-                const barW = W - M - barX - 28;
-                const barY = rateY + 9;
-                const safeRate = Math.min(100, Math.max(0, overview.completionRate));
-
-                doc.setFillColor(219, 234, 254);
-                doc.roundedRect(barX, barY, barW, 6, 3, 3, "F");
-
-                if (safeRate > 0) {
-                    doc.setFillColor(...BLUE);
-                    doc.roundedRect(
-                        barX,
-                        barY,
-                        Math.max(2, barW * safeRate / 100),
-                        6,
-                        3,
-                        3,
-                        "F"
-                    );
-                }
-
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(9);
-                setText(BLUE);
-                doc.text(
-                    `${overview.completionRate.toFixed(1)}%`,
-                    W - M - 6,
-                    rateY + 14,
-                    { align: "right" }
-                );
-
-                y = rateY + 35;
-
-                /* =====================================================
-                   3. TOP 10 GAMES
-                ===================================================== */
-
-                y = ensureSpace(y, 60);
-                y = sectionHeading(3, "Top 10 Games", y);
-
-                const games = buildGamesData(allAnalyticsEvents);
-
-                const topGames = [...games]
-                    .sort((a, b) => {
-                        const rateDifference = b.completionRate - a.completionRate;
-                        if (rateDifference !== 0) return rateDifference;
-
-                        const startDifference = b.starts - a.starts;
-                        if (startDifference !== 0) return startDifference;
-
-                        return a.name.localeCompare(
-                            b.name,
-                            undefined,
-                            { sensitivity: "base" }
-                        );
-                    })
-                    .slice(0, 10);
-
-                const gameRows = topGames.map((game, index) => [
-                    String(index + 1),
-                    game.name,
-                    getPdfNumber(game.starts),
-                    getPdfNumber(game.completions),
-                    `${game.completionRate.toFixed(1)}%`,
-                    game.averageScore !== null ? game.averageScore.toFixed(1) : "—",
-                    game.averageAccuracy !== null
-                        ? `${game.averageAccuracy.toFixed(1)}%`
-                        : "—"
-                ]);
-
-                doc.autoTable({
-                    startY: y,
-                    margin: { left: M, right: M, bottom: 22 },
-                    head: [[
-                        "#", "Game", "Starts", "Completions",
-                        "Completion Rate", "Avg Score", "Avg Accuracy"
-                    ]],
-                    body: gameRows.length ? gameRows : [["—", "No game data yet.", "—", "—", "—", "—", "—"]],
-                    theme: "grid",
-                    styles: {
-                        font: "helvetica",
-                        fontSize: 7.7,
-                        cellPadding: 2.6,
-                        textColor: NAVY,
-                        lineColor: LINE,
-                        lineWidth: .2,
-                        valign: "middle"
-                    },
-                    headStyles: {
-                        fillColor: NAVY,
-                        textColor: [255, 255, 255],
-                        fontStyle: "bold",
-                        lineColor: NAVY
-                    },
-                    alternateRowStyles: { fillColor: [251, 253, 255] },
-                    columnStyles: {
-                        0: { cellWidth: 10, halign: "center" },
-                        1: { cellWidth: 91 },
-                        2: { halign: "right" },
-                        3: { halign: "right" },
-                        4: { halign: "right" },
-                        5: { halign: "right" },
-                        6: { halign: "right" }
-                    },
-                    didParseCell(data) {
-                        if (data.section === "body" && data.column.index === 4) {
-                            data.cell.styles.fillColor = PALE_BLUE;
-                            data.cell.styles.textColor = BLUE;
-                            data.cell.styles.fontStyle = "bold";
-                        }
-                    }
-                });
-
-                /* =====================================================
-                   4. TOP 10 PAGES
-                ===================================================== */
-
-                y = doc.lastAutoTable.finalY + 12;
-                y = ensureSpace(y, 55);
-                y = sectionHeading(4, "Top 10 Pages", y);
-
-                const pages = buildPagesData(allAnalyticsEvents);
-                const totalPageViews = overview.pageViews;
-
-                const topPages = [...pages]
-                    .map(page => ({
-                        ...page,
-                        viewShare: totalPageViews > 0
-                            ? (page.views / totalPageViews) * 100
-                            : 0
-                    }))
-                    .sort((a, b) => {
-                        const shareDifference = b.viewShare - a.viewShare;
-                        if (shareDifference !== 0) return shareDifference;
-
-                        const viewDifference = b.views - a.views;
-                        if (viewDifference !== 0) return viewDifference;
-
-                        return a.name.localeCompare(
-                            b.name,
-                            undefined,
-                            { sensitivity: "base" }
-                        );
-                    })
-                    .slice(0, 10);
-
-                const pageRows = topPages.map((page, index) => [
-                    String(index + 1),
-                    page.name,
-                    getPdfNumber(page.views),
-                    `${page.viewShare.toFixed(1)}%`,
-                    getPdfNumber(page.visitors)
-                ]);
-
-                doc.autoTable({
-                    startY: y,
-                    margin: { left: M, right: M, bottom: 22 },
-                    head: [[
-                        "#", "Page", "Page Views",
-                        "% of Total Views", "Unique Visitors"
-                    ]],
-                    body: pageRows.length ? pageRows : [["—", "No page view data yet.", "—", "—", "—"]],
-                    theme: "grid",
-                    styles: {
-                        font: "helvetica",
-                        fontSize: 7.8,
-                        cellPadding: 2.7,
-                        textColor: NAVY,
-                        lineColor: LINE,
-                        lineWidth: .2,
-                        valign: "middle"
-                    },
-                    headStyles: {
-                        fillColor: NAVY,
-                        textColor: [255, 255, 255],
-                        fontStyle: "bold",
-                        lineColor: NAVY
-                    },
-                    alternateRowStyles: { fillColor: [251, 253, 255] },
-                    columnStyles: {
-                        0: { cellWidth: 10, halign: "center" },
-                        1: { cellWidth: 125 },
-                        2: { halign: "right" },
-                        3: { halign: "right" },
-                        4: { halign: "right" }
-                    },
-                    didParseCell(data) {
-                        if (data.section === "body" && data.column.index === 3) {
-                            data.cell.styles.fillColor = PALE_BLUE;
-                            data.cell.styles.textColor = BLUE;
-                            data.cell.styles.fontStyle = "bold";
-                        }
-                    }
-                });
-
-                /* =====================================================
-                   5. FEEDBACK
-                ===================================================== */
-
-                y = doc.lastAutoTable.finalY + 12;
-                y = ensureSpace(y, 55);
-                y = sectionHeading(5, "Feedback", y);
-
-                const feedbackColumns =
-                    getFeedbackColumns(
-                        allFeedbackRows
-                    );
-
-                const pdfFeedbackColumns =
-                    feedbackColumns.slice(
-                        0,
-                        7
-                    );
-
-                const sortedFeedback =
-                    [...allFeedbackRows]
-                        .sort(
-                            (a, b) => {
-
-                                const aTime =
-                                    new Date(
-                                        a?.created_at || 0
-                                    ).getTime() || 0;
-
-                                const bTime =
-                                    new Date(
-                                        b?.created_at || 0
-                                    ).getTime() || 0;
-
-
-                                return bTime - aTime;
-                            }
-                        );
-
-                const feedbackRows =
-                    sortedFeedback.map(
-                        row =>
-                            pdfFeedbackColumns.map(
-                                key => {
-
-                                    if (
-                                        key === "created_at" ||
-                                        key === "date"
-                                    ) {
-                                        return formatFeedbackDate(
-                                            row?.[key]
-                                        );
-                                    }
-
-
-                                    return formatFeedbackValue(
-                                        row?.[key]
-                                    );
-                                }
-                            )
-                    );
-
-
-                if (
-                    pdfFeedbackColumns.length
-                ) {
-
-                    doc.autoTable({
-                        startY: y,
-                        margin: {
-                            left: M,
-                            right: M,
-                            bottom: 22
-                        },
-                        head: [[
-                            ...pdfFeedbackColumns.map(
-                                formatFeedbackHeader
-                            )
-                        ]],
-                        body: feedbackRows.length
-                            ? feedbackRows
-                            : [[
-                                ...pdfFeedbackColumns.map(
-                                    () => "—"
-                                )
-                            ]],
-                        theme: "grid",
-                        styles: {
-                            font: "helvetica",
-                            fontSize: 7.4,
-                            cellPadding: 2.5,
-                            textColor: NAVY,
-                            lineColor: LINE,
-                            lineWidth: .2,
-                            valign: "middle",
-                            overflow: "linebreak"
-                        },
-                        headStyles: {
-                            fillColor: NAVY,
-                            textColor: [255, 255, 255],
-                            fontStyle: "bold",
-                            lineColor: NAVY
-                        },
-                        alternateRowStyles: {
-                            fillColor: [251, 253, 255]
-                        }
-                    });
-
-                }
-
-                else {
-
-                    doc.setFont(
-                        "helvetica",
-                        "normal"
-                    );
-
-                    doc.setFontSize(
-                        8
-                    );
-
-                    setText(
-                        MUTED
-                    );
-
-                    doc.text(
-                        "No feedback yet.",
-                        M,
-                        y
-                    );
-                }
-
-
-                /* =====================================================
-                   PAGE NUMBERS / FOOTERS
-                ===================================================== */
-
-                const totalPages = doc.internal.getNumberOfPages();
-
-                for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
-                    doc.setPage(pageNumber);
-                    drawPageChrome(pageNumber, totalPages);
-                }
-
-                const filename =
-                    `survival-vietnamese-analytics-${getLocalDateString()}.pdf`;
-
-                doc.save(filename);
-
-            } catch (error) {
-
-                console.error("PDF export error:", error);
-
-                dashboardError.textContent =
-                    error.message ||
-                    "Unable to export analytics PDF.";
-
-                dashboardError.style.display = "block";
-
-            } finally {
-
-                exportPdfButton.disabled = false;
-                exportPdfButton.textContent = "↓ Export PDF";
-            }
-        }
-
-
-
-        /* ========================================================
-           LOAD DASHBOARD
-        ========================================================= */
-
-        async function loadDashboard() {
-
-            dashboardError.style.display =
-                "none";
-
-
-            try {
-
-                [
-                    allAnalyticsEvents,
-                    allFeedbackRows
-                ] =
-                    await Promise.all([
-                        loadAllEvents(),
-                        loadAllFeedback()
-                    ]);
-
-
-                renderTimeline(
-                    allAnalyticsEvents
-                );
-
-
-                renderOverview(
-                    allAnalyticsEvents
-                );
-
-
-                renderGames(
-                    allAnalyticsEvents,
-                    gamesFilter.value
-                );
-
-
-                renderPages(
-                    allAnalyticsEvents,
-                    pagesFilter.value
-                );
-
-
-                renderFeedback(
-                    allFeedbackRows,
-                    feedbackFilter.value
-                );
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "Dashboard error:",
-                    error
-                );
-
-
-                dashboardError.textContent =
-                    error.message ||
-                    "Unable to load analytics data.";
-
-
-                dashboardError.style.display =
-                    "block";
-            }
-        }
-
-
-
-        /* ========================================================
-           GAMES FILTER
-        ========================================================= */
-
-        gamesFilter.addEventListener(
-            "input",
-            () => {
-
-                renderGames(
-                    allAnalyticsEvents,
-                    gamesFilter.value
-                );
-
-            }
-        );
-
-
-
-        /* ========================================================
-           PAGES FILTER
-        ========================================================= */
-
-        pagesFilter.addEventListener(
-            "input",
-            () => {
-
-                renderPages(
-                    allAnalyticsEvents,
-                    pagesFilter.value
-                );
-
-            }
-        );
-
-
-
-        /* ========================================================
-           FEEDBACK FILTER
-        ========================================================= */
-
-        feedbackFilter.addEventListener(
-            "input",
-            () => {
-
-                renderFeedback(
-                    allFeedbackRows,
-                    feedbackFilter.value
-                );
-
-            }
-        );
-
-
-
-        /* ========================================================
-           FEEDBACK SORT
-        ========================================================= */
-
-        feedbackTableHead.addEventListener(
-            "click",
-            event => {
-
-                const th =
-                    event.target.closest(
-                        "th[data-key]"
-                    );
-
-
-                if (!th) {
-                    return;
-                }
-
-
-                const key =
-                    th.dataset.key;
-
-
-                if (
-                    feedbackSort.key ===
-                    key
-                ) {
-
-                    feedbackSort.direction =
-                        feedbackSort.direction ===
-                        "asc"
-                            ? "desc"
-                            : "asc";
-
-                }
-
-                else {
-
-                    feedbackSort.key =
-                        key;
-
-
-                    feedbackSort.direction =
-                        (
-                            key === "created_at" ||
-                            key === "date"
-                        )
-                            ? "desc"
-                            : "asc";
-                }
-
-
-                renderFeedback(
-                    allFeedbackRows,
-                    feedbackFilter.value
-                );
-            }
-        );
-
-
-
-        /* ========================================================
-           GAMES SORT
-        ========================================================= */
-
-        gamesTableHead.addEventListener(
-            "click",
-            event => {
-
-                const th =
-                    event.target.closest(
-                        "th"
-                    );
-
-
-                if (!th) {
-                    return;
-                }
-
-
-                const key =
-                    th.dataset.key;
-
-
-                if (
-                    gamesSort.key ===
-                    key
-                ) {
-
-                    gamesSort.direction =
-                        gamesSort.direction ===
-                        "asc"
-                            ? "desc"
-                            : "asc";
-
-                }
-
-                else {
-
-                    gamesSort.key =
-                        key;
-
-
-                    gamesSort.direction =
-                        key === "name"
-                            ? "asc"
-                            : "desc";
-                }
-
-
-                renderGames(
-                    allAnalyticsEvents,
-                    gamesFilter.value
-                );
-            }
-        );
-
-
-
-        /* ========================================================
-           PAGES SORT
-        ========================================================= */
-
-        pagesTableHead.addEventListener(
-            "click",
-            event => {
-
-                const th =
-                    event.target.closest(
-                        "th"
-                    );
-
-
-                if (!th) {
-                    return;
-                }
-
-
-                const key =
-                    th.dataset.key;
-
-
-                if (
-                    pagesSort.key ===
-                    key
-                ) {
-
-                    pagesSort.direction =
-                        pagesSort.direction ===
-                        "asc"
-                            ? "desc"
-                            : "asc";
-
-                }
-
-                else {
-
-                    pagesSort.key =
-                        key;
-
-
-                    pagesSort.direction =
-                        key === "name"
-                            ? "asc"
-                            : "desc";
-                }
-
-
-                renderPages(
-                    allAnalyticsEvents,
-                    pagesFilter.value
-                );
-            }
-        );
-
-
-
-        /* ========================================================
-           EXPORT PDF BUTTON
-        ========================================================= */
-
-        exportPdfButton.addEventListener(
-            "click",
-            exportAnalyticsPdf
-        );
-
-
-
-        /* ========================================================
-           SHOW DASHBOARD
-        ========================================================= */
-
-        async function showDashboardScreen() {
-
-            loginScreen.style.display =
-                "none";
-
-
-            dashboard.style.display =
-                "block";
-
-
-            updateDashboardTime();
-
-
-            await loadDashboard();
-        }
-
-
-
-        /* ========================================================
-           AUTH CHECK
-        ========================================================= */
-
-        async function checkCurrentUser() {
-
-            try {
-
-                const {
-                    data,
-                    error
-                } =
-                    await window
-                        .supabaseClient
-                        .auth
-                        .getUser();
-
-
-                if (error) {
-                    throw error;
-                }
-
-
-                const user =
-                    data?.user;
-
-
-                if (!user) {
-
-                    loginScreen.style.display =
-                        "flex";
-
-                    dashboard.style.display =
-                        "none";
-
-                    return;
-                }
-
-
-                if (
-                    user.id !==
-                    ADMIN_UID
-                ) {
-
-                    await window
-                        .supabaseClient
-                        .auth
-                        .signOut();
-
-
-                    loginError.textContent =
-                        "You are not authorized to access this dashboard.";
-
-
-                    loginError.style.display =
-                        "block";
-
-
-                    return;
-                }
-
-
-                await showDashboardScreen();
-
-            }
-
-            catch (error) {
-
-                console.error(
-                    "Auth error:",
-                    error
-                );
-
-
-                loginError.textContent =
-                    error.message ||
-                    "Unable to verify account.";
-
-
-                loginError.style.display =
-                    "block";
-            }
-        }
-
-
-
-        /* ========================================================
-           LOGIN
-        ========================================================= */
-
-        loginForm.addEventListener(
-            "submit",
-            async event => {
-
-                event.preventDefault();
-
-
-                loginError.style.display =
-                    "none";
-
-
-                const email =
-                    document
-                        .getElementById(
-                            "email"
-                        )
-                        .value
-                        .trim();
-
-
-                const password =
-                    document
-                        .getElementById(
-                            "password"
-                        )
-                        .value;
-
-
-                loginButton.disabled =
-                    true;
-
-
-                loginButton.textContent =
-                    "Signing in…";
-
-
-                try {
-
-                    const {
-                        data,
-                        error
-                    } =
-                        await window
-                            .supabaseClient
-                            .auth
-                            .signInWithPassword(
-                                {
-                                    email,
-                                    password
-                                }
-                            );
-
-
-                    if (error) {
-                        throw error;
-                    }
-
-
-                    const user =
-                        data?.user;
-
-
-                    if (
-                        !user ||
-                        user.id !==
-                        ADMIN_UID
-                    ) {
-
-                        await window
-                            .supabaseClient
-                            .auth
-                            .signOut();
-
-
-                        throw new Error(
-                            "You are not authorized to access this dashboard."
-                        );
-                    }
-
-
-                    await showDashboardScreen();
-
-                }
-
-                catch (error) {
-
-                    console.error(
-                        "Login error:",
-                        error
-                    );
-
-
-                    loginError.textContent =
-                        error.message ||
-                        "Login failed.";
-
-
-                    loginError.style.display =
-                        "block";
-
-                }
-
-                finally {
-
-                    loginButton.disabled =
-                        false;
-
-
-                    loginButton.textContent =
-                        "Sign in";
-                }
-
-            }
-        );
-
-
-
-        /* ========================================================
-           REFRESH
-        ========================================================= */
-
-        refreshButton.addEventListener(
-            "click",
-            async () => {
-
-                refreshButton.disabled =
-                    true;
-
-
-                refreshButton.textContent =
-                    "↻ Loading…";
-
-
-                updateDashboardTime();
-
-
-                await loadDashboard();
-
-
-                refreshButton.disabled =
-                    false;
-
-
-                refreshButton.textContent =
-                    "↻ Refresh";
-            }
-        );
-
-
-
-        /* ========================================================
-           LOGOUT
-        ========================================================= */
-
-        logoutButton.addEventListener(
-            "click",
-            async () => {
-
-                await window
-                    .supabaseClient
-                    .auth
-                    .signOut();
-
-            }
-        );
-
-
-
-        /* ========================================================
-           AUTH STATE
-        ========================================================= */
-
-        window
-            .supabaseClient
-            .auth
-            .onAuthStateChange(
-                async event => {
-
-                    if (
-                        event ===
-                        "SIGNED_OUT"
-                    ) {
-
-                        dashboard.style.display =
-                            "none";
-
-
-                        loginScreen.style.display =
-                            "flex";
-
-
-                        loginForm.reset();
-
-
-                        loginError.style.display =
-                            "none";
-                    }
-
-                }
-            );
-
-
-
-        /* ========================================================
-           INIT
-        ========================================================= */
-
-        updateDashboardTime();
-
-        checkCurrentUser();
-
-    </script>
-
+    <div class="actions">
+      <div class="seg" id="rangeSeg">
+        <button data-range="7">7 days</button>
+        <button data-range="30" class="on">30 days</button>
+        <button data-range="0">All time</button>
+      </div>
+      <button id="refreshButton" class="btn">↻ Refresh</button>
+      <button id="exportPdfButton" class="btn">↓ PDF</button>
+      <button id="logoutButton" class="btn out">Log out</button>
+    </div>
+  </header>
+
+  <div id="dashboardError" class="err"></div>
+
+  <section id="kpis" class="kpis"></section>
+
+  <section class="card">
+    <div class="ch">
+      <h2>Activity</h2>
+      <div class="legend"><span><i style="background:#3b82f6"></i>Views</span><span><i style="background:#8b5cf6"></i>Game starts</span><span><i style="background:#16a34a"></i>Completions</span></div>
+    </div>
+    <div id="chart"><div class="empty">Loading…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="ch">
+      <h2>Most popular games</h2>
+      <div class="seg sm" id="gamesSeg"><button data-gsort="starts" class="on">By starts</button><button data-gsort="done">By completions</button><button data-gsort="drop">By drop-off</button></div>
+      <button class="more" data-toggle="games"></button>
+    </div>
+    <div id="games"></div>
+    <p class="note" style="margin-top:8px">Drop-off = game starts with no matching completion (the learner quit or left).</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><div class="ch"><h2>Popular content</h2><button class="more" data-toggle="cats"></button></div><div id="content"></div></section>
+    <section class="card"><div class="ch"><h2>Pages</h2><button class="more" data-toggle="pages"></button></div><div id="pages"></div></section>
+  </div>
+
+  <div class="grid3">
+    <section class="card"><div class="ch"><h2>Visitor funnel</h2></div><div id="funnel"></div></section>
+    <section class="card"><div class="ch"><h2>New vs returning</h2></div><div id="mix"></div></section>
+    <section class="card"><div class="ch"><h2>Highlights</h2></div><div id="highlights" class="hl"></div></section>
+  </div>
+
+  <section class="card">
+    <div class="ch"><h2>Feedback <span id="fbCount" style="font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)"></span></h2><button class="more" data-toggle="fb"></button></div>
+    <div id="fbChips" class="chips"></div>
+    <div id="fb"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* ===== CONFIG ===== */
+const ADMIN_UID = "a135607e-d828-4992-982b-c518cb383d3c";
+const PAGE_SIZE = 1000, TOP_N = 6;
+const TIMELINE_START = new Date(2026, 8, 2, 0, 0, 0, 0);
+
+let allEvents = [], allFeedback = [], range = 30;
+const expand = { games: false, pages: false, cats: false, fb: false };
+let gamesSort = "starts";
+
+const $ = id => document.getElementById(id);
+const errBox = $("dashboardError"), exportBtn = $("exportPdfButton");
+
+/* ===== HELPERS ===== */
+const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+const pc = (a, b) => b > 0 ? a / b * 100 : 0;
+const pad = n => String(n).padStart(2, "0");
+const dkey = d => { d = new Date(d); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const fmtD = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const asciiOnly = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+const rangeLabel = () => range ? `Last ${range} days` : "All time";
+const rateCls = r => r >= 66 ? "hi" : r >= 33 ? "mid" : "lo";
+const showErr = m => { errBox.textContent = m; errBox.style.display = "block"; };
+
+function parseMeta(m) {
+  if (!m) return {};
+  if (typeof m === "object") return m;
+  try { return JSON.parse(m); } catch { return {}; }
+}
+
+/* ===== LOAD ===== */
+async function loadAll(table, order) {
+  const rows = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    let q = window.supabaseClient.from(table).select("*");
+    if (order) q = q.order(order, { ascending: true });
+    const { data, error } = await q.range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    if (data?.length) rows.push(...data);
+    if (!data || data.length < PAGE_SIZE) break;
+  }
+  return rows;
+}
+
+/* ===== ANALYTICS CORE ===== */
+function getWindow(days) {
+  const end = new Date();
+  let start = new Date(TIMELINE_START);
+  if (days) {
+    start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+    if (start < TIMELINE_START) start = new Date(TIMELINE_START);
+  }
+  const prevStart = new Date(start - (end - start));
+  return { start, end, prev: days && prevStart >= TIMELINE_START ? { start: prevStart, end: start } : null };
+}
+
+const slice = (ev, s, e) => ev.filter(x => { const t = new Date(x.created_at); return t >= s && t < e; });
+
+function stats(ev) {
+  const v = new Set(), s = new Set(); let views = 0, starts = 0, done = 0;
+  ev.forEach(e => {
+    if (e.visitor_id) v.add(e.visitor_id);
+    if (e.session_id) s.add(e.session_id);
+    if (e.event_name === "page_view") views++;
+    else if (e.event_name === "game_start") starts++;
+    else if (e.event_name === "game_complete") done++;
+  });
+  return { visitors: v.size, sessions: s.size, views, starts, done, rate: pc(done, starts) };
+}
+
+/* Daily buckets up to 35 days, weekly beyond that — never a long list. */
+function buckets(ev, start) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((today - start) / 864e5) + 1, weekly = days > 35, map = new Map();
+  const keyOf = d => {
+    if (!weekly) return dkey(d);
+    const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+    return dkey(m);
+  };
+  for (let d = new Date(start); d <= new Date(); d.setDate(d.getDate() + 1)) {
+    const k = keyOf(d);
+    if (!map.has(k)) map.set(k, { key: k, label: (weekly ? "wk " : "") + k.slice(8) + "/" + k.slice(5, 7), views: 0, starts: 0, completions: 0 });
+  }
+  ev.forEach(e => {
+    const b = map.get(keyOf(e.created_at)); if (!b) return;
+    if (e.event_name === "page_view") b.views++;
+    else if (e.event_name === "game_start") b.starts++;
+    else if (e.event_name === "game_complete") b.completions++;
+  });
+  return { list: [...map.values()], weekly };
+}
+
+/* Each game_start can match one game_complete in the same game + session. */
+function buildGames(ev) {
+  const groups = {}, games = {};
+  ev.forEach(e => {
+    if (e.event_name !== "game_start" && e.event_name !== "game_complete") return;
+    const g = e.game || "Unknown game", k = g + "||" + (e.session_id || "unknown");
+    (groups[k] || (groups[k] = [])).push(e);
+  });
+  Object.values(groups).forEach(list => {
+    list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    let open = 0;
+    list.forEach(e => {
+      const g = e.game || "Unknown game";
+      const r = games[g] || (games[g] = { name: g, starts: 0, done: 0, sc: 0, scN: 0 });
+      if (e.event_name === "game_start") { r.starts++; open++; return; }
+      if (open <= 0) return;
+      open--; r.done++;
+      const s = Number(parseMeta(e.metadata).score);
+      if (Number.isFinite(s)) { r.sc += s; r.scN++; }
+    });
+  });
+  return Object.values(games)
+    .map(r => ({ ...r, rate: pc(r.done, r.starts), abandoned: Math.max(0, r.starts - r.done), drop: pc(Math.max(0, r.starts - r.done), r.starts), avgScore: r.scN ? r.sc / r.scN : null }))
+    .sort((a, b) => b.starts - a.starts || a.name.localeCompare(b.name));
+}
+
+function buildPages(ev) {
+  const pages = {};
+  ev.forEach(e => {
+    if (e.event_name !== "page_view") return;
+    const p = pages[e.page || "Unknown page"] || (pages[e.page || "Unknown page"] = { views: 0, v: new Set() });
+    p.views++; if (e.visitor_id) p.v.add(e.visitor_id);
+  });
+  return Object.entries(pages)
+    .map(([name, d]) => ({ name, views: d.views, visitors: d.v.size }))
+    .sort((a, b) => b.views - a.views || a.name.localeCompare(b.name));
+}
+
+function funnel(ev) {
+  const f = { view: new Set(), start: new Set(), done: new Set() };
+  ev.forEach(e => {
+    if (!e.visitor_id) return;
+    if (e.event_name === "page_view") f.view.add(e.visitor_id);
+    else if (e.event_name === "game_start") f.start.add(e.visitor_id);
+    else if (e.event_name === "game_complete") f.done.add(e.visitor_id);
+  });
+  return [["Viewed a page", f.view.size], ["Started a game", f.start.size], ["Completed a game", f.done.size]];
+}
+
+function insights(ev, st, games) {
+  const days = {}, hrs = Array(24).fill(0), vd = {}, sp = {}, sg = {};
+  ev.forEach(e => {
+    const k = dkey(e.created_at); hrs[new Date(e.created_at).getHours()]++;
+    if (e.event_name === "page_view") { days[k] = (days[k] || 0) + 1; if (e.session_id) sp[e.session_id] = (sp[e.session_id] || 0) + 1; }
+    if (e.event_name === "game_start" && e.session_id) sg[e.session_id] = 1;
+    if (e.visitor_id) (vd[e.visitor_id] || (vd[e.visitor_id] = new Set())).add(k);
+  });
+  const pk = Object.entries(days).sort((a, b) => b[1] - a[1])[0];
+  const vids = Object.keys(vd), ret = vids.filter(i => vd[i].size > 1).length;
+  const ses = new Set(ev.map(e => e.session_id).filter(Boolean));
+  const single = [...ses].filter(s => (sp[s] || 0) <= 1 && !sg[s]).length;
+  const ph = hrs.indexOf(Math.max(...hrs));
+  const worst = [...games].filter(g => g.starts >= 5).sort((a, b) => b.drop - a.drop)[0];
+  return [
+    ["Busiest day", pk ? `${pk[0].slice(8)}/${pk[0].slice(5, 7)} · ${fmt(pk[1])} views` : "—"],
+    ["Peak hour", ev.length ? `${pad(ph)}:00–${pad((ph + 1) % 24)}:00` : "—"],
+    ["Highest drop-off (5+ starts)", worst ? `${worst.name} · ${worst.drop.toFixed(0)}%` : "—"],
+    ["Views per session", (st.views / Math.max(1, st.sessions)).toFixed(2)],
+    ["Sessions with a game", `${pc(Object.keys(sg).length, ses.size).toFixed(1)}%`],
+    ["Single-page sessions", `${pc(single, ses.size).toFixed(1)}%`]
+  ];
+}
+
+/* ===== NEW vs RETURNING =====
+   Returning = visitor active on 2+ different days (all-time history).
+   New       = visitor active on exactly 1 day.
+   Only visitors who are active inside the selected period are counted. */
+function visitorMix(cur) {
+  const vd = {};
+  allEvents.forEach(e => { if (e.visitor_id) (vd[e.visitor_id] || (vd[e.visitor_id] = new Set())).add(dkey(e.created_at)); });
+  const inRange = new Set(cur.map(e => e.visitor_id).filter(Boolean));
+  let ret = 0, days = 0;
+  inRange.forEach(id => { const n = vd[id].size; days += n; if (n > 1) ret++; });
+  return { total: inRange.size, newV: inRange.size - ret, ret, avgDays: inRange.size ? days / inRange.size : 0 };
+}
+
+/* ===== CONTENT CATEGORIES =====
+   Events are matched to a category using (in this order) metadata.category / topic / section,
+   the ?category= part of the page URL, then the game name. Edit the alias lists if your
+   analytics events use different names. */
+const CONTENT_CATEGORIES = [
+  ["Activities", "Vocabulary", ["activities"]],
+  ["Clothes", "Vocabulary", ["clothes"]],
+  ["Colors", "Vocabulary", ["colors", "colours"]],
+  ["Describe Things", "Vocabulary", ["describe things", "describe"]],
+  ["Food and Drinks", "Vocabulary", ["food and drinks", "food"]],
+  ["Health", "Vocabulary", ["health"]],
+  ["Numbers", "Vocabulary", ["numbers"]],
+  ["People & Pronouns", "Vocabulary", ["people and pronouns", "people", "pronouns"]],
+  ["Places, Directions & Transportation", "Vocabulary", ["places", "directions", "transportation"]],
+  ["Sentences", "Phrases & Sentences", ["sentences"]],
+  ["Useful Phrases", "Phrases & Sentences", ["useful phrases"]]
+];
+const CONTENT_GROUPS = [
+  ["Dictionary", ["dictionary"]],
+  ["Listening Test", ["listening"]],
+  ["Phrases & Sentences", ["phrases and sentences", "phrases"]],
+  ["Vocabulary", ["vocabulary", "category"]]
+];
+const CONTENT_GROUP_ORDER = ["Vocabulary", "Phrases & Sentences", "Dictionary", "Listening Test"];
+
+function norm(v) {
+  let t = String(v ?? "");
+  try { t = decodeURIComponent(t.replace(/\+/g, " ")); } catch {}
+  return asciiOnly(t).toLowerCase().replace(/&amp;|&/g, " and ").replace(/[_\-]+/g, " ").replace(/\s+/g, " ").trim();
+}
+const NORM_CATS = CONTENT_CATEGORIES.map(([n, g, a]) => [n, g, a.map(norm)]);
+const NORM_GROUPS = CONTENT_GROUPS.map(([g, a]) => [g, a.map(norm)]);
+
+function urlParts(page) {
+  const t = String(page ?? ""), i = t.indexOf("?");
+  return { path: i >= 0 ? t.slice(0, i) : t, q: new URLSearchParams(i >= 0 ? t.slice(i + 1).split("#")[0] : "") };
+}
+
+function classify(e) {
+  const m = parseMeta(e.metadata), { path, q } = urlParts(e.page);
+  for (const c of [m.category, m.topic, m.section, q.get("category"), e.game].map(norm).filter(Boolean))
+    for (const [name, group, aliases] of NORM_CATS) if (aliases.some(a => c.includes(a))) return { group, cat: name };
+  const gc = [m.page, q.get("page"), path, e.game].map(norm).filter(Boolean);
+  for (const [group, aliases] of NORM_GROUPS) if (gc.some(c => aliases.some(a => c.includes(a)))) return { group, cat: null };
+  return null;
+}
+
+function contentStats(cur) {
+  const items = {}, groups = {}; let unmatched = 0;
+  CONTENT_GROUP_ORDER.forEach(n => groups[n] = { name: n, views: 0, starts: 0, v: new Set() });
+  cur.forEach(e => {
+    const t = e.event_name;
+    if (t !== "page_view" && t !== "game_start") return;
+    const c = classify(e);
+    if (!c) { if (t === "game_start") unmatched++; return; }
+    const name = c.cat || (c.group === "Dictionary" || c.group === "Listening Test" ? c.group : "Not specified");
+    const it = items[c.group + "||" + name] || (items[c.group + "||" + name] = { name, group: c.group, views: 0, starts: 0, v: new Set() });
+    const gr = groups[c.group];
+    if (t === "page_view") { it.views++; gr.views++; } else { it.starts++; gr.starts++; }
+    if (e.visitor_id) { it.v.add(e.visitor_id); gr.v.add(e.visitor_id); }
+  });
+  const fin = o => ({ name: o.name, group: o.group, views: o.views, starts: o.starts, visitors: o.v.size, activity: o.views + o.starts });
+  const list = Object.values(items).map(fin), gl = Object.values(groups).map(fin);
+  const total = list.reduce((a, x) => a + x.activity, 0);
+  [...list, ...gl].forEach(x => x.share = pc(x.activity, total));
+  list.sort((a, b) => b.activity - a.activity || a.name.localeCompare(b.name));
+  return { items: list, groups: gl, unmatched, total };
+}
+
+function getView() {
+  const w = getWindow(range), cur = slice(allEvents, w.start, w.end);
+  const prev = w.prev ? slice(allEvents, w.prev.start, w.prev.end) : null;
+  const st = stats(cur), games = buildGames(cur);
+  return { w, st, pst: prev ? stats(prev) : null, b: buckets(cur, w.start), games, pages: buildPages(cur),
+           fun: funnel(cur), ins: insights(cur, st, games), mix: visitorMix(cur), content: contentStats(cur) };
+}
+
+/* Returns [text, direction] ; direction 1 up, -1 down, 0 neutral */
+function deltaOf(cur, prev, isRate) {
+  if (prev == null) return ["", 0];
+  if (isRate) { const d = cur - prev; return [`${d >= 0 ? "+" : "-"}${Math.abs(d).toFixed(1)} pp`, d > 0 ? 1 : d < 0 ? -1 : 0]; }
+  if (prev === 0) return [cur > 0 ? "new" : "—", 0];
+  const d = (cur - prev) / prev * 100;
+  return [`${d >= 0 ? "+" : "-"}${Math.abs(d).toFixed(1)}%`, d > 0 ? 1 : d < 0 ? -1 : 0];
+}
+
+const KPI_DEFS = [["Visitors", "visitors"], ["Sessions", "sessions"], ["Page views", "views"],
+                  ["Game starts", "starts"], ["Completions", "done"], ["Completion rate", "rate"]];
+
+/* ===== RENDER ===== */
+function renderKpis(v) {
+  $("kpis").innerHTML = KPI_DEFS.map(([label, key]) => {
+    const isRate = key === "rate", val = isRate ? v.st.rate.toFixed(1) + "%" : fmt(v.st[key]);
+    const [txt, dir] = deltaOf(v.st[key], v.pst ? v.pst[key] : null, isRate);
+    const note = v.pst ? `${dir > 0 ? "▲ " : dir < 0 ? "▼ " : ""}${esc(txt)} <span>vs prev. ${range} days</span>`
+                       : `<span>since ${fmtD(v.w.start)}</span>`;
+    return `<div class="kpi"><div class="l">${label}</div><div class="v">${val}</div><div class="delta ${dir > 0 ? "up" : dir < 0 ? "dn" : ""}">${note}</div></div>`;
+  }).join("");
+}
+
+function renderChart(v) {
+  const b = v.b.list;
+  if (!b.length) { $("chart").innerHTML = `<div class="empty">No activity yet.</div>`; return; }
+  const Wd = 900, H = 220, L = 44, R = 12, T = 10, B = 24, pw = Wd - L - R, ph = H - T - B;
+  const max = Math.max(1, ...b.flatMap(x => [x.views, x.starts, x.completions]));
+  const top = Math.ceil(max / 4) * 4;
+  const X = i => L + (b.length > 1 ? i * pw / (b.length - 1) : pw / 2), Y = val => T + ph - val / top * ph;
+  let s = `<svg viewBox="0 0 ${Wd} ${H}" class="chart" role="img" aria-label="Activity chart">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = Y(top * i / 4);
+    s += `<line x1="${L}" x2="${Wd - R}" y1="${y}" y2="${y}" stroke="#edf2f7"/><text x="${L - 6}" y="${y + 3}" text-anchor="end" class="ax">${fmt(Math.round(top * i / 4))}</text>`;
+  }
+  const step = Math.ceil(b.length / 8);
+  b.forEach((x, i) => { if (i % step === 0) s += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ax">${x.label}</text>`; });
+  [["views", "#3b82f6", "Views"], ["starts", "#8b5cf6", "Game starts"], ["completions", "#16a34a", "Completions"]].forEach(([k, c, n]) => {
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${b.map((x, i) => `${X(i)},${Y(x[k])}`).join(" ")}"/>`;
+    b.forEach((x, i) => { s += `<circle cx="${X(i)}" cy="${Y(x[k])}" r="3" fill="${c}"><title>${n} · ${x.label}: ${fmt(x[k])}</title></circle>`; });
+  });
+  $("chart").innerHTML = s + "</svg>";
+}
+
+function toggleLabel(key, total, shown) {
+  const btn = document.querySelector(`[data-toggle="${key}"]`);
+  btn.style.display = total > shown || expand[key] ? "" : "none";
+  btn.textContent = expand[key] ? "Show less" : `Show all (${total})`;
+}
+
+function renderGames(v) {
+  const sorters = { starts: (a, b) => b.starts - a.starts, done: (a, b) => b.done - a.done, drop: (a, b) => b.drop - a.drop || b.starts - a.starts };
+  const dropCls = d => d >= 66 ? "lo" : d >= 33 ? "mid" : "hi";
+  const sorted = [...v.games].sort((a, b) => sorters[gamesSort](a, b) || a.name.localeCompare(b.name));
+  const rows = expand.games ? sorted : sorted.slice(0, TOP_N);
+  toggleLabel("games", sorted.length, TOP_N);
+  $("games").innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Game</th><th class="n">Starts</th><th class="n">Completions</th><th class="n">Completion rate</th><th class="n">Drop-off</th><th class="n">Avg score</th></tr></thead><tbody>${
+    rows.map((g, i) => `<tr><td>${i + 1}</td><td class="name">${esc(g.name)}</td><td class="n">${fmt(g.starts)}</td><td class="n">${fmt(g.done)}</td><td class="n"><span class="pill ${rateCls(g.rate)}">${g.rate.toFixed(1)}%</span></td><td class="n"><span class="pill ${dropCls(g.drop)}">${g.drop.toFixed(1)}%</span> <span class="sub2">(${fmt(g.abandoned)})</span></td><td class="n">${g.avgScore !== null ? g.avgScore.toFixed(1) : "—"}</td></tr>`).join("")
+  }</tbody></table>` : `<div class="empty">No game data in this period.</div>`;
+}
+
+function renderPages(v) {
+  const rows = expand.pages ? v.pages : v.pages.slice(0, TOP_N), total = v.st.views;
+  toggleLabel("pages", v.pages.length, TOP_N);
+  $("pages").innerHTML = rows.length ? `<table><thead><tr><th>Page</th><th class="n">Views</th><th class="n">Visitors</th><th class="n">Share</th></tr></thead><tbody>${
+    rows.map(p => `<tr><td class="name">${esc(p.name)}</td><td class="n">${fmt(p.views)}</td><td class="n">${fmt(p.visitors)}</td><td class="n">${pc(p.views, total).toFixed(1)}%</td></tr>`).join("")
+  }</tbody></table>` : `<div class="empty">No page views in this period.</div>`;
+}
+
+function renderMix(v) {
+  const m = v.mix, pn = pc(m.newV, m.total), pr = pc(m.ret, m.total);
+  $("mix").innerHTML = `<div class="mix2"><div><small>New</small><b>${fmt(m.newV)}</b><span>${pn.toFixed(1)}%</span></div><div><small>Returning</small><b>${fmt(m.ret)}</b><span>${pr.toFixed(1)}%</span></div></div>
+    <div class="split"><i style="width:${pn}%;background:#3b82f6"></i><i style="width:${pr}%;background:#16a34a"></i></div>
+    <p class="note">New = active on 1 day only. Returning = active on 2+ different days. Average ${m.avgDays.toFixed(2)} active days per visitor.</p>`;
+}
+
+function renderContent(v) {
+  const c = v.content, rows = expand.cats ? c.items : c.items.slice(0, TOP_N);
+  toggleLabel("cats", c.items.length, TOP_N);
+  if (!c.total) { $("content").innerHTML = `<div class="empty">No content activity in this period.</div>`; return; }
+  const tiles = c.groups.map(g => `<div class="tile"><small>${esc(g.name)}</small><b>${g.share.toFixed(1)}%</b><span>${fmt(g.activity)} actions</span><div class="bar"><i style="width:${g.share}%"></i></div></div>`).join("");
+  $("content").innerHTML = `<div class="tiles">${tiles}</div><table><thead><tr><th>Category</th><th class="n">Views</th><th class="n">Game starts</th><th class="n">Visitors</th><th class="n">Share</th></tr></thead><tbody>${
+    rows.map(x => `<tr><td class="name">${esc(x.name)}${x.name !== x.group ? ` <span class="sub2">· ${esc(x.group)}</span>` : ""}</td><td class="n">${fmt(x.views)}</td><td class="n">${fmt(x.starts)}</td><td class="n">${fmt(x.visitors)}</td><td class="n">${x.share.toFixed(1)}%</td></tr>`).join("")
+  }</tbody></table><p class="note" style="margin-top:8px">Activity = page views + game starts.${c.unmatched ? ` ${fmt(c.unmatched)} game starts could not be matched to a category.` : ""}</p>`;
+}
+
+function renderFunnel(v) {
+  const base = v.fun[0][1];
+  $("funnel").innerHTML = v.fun.map(([t, n], i) =>
+    `<div class="fun"><span class="t">${t}</span><span class="bar"><i style="width:${pc(n, Math.max(1, base))}%"></i></span><span class="x"><b>${fmt(n)}</b> · ${i ? pc(n, v.fun[i - 1][1]).toFixed(0) + "% of prev." : "100%"}</span></div>`
+  ).join("");
+  $("highlights").innerHTML = v.ins.map(([k, val]) => `<div><small>${k}</small><b>${esc(val)}</b></div>`).join("");
+}
+
+/* Feedback helpers */
+const fbType = r => r?.feedback_type || r?.type || r?.category || "Other";
+const fbMsg = r => r?.message || r?.feedback || r?.comment ||
+  Object.entries(r || {}).filter(([k]) => !["id", "created_at", "feedback_type", "type", "category", "user_id"].includes(k)).map(([, x]) => x).join(" · ");
+const fbDate = r => { const d = new Date(r?.created_at); return isNaN(d) ? "—" : d.toLocaleString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); };
+const fbSorted = () => [...allFeedback].sort((a, b) => new Date(b?.created_at || 0) - new Date(a?.created_at || 0));
+
+function renderFeedback() {
+  const rows = fbSorted(), shown = expand.fb ? rows : rows.slice(0, 5);
+  $("fbCount").textContent = rows.length ? `· ${rows.length} total` : "";
+  toggleLabel("fb", rows.length, 5);
+  const counts = {}; rows.forEach(r => counts[fbType(r)] = (counts[fbType(r)] || 0) + 1);
+  $("fbChips").innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="chip">${esc(t)} · ${c}</span>`).join("");
+  $("fb").innerHTML = shown.length
+    ? shown.map(r => `<div class="fb"><small>${fbDate(r)} · <b>${esc(fbType(r))}</b></small>${esc(fbMsg(r))}</div>`).join("")
+    : `<div class="empty">No feedback yet.</div>`;
+}
+
+function renderAll() {
+  const v = getView();
+  $("subtitle").textContent = `${rangeLabel()} · ${fmtD(v.w.start)} – ${fmtD(v.w.end)} · Updated ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false })}`;
+  renderKpis(v); renderChart(v); renderGames(v); renderContent(v); renderPages(v); renderFunnel(v); renderMix(v); renderFeedback();
+}
+
+async function loadDashboard() {
+  errBox.style.display = "none";
+  try {
+    [allEvents, allFeedback] = await Promise.all([loadAll("analytics_events", "created_at"), loadAll("feedback")]);
+    renderAll();
+  } catch (e) { console.error(e); showErr(e.message || "Unable to load analytics data."); }
+}
+
+/* ===== PDF (2 pages) ===== */
+async function exportPdf() {
+  if (!window.jspdf?.jsPDF) { showErr("PDF library is not available. Refresh the page and try again."); return; }
+  exportBtn.disabled = true; exportBtn.textContent = "Exporting…"; errBox.style.display = "none";
+  try {
+    const v = getView(), doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
+    const W = 297, M = 16, NAVY = [15, 23, 42], BLUE = [37, 99, 235], MUTED = [100, 116, 139], LINE = [226, 232, 240];
+    const GREEN = [21, 128, 61], RED = [190, 18, 60];
+    const tc = (c = NAVY) => doc.setTextColor(...c);
+    const R = (a, b) => { const o = {}; for (let i = a; i <= b; i++) o[i] = { halign: "right" }; return o; };
+    const now = new Date();
+
+    const heading = (t, y) => {
+      doc.setFillColor(...BLUE); doc.roundedRect(M, y - 3.8, 1.8, 6.5, .9, .9, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11); tc(); doc.text(t, M + 5, y + 1);
+    };
+    const tbl = (startY, left, right, head, body, cols, extra = {}) => {
+      doc.autoTable({
+        startY, margin: { left, right, bottom: 16 }, head: [head],
+        body: body.length ? body : [head.map((_, i) => i ? "-" : "No data yet.")],
+        theme: "grid",
+        styles: { font: "helvetica", fontSize: 7.6, cellPadding: 1.8, textColor: NAVY, lineColor: LINE, lineWidth: .2, valign: "middle", overflow: "linebreak" },
+        headStyles: { fillColor: NAVY, textColor: 255, fontStyle: "bold" },
+        alternateRowStyles: { fillColor: [251, 253, 255] }, columnStyles: cols || {}, ...extra
+      });
+      return doc.lastAutoTable.finalY;
+    };
+
+    /* ---- PAGE 1 : header ---- */
+    doc.setFillColor(...NAVY); doc.rect(0, 0, W, 24, "F");
+    doc.setFillColor(...BLUE); doc.rect(0, 0, 6, 24, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(255, 255, 255);
+    doc.text("Analytics Report", M, 11);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(203, 213, 225);
+    doc.text(`Survival Vietnamese  |  ${rangeLabel()}  (${fmtD(v.w.start)} - ${fmtD(v.w.end)})`, M, 18);
+    doc.text(`Generated ${fmtD(now)} ${pad(now.getHours())}:${pad(now.getMinutes())}`, W - M, 18, { align: "right" });
+
+    /* ---- KPI cards ---- */
+    heading("Overview", 33);
+    const gap = 4, cw = (W - M * 2 - gap * 5) / 6, ch = 23;
+    KPI_DEFS.forEach(([label, key], i) => {
+      const x = M + i * (cw + gap), isRate = key === "rate";
+      doc.setFillColor(255, 255, 255); doc.setDrawColor(...LINE); doc.setLineWidth(.25); doc.roundedRect(x, 38, cw, ch, 2.5, 2.5, "FD");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.5); tc(MUTED); doc.text(label.toUpperCase(), x + 3.5, 43.5);
+      doc.setFontSize(14); tc(); doc.text(isRate ? v.st.rate.toFixed(1) + "%" : fmt(v.st[key]), x + 3.5, 51.5);
+      const [txt, dir] = deltaOf(v.st[key], v.pst ? v.pst[key] : null, isRate);
+      doc.setFontSize(7); doc.setFont("helvetica", "bold");
+      if (v.pst) { tc(dir > 0 ? GREEN : dir < 0 ? RED : MUTED); doc.text(txt, x + 3.5, 57); }
+      else { doc.setFont("helvetica", "normal"); tc(MUTED); doc.text("all time", x + 3.5, 57); }
+    });
+
+    /* ---- Activity chart ---- */
+    heading("Activity" + (v.b.weekly ? " (weekly)" : " (daily)"), 71);
+    const series = [["Views", [59, 130, 246], "views"], ["Game starts", [139, 92, 246], "starts"], ["Completions", [22, 163, 74], "completions"]];
+    let lx = W - M - 85;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7);
+    series.forEach(([n, c]) => { doc.setFillColor(...c); doc.circle(lx, 70.2, 1.2, "F"); tc(MUTED); doc.text(n, lx + 3, 71); lx += 6 + doc.getTextWidth(n) + 5; });
+    const cx0 = M + 10, cw0 = W - M * 2 - 10, cy0 = 79, chh = 40, b = v.b.list;
+    const maxV = Math.max(1, ...b.flatMap(x => [x.views, x.starts, x.completions])), top = Math.ceil(maxV / 4) * 4;
+    doc.setLineWidth(.15); doc.setFontSize(6.5);
+    for (let i = 0; i <= 4; i++) {
+      const gy = cy0 + chh - chh * i / 4;
+      doc.setDrawColor(...LINE); doc.line(cx0, gy, cx0 + cw0, gy); tc(MUTED); doc.text(fmt(Math.round(top * i / 4)), cx0 - 2, gy + 1, { align: "right" });
+    }
+    const slot = cw0 / b.length, bw = Math.min(6, slot * .8 / 3), every = Math.ceil(b.length / 15);
+    b.forEach((x, i) => {
+      const bx = cx0 + slot * i + slot / 2 - bw * 1.5;
+      series.forEach(([, c, k], j) => { const bh = chh * x[k] / top; if (bh > 0) { doc.setFillColor(...c); doc.rect(bx + bw * j, cy0 + chh - bh, bw, bh, "F"); } });
+      if (i % every === 0) { doc.setFontSize(6); tc(MUTED); doc.text(x.label, cx0 + slot * i + slot / 2, cy0 + chh + 4, { align: "center" }); }
+    });
+
+    /* ---- Funnel + new/returning + highlights ---- */
+    const headingAt = (t, y, x) => {
+      doc.setFillColor(...BLUE); doc.roundedRect(x, y - 3.8, 1.8, 6.5, .9, .9, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11); tc(); doc.text(t, x + 5, y + 1);
+    };
+    heading("Funnel, visitors & highlights", 134);
+    const wf = 100, wm = 60, mx = v.mix;
+    tbl(139, M, W - M - wf, ["Step", "Visitors", "% of visitors", "% of prev."],
+      v.fun.map(([t, n], i) => [t, fmt(n), pc(n, Math.max(1, v.fun[0][1])).toFixed(1) + "%", i ? pc(n, v.fun[i - 1][1]).toFixed(1) + "%" : "-"]),
+      { 0: { cellWidth: 34 }, ...R(1, 3) });
+    tbl(139, M + wf + 5, W - (M + wf + 5 + wm), ["Visitor type", "Visitors", "Share"],
+      [["New (1 active day)", fmt(mx.newV), pc(mx.newV, mx.total).toFixed(1) + "%"],
+       ["Returning (2+ days)", fmt(mx.ret), pc(mx.ret, mx.total).toFixed(1) + "%"],
+       ["Total", fmt(mx.total), "100%"]], R(1, 2));
+    tbl(139, M + wf + 5 + wm + 5, M, ["Highlight", "Value"],
+      v.ins.map(([k, val]) => [k, asciiOnly(val).replace("—", "-").replace("·", "|")]), { 0: { cellWidth: 40 } });
+
+    /* ---- PAGE 2 ---- */
+    doc.addPage();
+    heading("Most popular games", 24);
+    const g = v.games.slice(0, 6);
+    const ya = tbl(29, M, M, ["#", "Game", "Starts", "Completions", "Completion rate", "Drop-off", "Avg score"],
+      g.map((x, i) => [i + 1, asciiOnly(x.name), fmt(x.starts), fmt(x.done), x.rate.toFixed(1) + "%", `${fmt(x.abandoned)} (${x.drop.toFixed(1)}%)`, x.avgScore !== null ? x.avgScore.toFixed(1) : "-"]),
+      { 0: { cellWidth: 9, halign: "center" }, 1: { cellWidth: 80 }, ...R(2, 6) },
+      { didParseCell(d) { if (d.section === "body" && g.length && d.column.index === 4) { const r = parseFloat(d.cell.raw); d.cell.styles.fontStyle = "bold"; d.cell.styles.textColor = r >= 66 ? GREEN : r >= 33 ? [29, 78, 216] : RED; } } });
+    doc.setFont("helvetica", "italic"); doc.setFontSize(7); tc(MUTED);
+    doc.text("Ranked by starts. Drop-off = game starts with no matching completion." + (v.games.length > 6 ? `  +${v.games.length - 6} more games (see dashboard)` : ""), M, ya + 4);
+    let y = ya + 14;
+
+    const lw = 150, cs = v.content;
+    headingAt("Popular content", y, M); headingAt("Top pages", y, M + lw + 5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); tc(MUTED);
+    doc.text(cs.groups.map(x => `${x.name} ${x.share.toFixed(1)}%`).join("   |   "), M, y + 7);
+    const yc = tbl(y + 10, M, W - M - lw, ["Category", "Group", "Views", "Game starts", "Share"],
+      cs.items.slice(0, 6).map(x => [asciiOnly(x.name), x.group, fmt(x.views), fmt(x.starts), x.share.toFixed(1) + "%"]), { 0: { cellWidth: 45 }, ...R(2, 4) });
+    const yp = tbl(y + 10, M + lw + 5, M, ["Page", "Views", "Visitors", "Share"],
+      v.pages.slice(0, 6).map(x => [asciiOnly(x.name), fmt(x.views), fmt(x.visitors), pc(x.views, v.st.views).toFixed(1) + "%"]), R(1, 3));
+    y = Math.max(yc, yp) + 3;
+    const more = [];
+    if (cs.items.length > 6) more.push(`+${cs.items.length - 6} more categories`);
+    if (v.pages.length > 6) more.push(`+${v.pages.length - 6} more pages`);
+    if (cs.unmatched) more.push(`${fmt(cs.unmatched)} game starts not matched to a category`);
+    doc.setFont("helvetica", "italic"); doc.setFontSize(7); tc(MUTED);
+    if (more.length) doc.text(more.join("  |  "), M, y);
+    y += 10;
+
+    /* Feedback */
+    heading("Feedback", y);
+    const fb = fbSorted(), counts = {}; fb.forEach(r => counts[fbType(r)] = (counts[fbType(r)] || 0) + 1);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8); tc(MUTED);
+    doc.text(fb.length ? `${fb.length} total  |  ` + Object.entries(counts).sort((a, c) => c[1] - a[1]).map(([t, c]) => `${asciiOnly(t)} ${c}`).join("  |  ") : "No feedback yet.", M, y + 7);
+    if (fb.length) {
+      const yf = tbl(y + 11, M, M, ["Date", "Type", "Message"],
+        fb.slice(0, 5).map(r => [fbDate(r), asciiOnly(fbType(r)), asciiOnly(fbMsg(r)).slice(0, 260)]), { 0: { cellWidth: 32 }, 1: { cellWidth: 30 } });
+      if (fb.length > 5) { doc.setFont("helvetica", "italic"); doc.setFontSize(7); tc(MUTED); doc.text(`+${fb.length - 5} older entries (see dashboard)`, M, yf - 6); }
+    }
+
+    /* ---- Footers ---- */
+    const total = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= total; i++) {
+      doc.setPage(i); doc.setDrawColor(...LINE); doc.setLineWidth(.25); doc.line(M, 196, W - M, 196);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); tc(MUTED);
+      doc.text("Survival Vietnamese | Analytics Report", M, 202); doc.text(`${i} / ${total}`, W - M, 202, { align: "right" });
+    }
+    doc.save(`survival-vietnamese-analytics-${dkey(now)}.pdf`);
+  } catch (e) { console.error("PDF export error:", e); showErr(e.message || "Unable to export analytics PDF."); }
+  finally { exportBtn.disabled = false; exportBtn.textContent = "↓ PDF"; }
+}
+
+/* ===== EVENTS ===== */
+$("rangeSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-range]"); if (!b) return;
+  range = Number(b.dataset.range);
+  document.querySelectorAll("#rangeSeg button").forEach(x => x.classList.toggle("on", x === b));
+  renderAll();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-toggle]"); if (!b) return;
+  expand[b.dataset.toggle] = !expand[b.dataset.toggle]; renderAll();
+});
+$("gamesSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-gsort]"); if (!b) return;
+  gamesSort = b.dataset.gsort;
+  document.querySelectorAll("#gamesSeg button").forEach(x => x.classList.toggle("on", x === b));
+  renderAll();
+});
+exportBtn.addEventListener("click", exportPdf);
+$("refreshButton").addEventListener("click", async () => {
+  const b = $("refreshButton"); b.disabled = true; b.textContent = "↻ Loading…";
+  await loadDashboard(); b.disabled = false; b.textContent = "↻ Refresh";
+});
+$("logoutButton").addEventListener("click", () => window.supabaseClient.auth.signOut());
+
+/* ===== AUTH ===== */
+async function showDashboard() {
+  $("loginScreen").style.display = "none"; $("dashboard").style.display = "block";
+  await loadDashboard();
+}
+function loginMsg(m) { const el = $("loginError"); el.textContent = m; el.style.display = "block"; }
+
+async function checkCurrentUser() {
+  try {
+    const { data, error } = await window.supabaseClient.auth.getUser();
+    if (error) throw error;
+    const user = data?.user;
+    if (!user) { $("loginScreen").style.display = "flex"; $("dashboard").style.display = "none"; return; }
+    if (user.id !== ADMIN_UID) { await window.supabaseClient.auth.signOut(); loginMsg("You are not authorized to access this dashboard."); return; }
+    await showDashboard();
+  } catch (e) { console.error(e); loginMsg(e.message || "Unable to verify account."); }
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginError").style.display = "none";
+  const btn = $("loginButton"); btn.disabled = true; btn.textContent = "Signing in…";
+  try {
+    const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+    if (error) throw error;
+    if (!data?.user || data.user.id !== ADMIN_UID) { await window.supabaseClient.auth.signOut(); throw new Error("You are not authorized to access this dashboard."); }
+    await showDashboard();
+  } catch (err) { loginMsg(err.message || "Login failed."); }
+  finally { btn.disabled = false; btn.textContent = "Sign in"; }
+});
+
+window.supabaseClient.auth.onAuthStateChange(ev => {
+  if (ev === "SIGNED_OUT") { $("dashboard").style.display = "none"; $("loginScreen").style.display = "flex"; $("loginForm").reset(); $("loginError").style.display = "none"; }
+});
+
+checkCurrentUser();
+</script>
 </body>
 </html>

@@ -1034,7 +1034,7 @@ body{
         /
 
         <span id="totalQuestions">
-            20
+            8
         </span>
 
     </div>
@@ -1190,7 +1190,7 @@ body{
 
         <span id="finalScore">
 
-            0 / 20
+            0 / 8
 
         </span>
 
@@ -1223,9 +1223,9 @@ body{
 
 <script>
 
+
 /* =========================================================
    OPPOSITE PAIRS
-   ONLY VOCABULARY FROM DESCRIBE THINGS
 ========================================================= */
 
 const oppositePairs = [
@@ -1268,36 +1268,6 @@ const oppositePairs = [
     {
         words:["khô","ướt"],
         explanation:"khô means dry. ướt means wet."
-    },
-
-    {
-        words:["mới","cũ"],
-        explanation:"mới means new. cũ means old."
-    },
-
-    {
-        words:["sạch","dơ"],
-        explanation:"sạch means clean. dơ means dirty."
-    },
-
-    {
-        words:["đẹp","xấu"],
-        explanation:"đẹp means beautiful or pretty. xấu means ugly."
-    },
-
-    {
-        words:["trẻ","già"],
-        explanation:"trẻ means young. già means old."
-    },
-
-    {
-        words:["ốm","mập"],
-        explanation:"ốm means thin or skinny. mập means fat or chubby."
-    },
-
-    {
-        words:["nhiều","ít"],
-        explanation:"nhiều means many or much. ít means few or little."
     }
 
 ];
@@ -1307,33 +1277,15 @@ const oppositePairs = [
    CREATE QUESTION DATABASE
 ========================================================= */
 
-const database = [];
+const database = oppositePairs.map(pair => ({
 
+    question:pair.words[0],
 
-oppositePairs.forEach(pair => {
+    answer:pair.words[1],
 
-    database.push({
+    explanation:pair.explanation
 
-        question:pair.words[0],
-
-        answer:pair.words[1],
-
-        explanation:pair.explanation
-
-    });
-
-
-    database.push({
-
-        question:pair.words[1],
-
-        answer:pair.words[0],
-
-        explanation:pair.explanation
-
-    });
-
-});
+}));
 
 
 /* =========================================================

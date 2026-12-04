@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Vietnamese Listening Test 1</title>
+
+    <!-- Inter font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* ============================================================
+           BASE VARIABLES
+        ============================================================ */
+
+        :root {
+            --color-brand: #3A6EA5;        /* academic blue */
+            --color-accent: #2F5D8A;
+
+            --bg-page: #e5e5e5;            /* soft grey */
+            --bg-card: #f2f2f2;            /* light grey */
+            --bg-soft: #e9eef3;            /* soft blue-grey */
+            --bg-soft-alt: #e0e0e0;
+
+            --text-main: #1a1a1a;
+            --text-soft: #555;
+            --text-muted: #666;
+
+            --border-light: #cccccc;
+            --border-soft: #bfcad6;
+
+            --shadow-soft: 0 2px 6px rgba(0,0,0,0.05);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.08);
+
+            --correct-bg: #dfeee6;
+            --correct-border: #b3d8c3;
+            --correct-text: #0f9d58;
+
+            --wrong-bg: #f8e3e6;
+            --wrong-border: #e9b8c0;
+            --wrong-text: #d93025;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #121212;
+                --bg-card: #1e1e1e;
+                --bg-soft: #1f2933;
+                --bg-soft-alt: #1a1a1a;
+
+                --text-main: #e6e6e6;
+                --text-soft: #bbbbbb;
+                --text-muted: #999;
+
+                --border-light: #333;
+                --border-soft: #3b4a5c;
+
+                --shadow-soft: 0 2px 8px rgba(0,0,0,0.5);
+                --shadow-medium: 0 4px 14px rgba(0,0,0,0.6);
+
+                --correct-bg: #1f3326;
+                --correct-border: #2f5a41;
+                --correct-text: #5cd68a;
+
+                --wrong-bg: #3a1f22;
+                --wrong-border: #6b2f38;
+                --wrong-text: #ff7a8a;
+            }
+        }
+
+        /* ============================================================
+           GLOBAL
+        ============================================================ */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        .test-card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-medium);
+            padding: 48px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--color-brand);
+        }
+
+        /* ============================================================
+           TITLES
+        ============================================================ */
+
+        .test-title,
+        .section-title,
+        .result-title,
+        .review-title,
+        .review-section-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .test-title {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .section-title {
+            margin: 0 0 6px;
+            font-size: 24px;
+        }
+
+        .section-subtitle {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 15px;
+        }
+
+        /* ============================================================
+           PREP
+        ============================================================ */
+
+        .prep-screen {
+            display: block;
+        }
+
+        .prep-header {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .prep-description {
+            margin-top: 6px;
+            color: var(--text-soft);
+            font-size: 15px;
+        }
+
+        .prep-list {
+            margin: 0 0 32px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .prep-item {
+            display: flex;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .prep-item:last-child {
+            border-bottom: none;
+        }
+
+        .prep-bullet {
+            flex: 0 0 8px;
+            width: 8px;
+            height: 8px;
+            margin-top: 10px;
+            border-radius: 50%;
+            background: var(--color-brand);
+        }
+
+        .prep-item strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .prep-item span {
+            display: block;
+            color: var(--text-soft);
+            font-size: 14px;
+        }
+
+        .start-test-wrapper {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 14px 26px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .primary-button,
+        .submit-button {
+            background: var(--color-brand);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(58,110,165,0.25);
+        }
+
+        .primary-button:hover,
+        .submit-button:hover {
+            background: var(--color-accent);
+        }
+
+        .secondary-button {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+        }
+
+        .secondary-button:hover {
+            background: var(--bg-soft);
+            border-color: var(--color-brand);
+            color: var(--color-brand);
+        }
+
+        /* ============================================================
+           TEST SCREEN
+        ============================================================ */
+
+        .test-screen {
+            display: none;
+        }
+
+        .test-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-card);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .test-header-left {
+            flex: 1;
+        }
+
+        .timer-box {
+            min-width: 140px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--bg-soft);
+            color: var(--color-brand);
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(58,110,165,0.15);
+        }
+
+        .timer-label {
+            display: block;
+            color: var(--text-soft);
+            font-size: 12px;
+        }
+
+        .timer {
+            display: block;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .timer.warning {
+            color: var(--wrong-text);
+        }
+
+        /* ============================================================
+           PROGRESS
+        ============================================================ */
+
+        .progress-area {
+            margin-bottom: 32px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+            color: var(--text-soft);
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: var(--border-light);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--color-brand);
+            transition: width 0.25s ease;
+        }
+
+        /* ============================================================
+           AUDIO (STICKY)
+        ============================================================ */
+
+        .audio-section {
+            position: sticky;
+            top: 80px; /* below header */
+            z-index: 90;
+            margin: 0 0 24px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+        }
+
+        .audio-label {
+            margin-bottom: 10px;
+            color: var(--color-brand);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        audio {
+            display: block;
+            width: 100%;
+            accent-color: var(--color-brand);
+        }
+
+        /* ============================================================
+           QUESTIONS
+        ============================================================ */
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .question {
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+            scroll-margin-top: 120px;
+        }
+
+        .question-number {
+            display: inline-block;
+            margin-bottom: 7px;
+            color: var(--color-brand);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            margin: 0 0 18px;
+            color: var(--text-main);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+            transition: all 0.15s ease;
+            background: var(--bg-card);
+        }
+
+        .option:hover {
+            background: var(--bg-soft-alt);
+            border-color: var(--color-brand);
+        }
+
+        .option input {
+            margin-top: 5px;
+            accent-color: var(--color-brand);
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        /* ============================================================
+           NAVIGATION
+        ============================================================ */
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ============================================================
+           QUESTION NAVIGATOR
+        ============================================================ */
+
+        .question-navigator {
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .navigator-title {
+            margin: 0 0 12px;
+            color: var(--text-soft);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .navigator-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .navigator-button {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--text-soft);
+            border: 1px solid var(--border-light);
+            font-size: 14px;
+            transition: all 0.15s ease;
+        }
+
+        .navigator-button:hover {
+            background: var(--bg-soft);
+            border-color: var(--color-brand);
+            color: var(--color-brand);
+        }
+
+        .navigator-button.answered {
+            background: var(--color-brand);
+            border-color: var(--color-brand);
+            color: #ffffff;
+        }
+
+        .navigator-button.section-question {
+            box-shadow: inset 0 0 0 2px var(--color-brand);
+        }
+
+        /* ============================================================
+           RESULT
+        ============================================================ */
+
+        .result-screen {
+            display: none;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .result-title {
+            margin: 0 0 6px;
+            font-size: 34px;
+        }
+
+        .result-score {
+            margin: 24px 0 14px;
+            font-size: 56px;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--color-brand);
+        }
+
+        .result-summary {
+            color: var(--text-soft);
+            font-size: 15px;
+        }
+
+        /* ============================================================
+           REVIEW
+        ============================================================ */
+
+        .review-title {
+            margin: 10px 0 24px;
+            font-size: 26px;
+        }
+
+        .review-section {
+            margin-bottom: 32px;
+            padding: 28px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .review-section-header {
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .review-section-title {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .review-audio {
+            margin: 18px 0 26px;
+            padding: 18px;
+            border-radius: 10px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+        }
+
+        .review-script-title {
+            margin: 0 0 12px;
+            color: var(--color-brand);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           SCRIPT TABLE
+        ============================================================ */
+
+        .script-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .script-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .script-table th,
+        .script-table td {
+            padding: 12px 14px;
+            border: 1px solid var(--border-light);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .script-table th {
+            background: var(--bg-soft);
+            color: var(--color-brand);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .script-table td {
+            font-size: 15px;
+        }
+
+        .script-table th:nth-child(1),
+        .script-table td:nth-child(1) {
+            width: 34%;
+        }
+
+        .script-table th:nth-child(2),
+        .script-table td:nth-child(2) {
+            width: 31%;
+        }
+
+        .script-table th:nth-child(3),
+        .script-table td:nth-child(3) {
+            width: 35%;
+        }
+
+        .script-phonetic {
+            color: var(--color-brand);
+            font-style: italic;
+        }
+
+        /* ============================================================
+           PARAGRAPH SCRIPT
+        ============================================================ */
+
+        .script-paragraph {
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .script-paragraph-vietnamese {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .script-paragraph-phonetic {
+            margin: 14px 0 0;
+            color: var(--color-brand);
+            font-size: 15px;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .script-paragraph-english {
+            margin: 14px 0 0;
+            color: var(--text-soft);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+           REVIEW QUESTIONS
+        ============================================================ */
+
+        .review-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 26px;
+        }
+
+        .review-question {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .review-question.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+
+        .review-question.incorrect {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .review-question-title {
+            margin: 0 0 10px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .review-answer-line {
+            margin: 4px 0;
+            font-size: 15px;
+        }
+
+        .answer-correct {
+            color: var(--correct-text);
+            font-weight: 600;
+        }
+
+        .answer-wrong {
+            color: var(--wrong-text);
+            font-weight: 600;
+        }
+
+        .answer-unanswered {
+            color: var(--text-soft);
+            font-style: italic;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+
+        @media (max-width: 700px) {
+
+            .page-wrapper {
+                padding: 24px 14px 60px;
+            }
+
+            .test-card {
+                padding: 28px;
+            }
+
+            .test-title {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .test-header {
+                flex-direction: column;
+                gap: 12px;
+                top: 0;
+            }
+
+            .audio-section {
+                top: 110px;
+            }
+
+            .timer-box {
+                width: 100%;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .navigation-buttons button {
+                width: 100%;
+            }
+
+            .script-table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <a
+        class="back-link"
+        href="../../index.html?page=listening-test"
+    >
+        ← Back
+    </a>
+
+    <div class="test-card">
+
+        <!-- PREP SCREEN -->
+
+        <section
+            id="prepScreen"
+            class="prep-screen"
+        >
+
+            <div class="prep-header">
+
+                <h1 class="test-title">
+                    Vietnamese Listening Test 1
+                </h1>
+
+                <p class="prep-description">
+                    Check the information below before you begin.
+                </p>
+
+            </div>
+
+            <ul class="prep-list">
+
+                <li class="prep-item">
+                    <span class="prep-bullet"></span>
+                    <div>
+                        <strong>Southern Vietnamese audio</strong>
+                        <span>
+                            All audio is recorded in a Southern Vietnamese accent.
+                        </span>
+                    </div>
+                </li>
+
+                <li class="prep-item">
+                    <span class="prep-bullet"></span>
+                    <div>
+                        <strong>Quiet environment</strong>
+                        <span>
+                            Find a quiet place where you can listen clearly.
+                        </span>
+                    </div>
+                </li>
+
+                <li class="prep-item">
+                    <span class="prep-bullet"></span>
+                    <div>
+                        <strong>Manage your time</strong>
+                        <span>
+                            Audio will be played manually. You may listen as needed,
+                            but you must finish the test within the time limit.
+                        </span>
+                    </div>
+                </li>
+
+                <li class="prep-item">
+                    <span class="prep-bullet"></span>
+                    <div>
+                        <strong>Your answers are not saved</strong>
+                        <span>
+                            Your answers will not be saved if you leave the test
+                            before finishing.
+                        </span>
+                    </div>
+                </li>
+
+            </ul>
+
+            <div class="start-test-wrapper">
+                <button
+                    id="startTestButton"
+                    class="primary-button"
+                >
+                    START TEST
+                </button>
+            </div>
+
+        </section>
+
+        <!-- TEST SCREEN -->
+
+        <section
+            id="testScreen"
+            class="test-screen"
+        >
+
+            <div class="test-header">
+
+                <div class="test-header-left">
+                    <h1
+                        id="testTitle"
+                        class="test-title"
+                    >
+                        Vietnamese Listening Test 1
+                    </h1>
+                </div>
+
+                <div class="timer-box">
+                    <span class="timer-label">
+                        TIME LEFT
+                    </span>
+                    <span
+                        id="timer"
+                        class="timer"
+                    >
+                        25:00
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="progress-area">
+
+                <div class="progress-top">
+                    <span id="progressText">
+                        Question 1 of 30
+                    </span>
+                    <span id="sectionProgress">
+                        Part 1
+                    </span>
+                </div>
+
+                <div class="progress-bar">
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                    ></div>
+                </div>
+
+            </div>
+
+            <div id="sectionContainer"></div>
+
+            <div class="navigation-buttons">
+
+                <button
+                    id="previousButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    ← PREVIOUS
+                </button>
+
+                <button
+                    id="nextButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    NEXT →
+                </button>
+
+                <button
+                    id="submitButton"
+                    class="submit-button"
+                    type="button"
+                    style="display:none;"
+                >
+                    SUBMIT TEST
+                </button>
+
+            </div>
+
+            <div class="question-navigator">
+
+                <p class="navigator-title">
+                    QUESTIONS
+                </p>
+
+                <div
+                    id="questionNavigator"
+                    class="navigator-list"
+                ></div>
+
+            </div>
+
+        </section>
+
+        <!-- RESULT SCREEN -->
+
+        <section
+            id="resultScreen"
+            class="result-screen"
+        >
+
+            <div class="result-header">
+
+                <h1 class="result-title">
+                    Test Complete
+                </h1>
+
+                <div
+                    id="resultScore"
+                    class="result-score"
+                >
+                    0 / 30
+                </div>
+
+                <div
+                    id="resultSummary"
+                    class="result-summary"
+                ></div>
+
+            </div>
+
+            <h2 class="review-title">
+                Review
+            </h2>
+
+            <div id="reviewContainer"></div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+/* TEST CONFIG */
+
+const TEST_CONFIG = {
+
+    full: {
+        minutes: 25,
+        start: 1,
+        end: 30
+    },
+
+    part1: {
+        minutes: 10,
+        start: 1,
+        end: 14
+    },
+
+    part2: {
+        minutes: 15,
+        start: 15,
+        end: 30
+    }
+
+};
+
+
+/* URL PART */
+
+const urlParams = new URLSearchParams(
+    window.location.search
+);
+
+const requestedPart =
+    urlParams.get("part") || "full";
+
+const currentPart =
+    TEST_CONFIG[requestedPart]
+        ? requestedPart
+        : "full";
+
+
+/* AUDIO TYPE */
+
+function getAudioType(path) {
+
+    return String(path)
+        .toLowerCase()
+        .endsWith(".wav")
+        ? "audio/wav"
+        : "audio/mpeg";
+
+}
+
+
+/* TEST DATA */
+
+const TEST_SECTIONS = [
+
+    {
+        id: "conversation-1",
+        part: "part1",
+        title: "Conversation 1",
+        audio:
+            "../../audio/listening-test/test-1/conversation-1.mp3",
+
+        script: {
+            type: "table",
+
+            rows: [
+
+                [
+                    "A: Xin chào! Chị tên gì?",
+                    "sin chao! chi ten zee?",
+                    "Hello! What's your name?"
+                ],
+
+                [
+                    "B: Chị tên Nhã. Em tên gì?",
+                    "chi ten Nha. em ten zee?",
+                    "My name is Nhã. What's your name?"
+                ],
+
+                [
+                    "A: Dạ, em tên Phương.",
+                    "ya, em ten Foong",
+                    "My name is Phương."
+                ]
+
+            ]
+
+        },
+
+        questions: [
+
+            {
+                number: 1,
+                text: "What is the woman's name?",
+                options: [
+                    "Phương",
+                    "Nhã",
+                    "Mary",
+                    "Ben"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 2,
+                text: "What does the woman ask?",
+                options: [
+                    "Where are you?",
+                    "What's your name?",
+                    "How are you?",
+                    "What do you do?"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 3,
+                text: "What is the other person's name?",
+                options: [
+                    "Nhã",
+                    "Mary",
+                    "Phương",
+                    "Ben"
+                ],
+                answer: 2
+            }
+
+        ]
+
+    },
+
+    {
+        id: "conversation-2",
+        part: "part1",
+        title: "Conversation 2",
+        audio:
+            "../../audio/listening-test/test-1/conversation-2.mp3",
+
+        script: {
+            type: "table",
+
+            rows: [
+
+                [
+                    "A: Chào Mary!",
+                    "chao Mary!",
+                    "Hi, Mary!"
+                ],
+
+                [
+                    "B: Chào anh Ben!",
+                    "chao anh Ben!",
+                    "Hi, Ben!"
+                ],
+
+                [
+                    "A: Em khỏe không?",
+                    "em kwe khong?",
+                    "How are you?"
+                ],
+
+                [
+                    "B: Dạ khỏe. Anh khỏe không?",
+                    "ya kwe. anh kwe khong?",
+                    "I'm fine. How are you?"
+                ],
+
+                [
+                    "A: Khỏe. Buổi sáng hôm nay em có đi học không?",
+                    "kwe. booi sang hom nay em ko dee hok khong?",
+                    "I'm fine. Did you go to school this morning?"
+                ],
+
+                [
+                    "B: Dạ không. Buổi sáng hôm nay em ở nhà.",
+                    "ya khong. booi sang hom nay em uh nya",
+                    "No. I stayed at home this morning."
+                ]
+
+            ]
+
+        },
+
+        questions: [
+
+            {
+                number: 4,
+                text: "Who is Mary talking to?",
+                options: [
+                    "Ben",
+                    "Nhã",
+                    "Phương",
+                    "Her mother"
+                ],
+                answer: 0
+            },
+
+            {
+                number: 5,
+                text: "How does Mary say she is?",
+                options: [
+                    "Not well",
+                    "Fine",
+                    "Tired",
+                    "Busy"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 6,
+                text: "Where was Mary this morning?",
+                options: [
+                    "At school",
+                    "At work",
+                    "At home",
+                    "At the park"
+                ],
+                answer: 2
+            }
+
+        ]
+
+    },
+
+    {
+        id: "conversation-3",
+        part: "part1",
+        title: "Conversation 3",
+        audio:
+            "../../audio/listening-test/test-1/conversation-3.wav",
+
+        script: {
+            type: "table",
+
+            rows: [
+
+                [
+                    "A: Chào mẹ!",
+                    "chao meh!",
+                    "Hi, Mom!"
+                ],
+
+                [
+                    "B: Chào con!",
+                    "chao kon!",
+                    "Hi, dear!"
+                ],
+
+                [
+                    "A: Mẹ ở đâu?",
+                    "meh uh dau?",
+                    "Where are you, Mom?"
+                ],
+
+                [
+                    "B: Mẹ ở công viên. Con ở đâu?",
+                    "meh uh kong vyen. kon uh dau?",
+                    "I'm at the park. Where are you?"
+                ],
+
+                [
+                    "A: Dạ con ở nhà. Mẹ làm cái gì?",
+                    "ya kon uh nya. meh lam kai zee?",
+                    "I'm at home. What are you doing?"
+                ],
+
+                [
+                    "B: Mẹ tập thể dục. Con làm cái gì?",
+                    "meh tap teh zook. kon lam kai zee?",
+                    "I'm exercising. What are you doing?"
+                ],
+
+                [
+                    "A: Dạ con xem phim.",
+                    "ya kon sem fim",
+                    "I'm watching a movie."
+                ],
+
+                [
+                    "B: Buổi chiều hôm nay con có đi chơi không?",
+                    "booi chiew hom nay kon ko dee choy khong?",
+                    "Are you going out this afternoon?"
+                ],
+
+                [
+                    "A: Dạ có, con đi chơi và ăn tối ở nhà hàng.",
+                    "ya ko, kon dee choy va an toy uh nya hang",
+                    "Yes. I'm going out and having dinner at a restaurant."
+                ]
+
+            ]
+
+        },
+
+        questions: [
+
+            {
+                number: 7,
+                text: "Where is the mother?",
+                options: [
+                    "At home",
+                    "At the park",
+                    "At school",
+                    "At a restaurant"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 8,
+                text: "Where is the child?",
+                options: [
+                    "At home",
+                    "At the park",
+                    "At school",
+                    "At a restaurant"
+                ],
+                answer: 0
+            },
+
+            {
+                number: 9,
+                text: "What is the mother doing?",
+                options: [
+                    "Watching a movie",
+                    "Exercising",
+                    "Eating dinner",
+                    "Drinking coffee"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 10,
+                text: "What will the child do?",
+                options: [
+                    "Stay home",
+                    "Go out and eat dinner",
+                    "Go to school",
+                    "Exercise"
+                ],
+                answer: 1
+            }
+
+        ]
+
+    },
+
+    {
+        id: "conversation-4",
+        part: "part1",
+        title: "Conversation 4",
+        audio:
+            "../../audio/listening-test/test-1/conversation-4.wav",
+
+        script: {
+            type: "table",
+
+            rows: [
+
+                [
+                    "A: Chào em! Thứ bảy em làm cái gì?",
+                    "Chao em! Took bay em lam kai zee?",
+                    "Hi! What do you do on Saturday?"
+                ],
+
+                [
+                    "B: Dạ buổi sáng thứ bảy em đi uống cà phê với bạn.",
+                    "Ya boo-ee sang took bay em dee uong ka fay voi ban.",
+                    "Yes. On Saturday morning, I go drink coffee with my friend."
+                ],
+
+                [
+                    "A: Em uống cái gì?",
+                    "Em uong kai zee?",
+                    "What do you drink?"
+                ],
+
+                [
+                    "B: Em uống trà sữa. Bạn của em uống cà phê.",
+                    "Em uong cha sưa. Ban koo-ah em uong ka fay.",
+                    "I drink milk tea. My friend drinks coffee."
+                ],
+
+                [
+                    "A: Buổi chiều em có đi đâu không?",
+                    "Boo-ee chee-oo em kaw dee dow khong?",
+                    "Do you go anywhere in the afternoon?"
+                ],
+
+                [
+                    "B: Dạ có. Em đi siêu thị mua trái cây.",
+                    "Ya kaw. Em dee see-oo thi mua chai kay.",
+                    "Yes. I go to the supermarket to buy fruit."
+                ],
+
+                [
+                    "A: Em mua cái gì?",
+                    "Em mua kai zee?",
+                    "What do you buy?"
+                ],
+
+                [
+                    "B: Em mua trái táo và trái cam. Buổi tối em ở nhà xem phim.",
+                    "Em mua chai tao va chai kam. Boo-ee toy em uh nya sem fim.",
+                    "I buy apples and oranges. In the evening, I stay home and watch a movie."
+                ]
+
+            ]
+
+        },
+
+        questions: [
+
+            {
+                number: 11,
+                text: "What does the person drink?",
+                options: [
+                    "Coffee",
+                    "Milk tea",
+                    "Water",
+                    "Juice"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 12,
+                text: "What does the friend drink?",
+                options: [
+                    "Milk tea",
+                    "Coffee",
+                    "Water",
+                    "Juice"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 13,
+                text: "Where does the person go in the afternoon?",
+                options: [
+                    "The supermarket",
+                    "The restaurant",
+                    "The park",
+                    "The school"
+                ],
+                answer: 0
+            },
+
+            {
+                number: 14,
+                text: "What does the person buy?",
+                options: [
+                    "Apples and oranges",
+                    "Milk tea and coffee",
+                    "Chicken and beef",
+                    "Bananas and mangoes"
+                ],
+                answer: 0
+            }
+
+        ]
+
+    },
+
+    {
+        id: "paragraph-1",
+        part: "part2",
+        title: "Paragraph 1",
+        audio:
+            "../../audio/listening-test/test-1/paragraph-1.wav",
+
+        script: {
+            type: "paragraph",
+
+            vietnamese:
+                "Hôm nay là thứ tư. Buổi sáng, tôi và ba đi siêu thị. Trái táo, trái chuối và trái cam ở trong bếp. Trái cam ở giữa trái táo và trái chuối. Tôi thích ăn trái cam và không thích ăn trái chuối. Ba thích gà và bò. Buổi chiều, tôi tập bóng rổ ở trường. Buổi tối, tôi uống một ly trà sữa và ăn hai trái táo. Tôi no. Ngày mai là thứ năm, tôi không đi học. Tôi ở nhà. Tôi vui!",
+
+            phonetic:
+                "Hom nay la thuh too. Boo-ee sang, toy va ba dee syoo tee. chai tao, chai choo-ee va chai kam uh chong bep. Chai kam uh yu-ah chai tao va chai choo-ee. Toy thik chai kam nhung khong thik chai choo-ee. Ba thik ga va bo. Boo-ee cheeu, toy tap bong roh uh troong. Boo-ee toy, toy oong mot lee cha soo-ah va an hai chai tao. Toy no. Ngay mai la thuh name, toy khong dee hok. Toy uh nya. Toy voo-ee!",
+
+            english:
+                "Today is Wednesday. In the morning, my father and I go to the supermarket. Apple, banana, and orange are in the kitchen. The orange is between the apple and the banana. I like oranges but I don't like bananas. My father likes chicken and beef. In the afternoon, I play basketball at school. In the evening, I drink a cup of milk tea and eat two apples. I am full. Tomorrow is Thursday, so I don't go to school. I stay at home. I am happy!"
+
+        },
+
+        questions: [
+
+            {
+                number: 15,
+                text: "What day is today?",
+                options: [
+                    "Tuesday",
+                    "Thursday",
+                    "Wednesday",
+                    "Friday"
+                ],
+                answer: 2
+            },
+
+            {
+                number: 16,
+                text: "Who goes to the supermarket in the morning?",
+                options: [
+                    "The speaker and mother",
+                    "The speaker and father",
+                    "The speaker and friend",
+                    "The father and mother"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 17,
+                text: "Where are the apple, banana, and orange?",
+                options: [
+                    "At school",
+                    "At the supermarket",
+                    "In the kitchen",
+                    "At home"
+                ],
+                answer: 2
+            },
+
+            {
+                number: 18,
+                text: "What fruit does the speaker like?",
+                options: [
+                    "Banana",
+                    "Orange",
+                    "Apple",
+                    "Mango"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 19,
+                text: "What fruit does the speaker NOT like?",
+                options: [
+                    "Banana",
+                    "Orange",
+                    "Apple",
+                    "Mango"
+                ],
+                answer: 0
+            },
+
+            {
+                number: 20,
+                text: "What does the father like?",
+                options: [
+                    "Fruit",
+                    "Rice and fish",
+                    "Chicken and beef",
+                    "Milk tea"
+                ],
+                answer: 2
+            },
+
+            {
+                number: 21,
+                text: "What does the speaker do in the afternoon?",
+                options: [
+                    "Goes shopping",
+                    "Plays basketball",
+                    "Watches a movie",
+                    "Drinks milk tea"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 22,
+                text: "What does the speaker do tomorrow?",
+                options: [
+                    "Stays home",
+                    "Goes to school",
+                    "Goes shopping",
+                    "Plays basketball"
+                ],
+                answer: 0
+            }
+
+        ]
+
+    },
+
+    {
+        id: "paragraph-2",
+        part: "part2",
+        title: "Paragraph 2",
+        audio:
+            "../../audio/listening-test/test-1/paragraph-2.wav",
+
+        script: {
+            type: "paragraph",
+
+            vietnamese:
+                "Buổi sáng chủ nhật đó, anh đi chơi ở công viên này. Buổi trưa, anh ăn ở quán ABC. Quán này ở phía sau công viên. Anh ăn bánh mì heo và uống cà phê nóng. Bánh mì heo đó đỉnh! Buổi chiều, anh đi siêu thị. Anh thích trái xoài, trái bơ, bò và gà, ghét ăn cà rốt và xà lách. Buổi tối, trời lạnh, anh xem phim ở trên giường và đi ngủ.",
+
+            phonetic:
+                "Boo-ee sang choo nyat daw, John dee choy uh kong veen nai. Boo-ee chư-a, John an uh kwan ABC. Kwan nai uh fee-ah sau kong veen. John an banh mee heo va uong ka fay nong. Banh mee heo daw ding! Boo-ee chee-oo, John dee see-oo thi. John tick chai xoai, chai baw, baw va ga, ghet an ka rut va sa lak. Boo-ee toy, choy lanh, John sem fim uh tren zuong va dee ngoo.",
+            
+            english:
+                "That Sunday morning, John went to the park. At noon, John ate at ABC restaurant. This restaurant is behind the park. John ate pork bánh mì and drank hot coffee. That pork bánh mì was amazing! In the afternoon, John went to the supermarket. John likes mangoes, avocados, beef, and chicken, and hates eating carrots and lettuce. In the evening, it was cold, so John watched a movie in bed and went to sleep."
+        },
+
+        questions: [
+
+            {
+                number: 23,
+                text: "Where does the man go on Sunday morning?",
+                options: [
+                    "The park",
+                    "The supermarket",
+                    "The restaurant",
+                    "School"
+                ],
+                answer: 0
+            },
+
+            {
+                number: 24,
+                text: "Where is ABC restaurant?",
+                options: [
+                    "In front of the park",
+                    "Next to the park",
+                    "Behind the park",
+                    "Inside the park"
+                ],
+                answer: 2
+            },
+
+            {
+                number: 25,
+                text: "What does he eat at the restaurant?",
+                options: [
+                    "Chicken",
+                    "Pork bánh mì",
+                    "Beef",
+                    "Fruit"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 26,
+                text: "What does he drink?",
+                options: [
+                    "Milk tea",
+                    "Hot coffee",
+                    "Water",
+                    "Juice"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 27,
+                text: "What does he like?",
+                options: [
+                    "Carrots and lettuce",
+                    "Bananas and oranges",
+                    "Mangoes, avocados, beef, and chicken",
+                    "Only fruit"
+                ],
+                answer: 2
+            },
+
+            {
+                number: 28,
+                text: "What does he dislike?",
+                options: [
+                    "Carrots and lettuce",
+                    "Beef and chicken",
+                    "Mangoes and avocados",
+                    "Pork bánh mì"
+                ],
+                answer: 0
+            },
+
+            {
+                number: 29,
+                text: "What is the weather like in the evening?",
+                options: [
+                    "Hot",
+                    "Cold",
+                    "Rainy",
+                    "Sunny"
+                ],
+                answer: 1
+            },
+
+            {
+                number: 30,
+                text: "What does he do in the evening?",
+                options: [
+                    "Watches a movie and goes to sleep",
+                    "Goes to the supermarket",
+                    "Eats bánh mì",
+                    "Goes to the park"
+                ],
+                answer: 0
+            }
+
+        ]
+
+    }
+
+];
+
+
+/* STATE */
+
+let currentSectionIndex = 0;
+
+let selectedAnswers = {};
+
+let timerSeconds =
+    TEST_CONFIG[currentPart].minutes * 60;
+
+let timerInterval = null;
+
+let submitted = false;
+
+
+/* DOM */
+
+const prepScreen =
+    document.getElementById("prepScreen");
+
+const testScreen =
+    document.getElementById("testScreen");
+
+const resultScreen =
+    document.getElementById("resultScreen");
+
+const startTestButton =
+    document.getElementById("startTestButton");
+
+const timerElement =
+    document.getElementById("timer");
+
+const sectionContainer =
+    document.getElementById("sectionContainer");
+
+const previousButton =
+    document.getElementById("previousButton");
+
+const nextButton =
+    document.getElementById("nextButton");
+
+const submitButton =
+    document.getElementById("submitButton");
+
+const questionNavigator =
+    document.getElementById("questionNavigator");
+
+const progressText =
+    document.getElementById("progressText");
+
+const sectionProgress =
+    document.getElementById("sectionProgress");
+
+const progressFill =
+    document.getElementById("progressFill");
+
+const resultScore =
+    document.getElementById("resultScore");
+
+const resultSummary =
+    document.getElementById("resultSummary");
+
+const reviewContainer =
+    document.getElementById("reviewContainer");
+
+
+/* ESCAPE HTML */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* ACTIVE SECTIONS */
+
+function getActiveSections() {
+
+    if (currentPart === "part1") {
+
+        return TEST_SECTIONS.filter(
+            section => section.part === "part1"
+        );
+
+    }
+
+    if (currentPart === "part2") {
+
+        return TEST_SECTIONS.filter(
+            section => section.part === "part2"
+        );
+
+    }
+
+    return TEST_SECTIONS;
+
+}
+
+
+/* ACTIVE QUESTIONS */
+
+function getActiveQuestions() {
+
+    const sections =
+        getActiveSections();
+
+    return sections.flatMap(
+        section => section.questions
+    );
+
+}
+
+
+/* FIND SECTION BY QUESTION */
+
+function findSectionIndexByQuestion(
+    questionNumber
+) {
+
+    const sections =
+        getActiveSections();
+
+    return sections.findIndex(
+        section =>
+            section.questions.some(
+                question =>
+                    question.number === questionNumber
+            )
+    );
+
+}
+
+
+/* TIME */
+
+function formatTime(seconds) {
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const remainingSeconds =
+        seconds % 60;
+
+    return (
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0")
+    );
+
+}
+
+
+function updateTimer() {
+
+    timerElement.textContent =
+        formatTime(timerSeconds);
+
+    if (timerSeconds <= 60) {
+
+        timerElement.classList.add(
+            "warning"
+        );
+
+    } else {
+
+        timerElement.classList.remove(
+            "warning"
+        );
+
+    }
+
+}
+
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval =
+        setInterval(() => {
+
+            timerSeconds--;
+
+            updateTimer();
+
+            if (timerSeconds <= 0) {
+
+                clearInterval(
+                    timerInterval
+                );
+
+                submitTest(true);
+
+            }
+
+        }, 1000);
+
+}
+
+
+/* RENDER QUESTION */
+
+function renderQuestion(question) {
+
+    const selected =
+        selectedAnswers[question.number];
+
+    return `
+
+        <div
+            class="question"
+            id="question-${question.number}"
+        >
+
+            <span class="question-number">
+                Question ${question.number}
+            </span>
+
+            <p class="question-text">
+                ${escapeHtml(question.text)}
+            </p>
+
+            <div class="options">
+
+                ${question.options.map(
+                    (option, index) => `
+
+                        <label class="option">
+
+                            <input
+                                type="radio"
+                                name="question-${question.number}"
+                                value="${index}"
+                                ${
+                                    selected === index
+                                        ? "checked"
+                                        : ""
+                                }
+                            >
+
+                            <span class="option-text">
+                                ${escapeHtml(option)}
+                            </span>
+
+                        </label>
+
+                    `
+                ).join("")}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* RENDER CURRENT SECTION */
+
+function renderCurrentSection() {
+
+    const sections =
+        getActiveSections();
+
+    const section =
+        sections[currentSectionIndex];
+
+    if (!section) {
+        return;
+    }
+
+    sectionContainer.innerHTML = `
+
+        <div>
+
+            <h2 class="section-title">
+                ${escapeHtml(section.title)}
+            </h2>
+
+            <p class="section-subtitle">
+                Listen to the audio and answer the questions.
+            </p>
+
+        </div>
+
+
+        <div class="audio-section">
+
+            <p class="audio-label">
+                AUDIO
+            </p>
+
+            <audio
+                controls
+                preload="metadata"
+                controlsList="nodownload"
+                oncontextmenu="return false;"
+            >
+
+                <source
+                    src="${escapeHtml(section.audio)}"
+                    type="${getAudioType(section.audio)}"
+                >
+
+                Your browser does not support
+                the audio element.
+
+            </audio>
+
+        </div>
+
+
+        <div class="question-list">
+
+            ${section.questions
+                .map(renderQuestion)
+                .join("")}
+
+        </div>
+
+    `;
+
+    attachAnswerListeners();
+
+    updateNavigation();
+
+    updateProgress();
+
+    updateQuestionNavigator();
+
+}
+
+
+/* ANSWER LISTENERS */
+
+function attachAnswerListeners() {
+
+    const inputs =
+        sectionContainer.querySelectorAll(
+            'input[type="radio"]'
+        );
+
+    inputs.forEach(input => {
+
+        input.addEventListener(
+            "change",
+            () => {
+
+                const questionNumber =
+                    Number(
+                        input.name.replace(
+                            "question-",
+                            ""
+                        )
+                    );
+
+                selectedAnswers[
+                    questionNumber
+                ] = Number(input.value);
+
+                updateQuestionNavigator();
+
+            }
+        );
+
+    });
+
+}
+
+
+/* NAVIGATION */
+
+function updateNavigation() {
+
+    const sections =
+        getActiveSections();
+
+    const isFirst =
+        currentSectionIndex === 0;
+
+    const isLast =
+        currentSectionIndex ===
+        sections.length - 1;
+
+    previousButton.disabled =
+        isFirst;
+
+    previousButton.style.opacity =
+        isFirst ? "0.5" : "1";
+
+    nextButton.style.display =
+        isLast ? "none" : "inline-block";
+
+    submitButton.style.display =
+        isLast ? "inline-block" : "none";
+
+}
+
+
+/* PROGRESS */
+
+function updateProgress() {
+
+    const activeQuestions =
+        getActiveQuestions();
+
+    const section =
+        getActiveSections()[
+            currentSectionIndex
+        ];
+
+    const currentQuestion =
+        section.questions[0].number;
+
+    const total =
+        activeQuestions.length;
+
+    let position =
+        activeQuestions.findIndex(
+            question =>
+                question.number ===
+                currentQuestion
+        );
+
+    if (position < 0) {
+        position = 0;
+    }
+
+    progressText.textContent =
+        `Question ${currentQuestion} of ${total}`;
+
+    sectionProgress.textContent =
+        section.part === "part1"
+            ? "Part 1"
+            : "Part 2";
+
+    const progress =
+        (position / total) * 100;
+
+    progressFill.style.width =
+        `${progress}%`;
+
+}
+
+
+/* QUESTION NAVIGATOR */
+
+function updateQuestionNavigator() {
+
+    const activeQuestions =
+        getActiveQuestions();
+
+    const currentSection =
+        getActiveSections()[
+            currentSectionIndex
+        ];
+
+    questionNavigator.innerHTML =
+        activeQuestions
+            .map(question => {
+
+                const answered =
+                    selectedAnswers[
+                        question.number
+                    ] !== undefined;
+
+                const currentSectionQuestion =
+                    currentSection.questions.some(
+                        item =>
+                            item.number ===
+                            question.number
+                    );
+
+                return `
+
+                    <button
+                        type="button"
+                        class="
+                            navigator-button
+                            ${answered ? "answered" : ""}
+                            ${
+                                currentSectionQuestion
+                                    ? "section-question"
+                                    : ""
+                            }
+                        "
+                        data-question="${question.number}"
+                    >
+                        ${question.number}
+                    </button>
+
+                `;
+
+            })
+            .join("");
+
+
+    questionNavigator
+        .querySelectorAll(
+            ".navigator-button"
+        )
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    const questionNumber =
+                        Number(
+                            button.dataset.question
+                        );
+
+                    const sectionIndex =
+                        findSectionIndexByQuestion(
+                            questionNumber
+                        );
+
+                    if (
+                        sectionIndex >= 0
+                    ) {
+
+                        currentSectionIndex =
+                            sectionIndex;
+
+                        renderCurrentSection();
+
+                        window.scrollTo({
+                            top: 0,
+                            behavior: "smooth"
+                        });
+
+                    }
+
+                }
+            );
+
+        });
+
+}
+
+
+/* NEXT */
+
+nextButton.addEventListener(
+    "click",
+    () => {
+
+        const sections =
+            getActiveSections();
+
+        if (
+            currentSectionIndex <
+            sections.length - 1
+        ) {
+
+            currentSectionIndex++;
+
+            renderCurrentSection();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+    }
+);
+
+
+/* PREVIOUS */
+
+previousButton.addEventListener(
+    "click",
+    () => {
+
+        if (
+            currentSectionIndex > 0
+        ) {
+
+            currentSectionIndex--;
+
+            renderCurrentSection();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+    }
+);
+
+
+/* SCORE */
+
+function calculateScore() {
+
+    const activeQuestions =
+        getActiveQuestions();
+
+    let correct = 0;
+
+    activeQuestions.forEach(
+        question => {
+
+            if (
+                selectedAnswers[
+                    question.number
+                ] === question.answer
+            ) {
+
+                correct++;
+
+            }
+
+        }
+    );
+
+    return {
+        correct,
+        total: activeQuestions.length
+    };
+
+}
+
+
+/* SUBMIT */
+
+function submitTest(timeUp = false) {
+
+    if (submitted) {
+        return;
+    }
+
+    submitted = true;
+
+    clearInterval(timerInterval);
+
+    const score =
+        calculateScore();
+
+    resultScore.textContent =
+        `${score.correct} / ${score.total}`;
+
+    const percentage =
+        Math.round(
+            (score.correct /
+                score.total) * 100
+        );
+
+    resultSummary.textContent =
+        timeUp
+            ? `Time is up. You scored ${percentage}%.`
+            : `You scored ${percentage}%.`;
+
+    testScreen.style.display =
+        "none";
+
+    prepScreen.style.display =
+        "none";
+
+    resultScreen.style.display =
+        "block";
+
+    renderReview();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* SUBMIT BUTTON */
+
+submitButton.addEventListener(
+    "click",
+    () => {
+
+        const unanswered =
+            getActiveQuestions()
+                .filter(
+                    question =>
+                        selectedAnswers[
+                            question.number
+                        ] === undefined
+                );
+
+        if (unanswered.length > 0) {
+
+            const confirmSubmit =
+                window.confirm(
+                    `You have ${unanswered.length} unanswered question${
+                        unanswered.length === 1
+                            ? ""
+                            : "s"
+                    }. Submit anyway?`
+                );
+
+            if (!confirmSubmit) {
+                return;
+            }
+
+        }
+
+        submitTest(false);
+
+    }
+);
+
+
+/* ANSWER TEXT */
+
+function getAnswerText(
+    question,
+    answerIndex
+) {
+
+    if (
+        answerIndex === undefined ||
+        answerIndex === null
+    ) {
+
+        return "Not answered";
+
+    }
+
+    return (
+        question.options[
+            answerIndex
+        ] || "Not answered"
+    );
+
+}
+
+
+/* SCRIPT TABLE */
+
+function renderScriptTable(
+    script
+) {
+
+    return `
+
+        <div class="script-table-wrapper">
+
+            <table class="script-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Vietnamese
+                        </th>
+
+                        <th>
+                            Pronunciation
+                        </th>
+
+                        <th>
+                            English
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${script.rows.map(
+                        row => `
+
+                            <tr>
+
+                                <td>
+                                    ${escapeHtml(row[0])}
+                                </td>
+
+                                <td class="script-phonetic">
+                                    ${escapeHtml(row[1])}
+                                </td>
+
+                                <td>
+                                    ${escapeHtml(row[2])}
+                                </td>
+
+                            </tr>
+
+                        `
+                    ).join("")}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    `;
+
+}
+
+
+/* PARAGRAPH SCRIPT */
+
+function renderParagraphScript(
+    script
+) {
+
+    return `
+
+        <div class="script-paragraph">
+
+            <p class="script-paragraph-vietnamese">
+                ${escapeHtml(
+                    script.vietnamese
+                )}
+            </p>
+
+            <p class="script-paragraph-phonetic">
+                ${escapeHtml(
+                    script.phonetic
+                )}
+            </p>
+
+            <p class="script-paragraph-english">
+                ${escapeHtml(
+                    script.english
+                )}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* REVIEW */
+
+function renderReview() {
+
+    const activeSections =
+        getActiveSections();
+
+    reviewContainer.innerHTML =
+        activeSections
+            .map(section => {
+
+                const questionsHtml =
+                    section.questions
+                        .map(question => {
+
+                            const userAnswer =
+                                selectedAnswers[
+                                    question.number
+                                ];
+
+                            const isCorrect =
+                                userAnswer ===
+                                question.answer;
+
+                            const userAnswerText =
+                                getAnswerText(
+                                    question,
+                                    userAnswer
+                                );
+
+                            const correctAnswerText =
+                                getAnswerText(
+                                    question,
+                                    question.answer
+                                );
+
+                            return `
+
+                                <div
+                                    class="
+                                        review-question
+                                        ${
+                                            isCorrect
+                                                ? "correct"
+                                                : "incorrect"
+                                        }
+                                    "
+                                >
+
+                                    <p class="review-question-title">
+
+                                        Q${question.number}.
+                                        ${escapeHtml(
+                                            question.text
+                                        )}
+
+                                    </p>
+
+
+                                    <p class="review-answer-line">
+
+                                        Your answer:
+
+                                        <span
+                                            class="${
+                                                userAnswer ===
+                                                undefined
+                                                    ? "answer-unanswered"
+                                                    : isCorrect
+                                                        ? "answer-correct"
+                                                        : "answer-wrong"
+                                            }"
+                                        >
+                                            ${escapeHtml(
+                                                userAnswerText
+                                            )}
+                                        </span>
+
+                                    </p>
+
+
+                                    ${
+                                        !isCorrect
+                                            ? `
+
+                                                <p class="review-answer-line">
+
+                                                    Correct answer:
+
+                                                    <span class="answer-correct">
+                                                        ${escapeHtml(
+                                                            correctAnswerText
+                                                        )}
+                                                    </span>
+
+                                                </p>
+
+                                            `
+                                            : ""
+                                    }
+
+                                </div>
+
+                            `;
+
+                        })
+                        .join("");
+
+
+                const scriptHtml =
+                    section.script.type === "table"
+                        ? renderScriptTable(
+                            section.script
+                        )
+                        : renderParagraphScript(
+                            section.script
+                        );
+
+
+                return `
+
+                    <div class="review-section">
+
+                        <div class="review-section-header">
+
+                            <h3 class="review-section-title">
+
+                                ${escapeHtml(
+                                    section.title
+                                )}
+
+                            </h3>
+
+                        </div>
+
+
+                        <div class="review-audio">
+
+                            <p class="audio-label">
+                                AUDIO
+                            </p>
+
+                            <audio
+                                controls
+                                preload="none"
+                                controlsList="nodownload"
+                                oncontextmenu="return false;"
+                            >
+
+                                <source
+                                    src="${escapeHtml(
+                                        section.audio
+                                    )}"
+                                    type="${getAudioType(
+                                        section.audio
+                                    )}"
+                                >
+
+                                Your browser does not
+                                support the audio element.
+
+                            </audio>
+
+                        </div>
+
+
+                        <p class="review-script-title">
+                            SCRIPT
+                        </p>
+
+                        ${scriptHtml}
+
+
+                        <div class="review-questions">
+
+                            ${questionsHtml}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            })
+            .join("");
+
+}
+
+
+/* START TEST */
+
+startTestButton.addEventListener(
+    "click",
+    () => {
+
+        prepScreen.style.display =
+            "none";
+
+        testScreen.style.display =
+            "block";
+
+        resultScreen.style.display =
+            "none";
+
+        timerSeconds =
+            TEST_CONFIG[
+                currentPart
+            ].minutes * 60;
+
+        updateTimer();
+
+        startTimer();
+
+        renderCurrentSection();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+);
+
+
+/* INITIALIZE */
+
+updateTimer();
+</script>
+
+</body>
+</html>

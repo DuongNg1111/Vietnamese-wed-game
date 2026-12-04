@@ -967,7 +967,7 @@ body{
             /
 
             <span id="totalQuestions">
-                20
+                8
             </span>
 
         </div>
@@ -1088,7 +1088,7 @@ body{
 
         <span id="finalScore">
 
-            0 / 20
+            0 / 8
 
         </span>
 
@@ -1141,6 +1141,10 @@ const weatherVocab = [
    QUESTION DATABASE
 ========================================================= */
 
+/* =========================================================
+   QUESTION DATABASE
+========================================================= */
+
 const database = [
 
     {
@@ -1181,66 +1185,6 @@ const database = [
     {
         icon:"🍃",
         word:"mát"
-    },
-
-    {
-        icon:"🌞",
-        word:"nắng"
-    },
-
-    {
-        icon:"🌦️",
-        word:"mưa"
-    },
-
-    {
-        icon:"🌬️",
-        word:"gió"
-    },
-
-    {
-        icon:"🌥️",
-        word:"nhiều mây"
-    },
-
-    {
-        icon:"🔥",
-        word:"nóng"
-    },
-
-    {
-        icon:"❄️",
-        word:"lạnh"
-    },
-
-    {
-        icon:"🌤️",
-        word:"ấm"
-    },
-
-    {
-        icon:"🍃",
-        word:"mát"
-    },
-
-    {
-        icon:"🌞",
-        word:"nắng"
-    },
-
-    {
-        icon:"🌧️",
-        word:"mưa"
-    },
-
-    {
-        icon:"💨",
-        word:"gió"
-    },
-
-    {
-        icon:"☁️",
-        word:"nhiều mây"
     }
 
 ];
@@ -1333,7 +1277,7 @@ function createOptions(correctWord){
 function startGame(){
 
     questions =
-        shuffle(database);
+        shuffle(database).slice(0, 8);
 
 
     currentQuestion = 0;
@@ -1370,6 +1314,7 @@ function startGame(){
     loadQuestion();
 
 }
+
 
 
 /* =========================================================

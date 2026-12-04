@@ -978,7 +978,7 @@ h1{
                 1
             </span>
 
-            /20
+            / 12
 
         </div>
 
@@ -1091,7 +1091,7 @@ h1{
 
     <p class="end-description">
 
-        You completed all 20 questions.
+        You completed all 12 questions.
 
     </p>
 
@@ -1101,7 +1101,7 @@ h1{
         id="finalScore"
     >
 
-        0 / 20
+        0 / 12
 
     </div>
 
@@ -1195,7 +1195,7 @@ const viNumbers = [
    GAME SETTINGS
 ========================================================== */
 
-const TOTAL_QUESTIONS = 20;
+const TOTAL_QUESTIONS = 12;
 
 const TOTAL_OPTIONS = 5;
 
@@ -1258,9 +1258,8 @@ function shuffle(array){
 function createQuestions(){
 
     /*
-        Shuffle all 20 numbers.
-
-        Each number appears exactly once.
+        Shuffle all numbers and select 8.
+        Each number appears only once.
     */
 
     questions =
@@ -1281,7 +1280,7 @@ function createQuestions(){
                 }
             )
 
-        );
+        ).slice(0, 12);
 
 }
 
