@@ -78,8 +78,6 @@ The website is organized into five main sections:
 
 ## 🌐 Website Structure Diagram
 
-![Web Structure] <img width="453" height="340" alt="image" src="https://github.com/user-attachments/assets/634e3bda-9119-45f6-ade4-4290b4266ce2" />
-
 ![About]<img width="1861" height="929" alt="image" src="https://github.com/user-attachments/assets/a61cf2e2-bdec-4c02-b20d-9c79814479a2" />
 
 ![Vocabulary]<img width="1867" height="936" alt="image" src="https://github.com/user-attachments/assets/29029466-a76b-416e-9450-12679fa55245" />
