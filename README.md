@@ -65,7 +65,9 @@ The website is organized into five main sections:
 
 ## Project Diagram
 
-[View the Website Structure Diagram]<img width="665" height="152" alt="image" src="https://github.com/user-attachments/assets/26241abf-8b96-4003-8b2d-2ad3cd41b170" />
+[View the Website Structure Diagram]
+
+<img width="665" height="152" alt="image" src="https://github.com/user-attachments/assets/26241abf-8b96-4003-8b2d-2ad3cd41b170" />
 
 ## Project Information
 
